@@ -1,10 +1,4 @@
 
-
-# How LLMs Work
-
-**Category:** AI/ML Fundamentals
-**Difficulty:** Intermediate
-**Expected Mastery:** Working Knowledge
 **Last Updated:** 2026-04-10
 
 > *You've already talked to an LLM. This page explains what it's actually doing — and why that changes how you build with it.*
