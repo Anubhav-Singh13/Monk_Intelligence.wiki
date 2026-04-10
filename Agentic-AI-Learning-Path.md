@@ -1,6 +1,6 @@
 # Agentic AI Academy
 
-> A structured learning path from LLM fundamentals to production-grade multi-agent systems — built for developers with Python and .NET experience.
+> A structured learning path from LLM fundamentals to production-grade multi-agent systems — built for developers and AI professionals.
 
 ---
 
