@@ -1,5 +1,5 @@
 ## 🧭 Agentic Learning Academy
-- [[0. Agentic AI Learning Path]]
+- [[Agentic AI Learning Path]]
 
 ---
 
