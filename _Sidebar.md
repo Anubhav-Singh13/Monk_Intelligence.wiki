@@ -2,8 +2,11 @@
 - [[Agentic AI Learning Path]]
 
 ---
-
 ## 1 Fundamentals
 - [[1.1 How-LLMs-Work]]
 - [[1.2 Prompt-Engineering-for-Developers]]
 - [[1.3 Embeddings-&-Vector-Search]]
+
+## 2 Agent Fundamentals
+
+- [[2.1 What are Agents]]
