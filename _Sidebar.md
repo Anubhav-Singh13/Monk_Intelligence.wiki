@@ -3,11 +3,12 @@
 
 ---
 ## 1 Fundamentals
-- [[1.1 How-LLMs-Work]]
-- [[1.2 Prompt-Engineering-for-Developers]]
-- [[1.3 Embeddings-&-Vector-Search]]
+- [[1.1 How LLMs Work]]
+- [[1.2 Prompt Engineering for Developers]]
+- [[1.3 Embeddings & Vector Search]]
 
 ## 2 Agent Fundamentals
 
 - [[2.1 What are Agents]]
 - [[2.2 Agent Design Patterns and Tool Use]]
+- [[2.3 Memory Architecture for Agents]]
