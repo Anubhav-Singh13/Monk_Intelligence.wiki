@@ -14,8 +14,8 @@ Practising developers who already know Python or .NET and want to build, ship, a
 
 | Phase | Topic | Duration |
 |-------|-------|----------|
-| **1** | [Fundamentals](./phase-1-llm-stack) — APIs, embeddings, prompt engineering | 2–3 weeks |
-| **2** | [Agent fundamentals](./phase-2-agent-fundamentals) — ReAct loop, tool calling, RAG, memory | 3–4 weeks |
+| **1** | [[1. Fundamentals]] — APIs, embeddings, prompt engineering | 2–3 weeks |
+| **2** | [[2. Agent Fundamentals]] — ReAct loop, tool calling, RAG, memory | 3–4 weeks |
 | **3** | [Frameworks & orchestration](./phase-3-frameworks) — LangGraph · Semantic Kernel · HITL | 3–5 weeks |
 | **4** | [Multi-agent systems](./phase-4-multi-agent) — architectures, evals, reliability patterns | 4–6 weeks |
 | **5** | [Production & mastery](./phase-5-production) — security, scaling, fine-tuning, frontier | ongoing |
