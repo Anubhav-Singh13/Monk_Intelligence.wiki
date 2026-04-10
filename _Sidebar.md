@@ -1,10 +1,4 @@
 ## 🧭 Agentic Learning Academy
-
-- [[Home]]
-
----
-
-## 🛤 Agentic AI Learning Path
 - [[0. Agentic AI Learning Path]]
 
 ---
