@@ -10,3 +10,4 @@
 ## 2 Agent Fundamentals
 
 - [[2.1 What are Agents]]
+- [[2.2 Agent Design Patterns and Tool Use]]
