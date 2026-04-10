@@ -12,3 +12,4 @@
 - [[2.1 What are Agents]]
 - [[2.2 Agent Design Patterns and Tool Use]]
 - [[2.3 Memory Architecture for Agents]]
+- [[2.4 Retrieval-Augmented Generation]]
