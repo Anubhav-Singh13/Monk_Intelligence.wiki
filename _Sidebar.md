@@ -17,3 +17,7 @@
 ## 3 Agent Frameworks and Orchestration
 
 - [[3.1 Frameworks and orchestration landscape]]
+
+## 4 Multi-Agent Systems
+
+- [[4.1 Multi-Agent architectures]]
