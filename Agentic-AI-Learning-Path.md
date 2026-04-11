@@ -1,9 +1,7 @@
 # Agentic AI Academy
 
 
-Welcome to the **Monk Intelligence Engineering Academy**.
-
-This wiki is our internal learning hub for building **deep, durable understanding** of modern AI and software systems—starting from first principles and progressing step by step toward advanced topics like **Agentic AI**.
+This wiki is internal learning hub for building **deep, durable understanding** of modern AI and software systems—starting from first principles and progressing step by step toward advanced topics like **Agentic AI**.
 
 ---
 
