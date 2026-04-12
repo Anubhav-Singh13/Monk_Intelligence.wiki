@@ -21,3 +21,4 @@
 ## 4 Multi-Agent Systems
 
 - [[4.1 Multi-Agent architectures]]
+- [[4.2 Agent Communication protocols]]
