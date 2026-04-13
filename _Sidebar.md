@@ -29,4 +29,3 @@
 - [[5.1 Agent Security and Safety]]
 - [[5.2 Deployment and scaling]]
 - [[5.3 AI Agent Observability]]
-- [[5.4 Connecting it all]]
