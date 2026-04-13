@@ -42,22 +42,22 @@ The emphasis is on **understanding and reasoning**, not just usage.
 
 | Day | Phase | Topic |
 |-----|-------|-------|
-| Day 1 | Fundamentals | 1.1 How LLMs Work |
-| Day 2 | Fundamentals | 1.2 Prompt Engineering for Developers |
-| Day 3 | Fundamentals | 1.3 Embeddings & Vector Search |
-| Day 4 | Agent Fundamentals | 2.1 What Are Agents |
-| Day 5 | Agent Fundamentals | 2.2 Agent Design Patterns and Tool Use |
-| Day 6 | Agent Fundamentals | 2.3 Memory Architecture for Agents |
-| Day 7 | Agent Fundamentals | 2.4 Retrieval-Augmented Generation |
-| Day 8 | Agent Frameworks & Orchestration | 3.1 Frameworks and Orchestration Landscape |
-| Day 9 | Multi-Agent Systems | 4.1 Multi-Agent Architectures |
-| Day 10 | Multi-Agent Systems | 4.2 Agent Communication Protocols |
-| Day 11 | Multi-Agent Systems | 4.3 Evaluation and Tracing |
-| Day 12 | Multi-Agent Systems | 4.4 Reliability Patterns |
-| Day 13 | Production & Mastery | 5.1 Agent Security and Safety |
-| Day 14 | Production & Mastery | 5.2 Deployment and Scaling |
-| Day 15 | Production & Mastery | 5.3 AI Agent Observability |
-| Day 16 | Production & Mastery | 5.4 Bringing It All Together |
+| Day 1 | Fundamentals | [[1.1 How LLMs Work]] |
+| Day 2 | Fundamentals | [[1.2 Prompt Engineering for Developers]] |
+| Day 3 | Fundamentals | [[1.3 Embeddings & Vector Search]] |
+| Day 4 | Agent Fundamentals | [[2.1 What Are Agents]] |
+| Day 5 | Agent Fundamentals | [[2.2 Agent Design Patterns and Tool Use]] |
+| Day 6 | Agent Fundamentals | [[2.3 Memory Architecture for Agents]] |
+| Day 7 | Agent Fundamentals | [[2.4 Retrieval-Augmented Generation]] |
+| Day 8 | Agent Frameworks & Orchestration | [[3.1 Frameworks and Orchestration Landscape]] |
+| Day 9 | Multi-Agent Systems | [[4.1 Multi-Agent Architectures]] |
+| Day 10 | Multi-Agent Systems | [[4.2 Agent Communication Protocols]] |
+| Day 11 | Multi-Agent Systems | [[4.3 Evaluation and Tracing]] |
+| Day 12 | Multi-Agent Systems | [[4.4 Reliability Patterns]] |
+| Day 13 | Production & Mastery | [[5.1 Agent Security and Safety]] |
+| Day 14 | Production & Mastery | [[5.2 Deployment and Scaling]] |
+| Day 15 | Production & Mastery | [[5.3 AI Agent Observability]] |
+| Day 16 | Production & Mastery | [[5.4 Bringing It All Together]] |
 
 
 ---
