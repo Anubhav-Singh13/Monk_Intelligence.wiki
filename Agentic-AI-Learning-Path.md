@@ -38,9 +38,6 @@ The emphasis is on **understanding and reasoning**, not just usage.
 
 ---
 
-
-## Learning path
-
 ## Day-wise Learning Path
 
 | Day | Phase | Topic |
