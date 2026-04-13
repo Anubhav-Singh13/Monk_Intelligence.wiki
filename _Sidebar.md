@@ -26,4 +26,4 @@
 - [[4.4 Reliability Patterns]]
 
 ## 4 Production & Mastery
--[[5.1 Agent Security and Safety]]
+- [[5.1 Agent Security and Safety]]
