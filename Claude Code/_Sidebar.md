@@ -24,3 +24,4 @@
 
 - [[3.1 ClaudeMD Basics]]
 - [[3.2 ClaudeMD Advanced]]
+- [[3.3 Context Management]]
