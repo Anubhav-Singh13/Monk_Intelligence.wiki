@@ -16,7 +16,7 @@
 
 ## 2 Building Features & Managing Delivery
 - [[2.1 Building Features]]
-- [[2.2 Refactoring, Dependency Upgrades and Code Quality]]
+- [[2.2 Refractoring, Dependency upgrades and code quality]]
 
 ---
 
