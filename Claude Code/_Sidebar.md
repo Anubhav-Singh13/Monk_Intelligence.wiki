@@ -28,4 +28,5 @@
 
 ## 4 Capstone Project
 
-- [[4.1 Capstone Project]]
+- [[4.1 Capstone Project1]]
+- [[4.2 Capstone Project2]]
