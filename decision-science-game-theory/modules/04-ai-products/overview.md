@@ -67,4 +67,4 @@ The capstone rest day (Day 55) asks you to perform a full decision-science audit
 *(Full annotations in [bibliography.md](../../bibliography.md))*
 
 ← **Previous module:** [Module 3 — Mechanism Design](../03-mechanism-design/overview.md)
-→ **Next module:** [Module 5 — Strategic Life & Career](../05-life-career/overview.md)
+→ **Next module:** [Module 5 — Personal Decision-Making](../05-personal-decisions/overview.md)

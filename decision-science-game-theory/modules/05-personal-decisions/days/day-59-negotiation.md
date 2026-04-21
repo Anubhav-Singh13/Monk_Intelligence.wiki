@@ -2,7 +2,7 @@
 
 **Today's one idea:** Negotiation outcomes are determined not by who argues most forcefully but by the structure of alternatives, patience, and information asymmetry — and the single highest-leverage intervention is almost always improving your BATNA before the conversation starts.
 
-**Prerequisites:** [Day 25 — Bargaining Theory / Rubinstein](../../02-strategic-interaction/days/day-25-bargaining-theory.md) · [Day 27 — Information Asymmetry](../../02-strategic-interaction/days/day-27-information-asymmetry.md) · [Day 56 — Career Game](./day-56-career-game.md)
+**Prerequisites:** [Day 25 — Bargaining Theory / Rubinstein](../../02-game-theory/days/day-25-bargaining-theory.md) · [Day 27 — Information Asymmetry](../../02-game-theory/days/day-27-information-asymmetry.md) · [Day 56 — Career Game](./day-56-career-game-theory.md)
 
 **Primary sources:** Fisher, Roger & Ury, William. *Getting to Yes: Negotiating Agreement Without Giving In.* 3rd ed., Penguin Books, 2011. Chapters 1–4. Also: Malhotra, Deepak & Bazerman, Max. *Negotiation Genius.* Bantam Books, 2007. Chapters 1–3.
 
@@ -14,7 +14,7 @@
 
 Chris Voss negotiated hostages for the FBI for 24 years. His most important insight wasn't a clever tactic — it was that the side with more information wins. The hostage-taker who reveals desperation loses leverage; the negotiator who reveals a hard deadline loses leverage. The party who knows more about the other side's BATNA, constraints, and emotional state consistently achieves better outcomes.
 
-This is [Day 27](../../02-strategic-interaction/days/day-27-information-asymmetry.md)'s information asymmetry applied to the highest-stakes conversations of your life.
+This is [Day 27](../../02-game-theory/days/day-27-information-asymmetry.md)'s information asymmetry applied to the highest-stakes conversations of your life.
 
 You already know the theory. Rubinstein's alternating-offers model (Day 25) tells you that patience is power. The signalling models (Day 28) tell you what to reveal and what to conceal. The principal-agent framework (Day 27) tells you that the person across the table may not be the person who actually decides. Today you wire those models into a practical negotiation architecture — one you can use on a salary offer next month or a vendor contract next week.
 

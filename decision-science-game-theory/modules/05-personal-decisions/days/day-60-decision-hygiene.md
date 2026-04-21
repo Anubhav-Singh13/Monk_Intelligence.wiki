@@ -2,7 +2,7 @@
 
 **Today's one idea:** The single most reliable improvement to decision quality is not more analysis — it is deliberately seeking the outside view (base rates, reference classes) before engaging with the details of your specific situation, because the planning fallacy and optimism bias almost universally cause us to underweight the base rate and overweight our unique narrative.
 
-**Prerequisites:** Day 9 — Decision Under Uncertainty · [Day 56 — Career Game](./day-56-career-game.md) · [Day 58 — Commitment Devices](./day-58-commitment-devices.md)
+**Prerequisites:** Day 9 — Decision Under Uncertainty · [Day 56 — Career Game](./day-56-career-game-theory.md) · [Day 58 — Commitment Devices](./day-58-commitment-devices.md)
 
 **Primary sources:** Kahneman, Daniel. *Thinking, Fast and Slow.* Farrar, Straus and Giroux, 2011. Chapters 19–24. Also: Lovallo, Dan & Kahneman, Daniel. "Delusion and Deception in Large Infrastructure Projects: Two Models for Explaining and Preventing Executive Disaster." *California Management Review,* 44(2), 2002.
 
