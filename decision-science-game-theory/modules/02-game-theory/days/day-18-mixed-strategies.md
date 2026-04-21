@@ -126,41 +126,32 @@ Goalkeeper dives Left 83% of the time and Right 17%.
 
 ## The Formal Picture
 
-**Definition (mixed strategy):**
+**Mixed strategy — defined:**
 
-A mixed strategy for player i is a probability distribution σᵢ ∈ Δ(Sᵢ) over player i's pure strategy set Sᵢ. The *support* of σᵢ is the set of pure strategies played with positive probability.
+A mixed strategy is a probability distribution over your available pure choices. Instead of always playing Rock, you play Rock 33%, Paper 33%, Scissors 33%.
 
-**Expected payoff under mixed strategies:**
+The *support* of a mixed strategy is the set of choices you play with positive probability — the ones actually in your mix.
 
-```
-uᵢ(σ) = Σ_{s ∈ S} (Π_{j} σⱼ(sⱼ)) × uᵢ(s)
-```
+**Expected payoff under a mixed strategy:**
 
-The payoff is the probability-weighted sum over all pure strategy profiles.
+Your expected payoff is the probability-weighted average over all possible outcome combinations — calculated the same way as expected value (Day 2), but accounting for everyone's randomisation simultaneously.
 
-**Definition (Nash equilibrium in mixed strategies):**
+**Nash equilibrium in mixed strategies:**
 
-A mixed strategy profile σ* = (σ₁*, ..., σₙ*) is a Nash equilibrium if, for all players i and all pure strategies sᵢ ∈ Sᵢ:
+A mixed strategy Nash equilibrium has the same stability property as the pure-strategy version: no player can increase their expected payoff by switching to any strategy — pure or mixed — given what everyone else is doing.
 
-```
-uᵢ(σᵢ*, σ₋ᵢ*) ≥ uᵢ(sᵢ, σ₋ᵢ*)
-```
+**The indifference condition — the key tool:**
 
-No player can increase expected payoff by switching to any pure or mixed strategy.
+In a mixed strategy Nash equilibrium, every choice in your mix must give you the *same expected payoff*. If any choice were better than the others, you'd play it exclusively rather than mixing.
 
-**The indifference condition (key computational tool):**
+This has a counter-intuitive consequence:
+> You set your mixing probabilities to make *your opponent* indifferent between their choices — not to maximise your own payoff from any single action.
 
-In a mixed strategy Nash equilibrium, every pure strategy in the *support* of player i's mixed strategy must yield the *same expected payoff* against σ₋ᵢ*. Formally:
+**To find the equilibrium mix:** set up the equation "my opponent is indifferent between their choices given my mix." Solve for your mixing probabilities. Repeat for your opponent.
 
-If σᵢ*(sᵢ) > 0, then sᵢ ∈ argmax_{sᵢ'} uᵢ(sᵢ', σ₋ᵢ*).
+**Nash's existence theorem:**
 
-**This is the tool for finding mixed equilibria:** Set up the indifference condition for each player, solve the resulting equations.
-
-**Nash's theorem (full statement):**
-
-Every finite n-player game has at least one Nash equilibrium, possibly in mixed strategies.
-
-*Proof sketch:* Define the best response correspondence as a mapping from the space of mixed strategy profiles to itself. This space is a compact, convex set. The best response correspondence is upper hemicontinuous with non-empty convex values (because it is a set of expected utility maximisers over a linear space). By Kakutani's fixed-point theorem, it has a fixed point — which is the Nash equilibrium.
+Every finite game has at least one Nash equilibrium, possibly in mixed strategies. The proof uses a fixed-point theorem — the intuition is that "best responses to best responses" always has a self-consistent solution, even in complex games.
 
 ---
 

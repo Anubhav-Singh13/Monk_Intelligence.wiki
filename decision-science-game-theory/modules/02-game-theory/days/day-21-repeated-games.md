@@ -136,28 +136,25 @@ The resolution: in practice, players face uncertainty about when the game ends (
 
 ## The Formal Picture
 
-**Infinitely repeated game:**
+**Infinitely repeated game — the key elements:**
 
-A repeated game G∞(δ) consists of:
-- A stage game G played at each period t = 1, 2, 3, ...
-- A common discount factor δ ∈ (0, 1)
-- Players observe all past actions before choosing each period's action
-- Player i's payoff from stream (xᵢ¹, xᵢ², ...) is: Σ_{t=1}^{∞} δ^{t-1} xᵢᵗ
+- The same stage game is played each round: round 1, round 2, round 3, and so on forever.
+- Both players share a discount factor δ (a number between 0 and 1) that captures how much a future payoff is worth today.
+- Both players see the full history of past moves before choosing each new action.
+- A payoff stream of 1 unit per round (forever) is worth **1/(1−δ)** today — because each future unit is discounted by δ, δ², δ³, and so on, and these all add up to 1/(1−δ).
 
 **Strategy in a repeated game:**
 
-A strategy specifies an action at each time t as a function of the full history of play. Strategies can be history-dependent — this is what allows punishment.
+Your strategy can depend on everything that has happened before. This is what gives punishment its power: you can condition tomorrow's action on today's behaviour.
 
-**Grim Trigger (formal):**
+**Grim Trigger — in plain terms:**
 
-```
-σᵢ(history) = Cooperate   if all prior play was (C, C)
-             = Defect      otherwise
-```
+- Round 1: Cooperate.
+- Every later round: Cooperate if *both* players have cooperated in *every* round so far. Defect forever the moment anyone ever defects.
 
 **The cooperation condition:**
 
-Under Grim Trigger, mutual cooperation is a Nash equilibrium of G∞(δ) if and only if:
+Under Grim Trigger, mutual cooperation is a Nash equilibrium if and only if:
 
 ```
 δ ≥ (T − R) / (T − P)
@@ -165,9 +162,9 @@ Under Grim Trigger, mutual cooperation is a Nash equilibrium of G∞(δ) if and 
 
 **Folk Theorem (informal):**
 
-Let v* be the minimax payoff for player i in stage game G. A payoff vector (v₁, v₂, ..., vₙ) is sustainable as a NE of G∞(δ) for large enough δ if:
-- It is feasible (achievable by some mixed action profile)
-- Each vᵢ > vᵢ* (everyone gets more than their minimax)
+Any payoff outcome that (a) is physically achievable and (b) gives each player more than they could guarantee themselves by defecting no matter what the other does — can be sustained as a Nash equilibrium, as long as the discount factor δ is high enough.
+
+In short: for patient-enough players, almost any mutually acceptable outcome can be an equilibrium in a repeated game. The repeated game does not predict a unique outcome — it opens many possibilities.
 
 ---
 

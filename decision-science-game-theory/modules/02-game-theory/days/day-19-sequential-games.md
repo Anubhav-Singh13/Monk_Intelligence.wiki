@@ -111,28 +111,30 @@ SPE eliminates Nash equilibria sustained by non-credible threats. In Entry Deter
 
 ## The Formal Picture
 
-**Extensive form game (complete information):**
+**A sequential game — the key elements:**
 
-A game of complete and perfect information in extensive form is a tuple:
-- A finite game tree with nodes N, root r, and terminal nodes Z
-- A player function P: N \ Z → {1,...,n} (who moves at each node)
-- A set of actions A(v) at each decision node v
-- Payoff functions uᵢ: Z → ℝ for each player
+A complete-information sequential game has:
+- A **game tree**: nodes where players choose, branches for each available action, and terminal nodes with final payoffs
+- At each decision node: **who is acting** (which player moves here)
+- At each node: **what choices are available**
+- At terminal nodes: **payoffs for all players**
 
 **Backward induction algorithm:**
 
 ```
-function backward_induction(node v):
-  if v is terminal:
-    return payoff(v)
+function backward_induction(node):
+  if node is terminal:
+    return the payoffs at this node
   
-  acting_player = P(v)
-  best_action = argmax_{a ∈ A(v)} backward_induction(child(v, a))  [for acting player's payoff]
-  record: optimal_action[v] = best_action
-  return backward_induction(child(v, best_action))
+  the acting player looks at all available choices:
+    for each choice, apply backward_induction down that branch to find its value
+  
+  the acting player picks the choice that gives them the highest payoff
+  record this as their optimal action at this node
+  return the payoff from the optimal choice
 ```
 
-The recorded optimal actions form the SPE strategy profile.
+The recorded optimal actions at every node form the subgame perfect equilibrium strategy.
 
 **Zermelo's theorem (1913):** In any finite two-player zero-sum game of perfect information, one player has a winning strategy, or both can guarantee a draw. (Chess, checkers, tic-tac-toe — one of these three outcomes is determined by optimal play.) Proved by backward induction. Zermelo's theorem preceded Nash by 37 years.
 

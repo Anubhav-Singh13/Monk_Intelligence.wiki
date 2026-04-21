@@ -151,36 +151,25 @@ Startups know their own quality better than VCs. High-quality startups will take
 
 ## The Formal Picture
 
-**Akerlof's lemons model (general form):**
+**Akerlof's lemons model — the general logic:**
 
-- Quality θ ∈ [0, θ̄] distributed with CDF F.
-- Seller's value for quality θ: v_S(θ). Seller sells iff p ≥ v_S(θ).
-- Buyer's value: v_B(θ) > v_S(θ) for all θ (gains from trade exist).
-- At price p: sellers with θ ≤ θ̂(p) sell, where v_S(θ̂) = p.
+- Cars range in quality from worst to best. Sellers know their car's quality; buyers do not.
+- Sellers only sell if the price meets their minimum. Higher-quality sellers have higher minimums.
+- At any price, only sellers whose minimum is *at or below* the price will offer their car.
+- So the average quality of cars available at a given price is always *below* what buyers would need to see to willingly pay that price.
+- Market equilibrium requires that buyers expect enough value to pay the going price. In Akerlof's model, this condition fails at every positive price — so the market collapses entirely.
 
-Buyer's expected value:
-```
-E[v_B(θ) | θ ≤ θ̂(p)]
-```
+**Principal-Agent problem — the key trade-off:**
 
-Market equilibrium exists at price p* only if buyer's expected value ≥ p*. In Akerlof's specific case, this condition fails for all p* > 0.
+The agent (employee, contractor) chooses how hard to work. Their output is affected by both effort and random noise (luck, market conditions). The employer observes the output but not the effort itself.
 
-**Principal-Agent problem (formal):**
+Under a simple pay-for-performance contract (base wage + commission on results):
+- A higher commission rate raises effort — but also puts more risk on the agent.
+- The optimal commission rate balances two forces:
+  - **Higher commission** when the agent is less risk-averse, or when output is a more reliable signal of effort (less noise).
+  - **Lower commission** when the agent is very risk-averse, or when output is noisy (so performance pay exposes them to a lot of uncontrollable risk).
 
-Agent chooses effort e ∈ [0, ē]. Output: x = e + ε, ε ~ N(0, σ²).
-
-Principal's profit: x − w(x). Agent's utility: w(x) − c(e) − risk premium.
-
-Under linear contracts w(x) = α + βx:
-- Agent's optimal effort: e*(β) solves c'(e) = β (marginal cost = commission rate).
-- Agent's risk premium: (1/2) r β² σ² (where r = risk aversion coefficient).
-
-Optimal commission rate:
-```
-β* = 1 / (1 + r σ² c''(e))
-```
-
-Lower risk aversion (r ↓) → higher β* (stronger incentives). Lower noise (σ² ↓) → higher β* (performance is informative). Lower convexity of cost (c'' ↓) → higher β* (effort responds more to incentives).
+The result: noisy work gets flat salaries (professors, researchers); attributable work gets commissions (sales, piece-rate manufacturing).
 
 ---
 

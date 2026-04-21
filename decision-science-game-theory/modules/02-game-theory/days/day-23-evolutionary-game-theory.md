@@ -88,25 +88,13 @@ The first condition is sufficient: if the incumbent strategy beats any mutant in
 
 The ESS tells you what is stable. **Replicator dynamics** tells you how populations get there.
 
-In a population with two strategies A and B, the fraction of A-players at time t is x. The fraction of B-players is (1−x). The payoff to A playing against the population is:
+In a population with two strategies A and B, suppose A-players make up a fraction x of the population (and B-players the remaining 1−x).
 
-```
-f_A(x) = x · u(A, A) + (1−x) · u(A, B)
-```
+**A's payoff against the current mix** = (fraction that are A) × (payoff of A vs A) + (fraction that are B) × (payoff of A vs B).
 
-The average population payoff is:
+**Average population payoff** = (fraction that are A) × (A's payoff) + (fraction that are B) × (B's payoff).
 
-```
-f̄(x) = x · f_A(x) + (1−x) · f_B(x)
-```
-
-The **replicator equation** governs how x changes over time:
-
-```
-ẋ = x · [f_A(x) − f̄(x)]
-```
-
-*Strategy A grows in proportion when it earns more than the population average, and shrinks when it earns less.*
+**The replicator rule:** Strategy A grows in share when it earns *above* the population average, and shrinks when it earns *below* the average. The bigger the advantage, the faster it spreads.
 
 This is natural selection in continuous time. The equation has the same mathematical form as learning rules in game theory and gradient descent in machine learning — all three are special cases of a more general "fitness-proportionate update" principle.
 
@@ -151,41 +139,28 @@ In populations where the stage game is repeated (with discount factor δ), AllCo
 
 ## The Formal Picture
 
-**Evolutionarily Stable Strategy (full definition):**
+**Evolutionarily Stable Strategy — the full condition:**
 
-Strategy σ* is an ESS of symmetric game G if, for all σ ≠ σ*:
+A strategy σ* is evolutionarily stable if, for any mutant strategy σ that differs from σ*:
 
-```
-u(σ*, εσ + (1−ε)σ*) > u(σ, εσ + (1−ε)σ*)    for small enough ε > 0
-```
+The incumbent σ* earns a higher payoff than any rare mutant would, when both are tested against a population that is almost entirely incumbents (with only a tiny fraction of mutants mixed in).
 
-The incumbent σ* outperforms any rare mutant σ in a population that is mostly σ* with ε fraction of σ.
+**Two equivalent conditions (Maynard Smith's formulation):**
 
-**Equivalent conditions (Maynard Smith's original formulation):**
+- **Condition 1:** The incumbent beats any mutant when both face a population of incumbents. (If σ* wins in its own territory, the mutant can't invade.)
+- **Condition 2:** If Condition 1 is a tie — both get the same payoff against incumbents — then σ* must outperform the mutant when *both face a population of mutants*. (Tie-breaker: σ* is better in the mutant's own territory too.)
 
-```
-(1) u(σ*, σ*) > u(σ, σ*)                         [if σ* strictly beats mutant against σ*]
-(2) u(σ*, σ*) = u(σ, σ*) AND u(σ*, σ) > u(σ, σ)  [if tie, σ* beats mutant against mutant]
-```
+**Replicator dynamics — how the population moves:**
 
-**Replicator equation (n strategies):**
+For each strategy in the population: **strategies that earn above the population average grow in share; strategies that earn below average shrink.** That is the entire rule. Written out for strategy i:
 
-Let xᵢ = frequency of strategy i. Then:
+> Change in i's share = (i's current share) × (i's payoff − average population payoff)
 
-```
-ẋᵢ = xᵢ · [uᵢ(x) − ū(x)]
-```
-
-where uᵢ(x) = Σⱼ xⱼ u(i, j) is the fitness of strategy i against the current population, and ū(x) = Σᵢ xᵢ uᵢ(x) is the mean population fitness.
+The average population payoff is just the payoff of each strategy multiplied by how common it is, all added together.
 
 **Relationship to Nash equilibrium:**
 
-```
-ESS ⊂ Nash equilibrium
-Nash equilibrium ⊄ ESS (not every NE is evolutionary stable)
-```
-
-ESS adds the *stability under invasion* requirement — a refinement that Nash equilibrium does not impose.
+Every ESS is a Nash equilibrium — but not every Nash equilibrium is an ESS. The extra requirement ESS adds is *invasion stability*: the equilibrium must hold even when a small group of "mutants" tries a different strategy. Nash equilibrium only requires that no *single player* wants to deviate; ESS requires that no *invading group* can spread.
 
 ---
 

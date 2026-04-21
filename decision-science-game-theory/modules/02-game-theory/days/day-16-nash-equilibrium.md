@@ -110,33 +110,19 @@ Notice: (Cooperate, Cooperate) with payoffs (3, 3) is *better for everyone* but 
 
 ## The Formal Picture
 
-**Definition (Nash equilibrium — pure strategies):**
+**Nash equilibrium — the definition in plain terms:**
 
-A strategy profile s* = (s₁*, ..., sₙ*) is a Nash equilibrium if, for every player i and every strategy sᵢ ∈ Sᵢ:
+A strategy profile (one strategy per player) is a Nash equilibrium if, for every single player, no alternative strategy would give them a higher payoff *given what everyone else is doing*. Nobody can unilaterally switch and come out ahead.
 
-```
-uᵢ(sᵢ*, s₋ᵢ*) ≥ uᵢ(sᵢ, s₋ᵢ*)
-```
+**Equivalently:** every player is playing their *best response* to everyone else. A best response is simply: the choice that gives you the highest payoff given others' strategies.
 
-No player can strictly improve by unilateral deviation. Equivalently:
-
-**s* is a Nash equilibrium if and only if every player's strategy is a best response to the strategies of all other players.**
-
-**Best response correspondence:**
-
-Player i's best response to opponents' strategies s₋ᵢ is:
-
-```
-BRᵢ(s₋ᵢ) = argmax_{sᵢ ∈ Sᵢ} uᵢ(sᵢ, s₋ᵢ)
-```
-
-A Nash equilibrium is a fixed point of the best response correspondence: s* is a NE if and only if sᵢ* ∈ BRᵢ(s₋ᵢ*) for all i.
+A Nash equilibrium is a state of *mutual best responses* — each player is doing as well as they can, given what everyone else is doing.
 
 **Nash's existence theorem (1950):**
 
-Every finite game (finitely many players, finitely many strategies) has at least one Nash equilibrium — possibly in mixed strategies (Day 18). The proof uses Kakutani's fixed-point theorem: the best response correspondence is upper hemicontinuous with convex values, so it has a fixed point.
+Every finite game — any game with a limited number of players and a limited number of strategies — has at least one Nash equilibrium, possibly in mixed strategies (Day 18). Nash proved this using a fixed-point theorem: the intuition is that "best response to best responses" always has a self-consistent solution.
 
-The theorem guarantees existence but does not guarantee uniqueness. Many games have multiple Nash equilibria (Battle of the Sexes) or a continuum of them.
+The theorem guarantees that at least one equilibrium *exists*. It does not guarantee uniqueness (Battle of the Sexes has two), nor does it tell you which equilibrium players will actually play.
 
 ---
 

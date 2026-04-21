@@ -149,35 +149,25 @@ The mechanism design choice (second-price vs. first-price) had enormous conseque
 
 **Auction setup:**
 
-- n bidders, each with private value vᵢ drawn from distribution F on [v̲, v̄].
-- Bidder i's payoff: (vᵢ − price) if they win, 0 otherwise.
-- Seller's goal: maximise expected revenue.
+- There are n bidders, each with a private value for the item — a value only they know.
+- If you win, your payoff = your value − the price you pay. If you lose, your payoff = 0.
+- The seller's goal: maximise expected revenue.
 
 **Definition (incentive compatibility):**
 
-A mechanism is incentive-compatible (IC) if every bidder's dominant or equilibrium strategy is to report their true value. Vickrey auction is IC.
+A mechanism is incentive-compatible if every bidder's best strategy is to report their true value honestly. The Vickrey auction is incentive-compatible.
 
 **Definition (efficiency):**
 
-An auction is efficient if the object always goes to the bidder with the highest value.
+An auction is efficient if the item always goes to the bidder who values it most.
 
-**Revenue Equivalence Theorem (formal):**
+**Revenue Equivalence Theorem (plain version):**
 
-For any two symmetric auction formats A₁ and A₂ satisfying:
-(i) The bidder with the highest value wins in equilibrium.
-(ii) The bidder with value v̲ expects zero surplus.
-
-The expected payment from any bidder with value v is the same under A₁ and A₂. Therefore, the seller's expected revenue is the same.
+For any two auction formats where: (a) the highest-value bidder wins, and (b) the lowest-value bidder gets zero expected profit — the seller earns exactly the same expected revenue from both formats.
 
 **Optimal auction (Myerson 1981):**
 
-When the seller can design any mechanism, the revenue-maximising mechanism is a modified second-price auction with a **reserve price** r*. Bidders below r* are excluded; the reserve is set at:
-
-```
-r* = v̲ + (1 − F(r*)) / f(r*)
-```
-
-where f = F' is the density. This creates a "virtual value" distortion — the seller sacrifices some efficiency to extract more revenue from high-value bidders.
+When the seller can design any rules, the revenue-maximising mechanism is a second-price auction with a **reserve price** r*. Any bidder whose value is below r* is excluded from winning. The seller deliberately turns away some low-value buyers to earn more from high-value ones. This trades away some efficiency in exchange for higher revenue.
 
 ---
 

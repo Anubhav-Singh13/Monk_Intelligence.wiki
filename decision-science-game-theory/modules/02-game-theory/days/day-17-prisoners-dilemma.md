@@ -115,24 +115,25 @@ A two-player symmetric game with strategies {Cooperate (C), Defect (D)} is a Pri
 T > R > P > S    and    2R > T + S
 ```
 
-Where the payoff matrix is:
+The payoff matrix:
 ```
-u₁(C, C) = R,  u₁(C, D) = S
-u₁(D, C) = T,  u₁(D, D) = P
+                    B: Cooperate    B: Defect
+A: Cooperate        (R, R)          (S, T)
+A: Defect           (T, S)          (P, P)
 ```
-(Symmetric: u₂(s₁, s₂) = u₁(s₂, s₁).)
+The game is symmetric — each player faces the same structure.
 
 **Key properties:**
-1. D is a strictly dominant strategy for both players.
-2. (D, D) is the unique Nash equilibrium.
-3. (C, C) Pareto dominates (D, D): u₁(C,C) + u₂(C,C) > u₁(D,D) + u₂(D,D).
-4. The equilibrium is not Pareto efficient.
+1. Defect is a strictly dominant strategy for both players.
+2. (Defect, Defect) is the unique Nash equilibrium.
+3. (Cooperate, Cooperate) is *better for everyone* than (Defect, Defect) — but it is not stable, because either player can defect and do better individually.
+4. The equilibrium is collectively inefficient: rational individual play destroys shared value.
 
 **The social dilemma generalisation (n players):**
 
-An n-player social dilemma is a game where:
+A social dilemma is any game where:
 1. Each player has a dominant strategy.
-2. When all play their dominant strategy, the outcome is worse for everyone than if all had chosen an alternative strategy.
+2. When all players follow their dominant strategy, the outcome is worse for *everyone* than if all had played differently.
 
 The public goods game (Day 33) is the n-player generalisation of the Prisoner's Dilemma.
 

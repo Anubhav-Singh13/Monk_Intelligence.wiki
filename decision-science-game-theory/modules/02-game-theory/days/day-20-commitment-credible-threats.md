@@ -113,15 +113,14 @@ A commitment mechanism makes a threat credible by changing the payoffs at v so t
 | Reputation | Future cost of deviation | Brand equity, long-term customer relationships |
 | Contracts | Legal enforcement | Precommitment to supply terms, non-compete |
 
-**The commitment paradox formalised:**
+**When does commitment pay?**
 
-Let u(a_committed) = payoff with commitment, u(a_flexible) = payoff without. Commitment pays iff:
-
+Commitment is worth it when:
 ```
-u(a_committed) − cost_of_commitment > u(a_flexible)
+(payoff with commitment) − (cost of giving up flexibility) > (payoff without commitment)
 ```
 
-The "cost of commitment" is the value of the flexibility you gave up — the option value of being able to choose the non-committed action.
+The "cost" here is the option value of the flexibility you surrendered — the value of being able to change your mind later. Commitment only makes sense when the strategic benefit (deterring rivals, building credibility) exceeds this cost.
 
 ---
 

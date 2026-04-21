@@ -50,21 +50,9 @@ So the outcome is (Open-source, Open-source) with payoffs (4, 4) — even though
 
 ### Strict vs. weak dominance
 
-**Strict dominance:** Strategy *s* strictly dominates strategy *s'* for player *i* if:
+**Strict dominance:** Strategy A strictly dominates strategy B if A gives you a *strictly higher* payout than B in *every possible scenario* — regardless of what anyone else does. No ties allowed. Strictly better everywhere.
 
-For **every** strategy profile of the opponents:
-```
-uᵢ(s, s₋ᵢ) > uᵢ(s', s₋ᵢ)
-```
-
-Strictly better in *every* scenario. No tie allowed.
-
-**Weak dominance:** Strategy *s* weakly dominates strategy *s'* for player *i* if:
-
-For **every** opponent profile: uᵢ(s, s₋ᵢ) ≥ uᵢ(s', s₋ᵢ)
-And for **some** opponent profile: uᵢ(s, s₋ᵢ) > uᵢ(s', s₋ᵢ)
-
-At least as good in every scenario, strictly better in at least one.
+**Weak dominance:** Strategy A weakly dominates strategy B if A gives you an *equal or higher* payout in every scenario, and a *strictly higher* payout in at least one scenario. Equal everywhere except at least one win.
 
 **Why the distinction matters:** If a strategy is strictly dominant, eliminating it from consideration is unambiguously correct — no rational player would ever play a strictly dominated strategy. Weak dominance is trickier: the weakly dominated strategy ties in some cases, and subtle context can make it reasonable.
 
@@ -152,21 +140,17 @@ Solution: **(A=Bottom, B=Right)** with payoffs (2, 2). This is the unique domina
 
 ## The Formal Picture
 
-**Definition (strict dominance):**
+**Strict dominance — in plain terms:**
 
-Strategy sᵢ ∈ Sᵢ strictly dominates sᵢ' ∈ Sᵢ if:
+Strategy A strictly dominates strategy B for player i if, for every combination of strategies the other players could choose, playing A gives player i a strictly higher payoff than playing B. A is *always better* than B — no exceptions.
 
-```
-uᵢ(sᵢ, s₋ᵢ) > uᵢ(sᵢ', s₋ᵢ)    for all s₋ᵢ ∈ S₋ᵢ
-```
+**Dominant strategy equilibrium:**
 
-**Definition (dominant strategy equilibrium):**
+A game has a dominant strategy equilibrium when every player has a strictly dominant strategy. Each player just plays their best-regardless-of-others strategy. No coordination needed, no opponent-modelling needed.
 
-A strategy profile s* = (s₁*, ..., sₙ*) is a dominant strategy equilibrium if for each player i, sᵢ* strictly dominates every other strategy in Sᵢ.
+**Theorem (iterated elimination of dominated strategies):**
 
-**Theorem (IEDS):**
-
-Iterated strict dominance never eliminates strategies that survive iterated elimination in any other order. The set of strategies surviving iterated strict dominance is unique (order-independent). If only one strategy per player survives, it is the unique Nash equilibrium.
+When you eliminate strictly dominated strategies round by round, the *order doesn't matter* — you always arrive at the same survivors. If only one strategy per player survives all the rounds, that combination is the unique Nash equilibrium — and the most robust prediction you can make.
 
 **Why IEDS works:** The first elimination is justified by rationality (rational players don't play strictly dominated strategies). The second elimination is justified by the fact that rational players know others are rational (common knowledge of rationality, first order). The third by second-order common knowledge. And so on. IEDS requires exactly as many levels of common knowledge as there are rounds of elimination.
 

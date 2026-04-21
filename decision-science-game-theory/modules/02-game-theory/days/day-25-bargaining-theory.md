@@ -154,11 +154,9 @@ Player 1 gets $90.90, Player 2 gets $9.10. Patience is extremely valuable here.
 
 ### The connection between Rubinstein and Nash
 
-As the time between offers shrinks (δᵢ = e^{−rᵢΔt} for small Δt), Rubinstein's solution converges to the **asymmetric Nash bargaining solution**:
+As the time between offers becomes very short (near-continuous bargaining), Rubinstein's solution converges to the **asymmetric Nash bargaining solution**:
 
-```
-Player i's share ∝ 1/rᵢ    (inversely proportional to their discount rate)
-```
+> Each player's share is inversely proportional to their discount rate — the more impatient you are (higher discount rate), the smaller your share.
 
 Nash's axiomatic solution and Rubinstein's process-based solution are consistent — they predict the same outcome. This is one of the beautiful convergences in game theory: the axioms capture exactly the forces that emerge from the strategic process.
 
@@ -168,11 +166,16 @@ Nash's axiomatic solution and Rubinstein's process-based solution are consistent
 
 **Nash Bargaining Problem:**
 
-A bargaining problem is a pair (F, d) where F ⊂ ℝ² is the feasible utility set and d = (d₁, d₂) is the disagreement point. The Nash bargaining solution is:
+A bargaining problem has two elements: a set of feasible payoff outcomes the players can agree on, and a disagreement point — what each player gets if talks break down.
+
+The Nash bargaining solution picks the outcome that maximises the product of both players' gains above their disagreement point:
 
 ```
-NBS(F, d) = argmax_{(u₁,u₂)∈F, uᵢ≥dᵢ} (u₁ − d₁)(u₂ − d₂)
+Maximise (Player 1's payoff − Player 1's disagreement payoff)
+       × (Player 2's payoff − Player 2's disagreement payoff)
 ```
+
+subject to the outcome being feasible and each player getting at least their disagreement payoff.
 
 **Rubinstein's Theorem (1982):**
 

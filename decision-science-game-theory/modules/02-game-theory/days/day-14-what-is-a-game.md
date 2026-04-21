@@ -78,7 +78,7 @@ Before diving into solution concepts (Days 15–18), you need to recognise the m
 - *Incomplete information:* Some players have private information others don't — their costs, willingness to pay, capabilities. Job interviews, insurance, auctions. Module 3 is largely about this.
 
 **Zero-sum vs. non-zero-sum:**
-- *Zero-sum:* One player's gain is exactly another's loss. Σᵢ uᵢ = constant for every strategy profile. Pure competition: poker (chips redistribute), market share (fixed total). Pure adversarial AI.
+- *Zero-sum:* One player's gain is exactly another's loss — the total payout stays the same no matter what anyone does. Every dollar gained by one player is a dollar lost by another. Examples: poker (chips just move between players), fixed-size market share. Pure adversarial AI.
 - *Non-zero-sum:* Players can jointly create or destroy value. The possible total payoff varies by strategy profile. Most real situations: trade (creates value), price wars (destroys value for both), cooperation on shared infrastructure.
 
 **One-shot vs. repeated:**
@@ -89,19 +89,18 @@ Before diving into solution concepts (Days 15–18), you need to recognise the m
 
 ## The Formal Picture
 
-**Definition (strategic form game):**
+**A game defined precisely:**
 
-A finite strategic form game is a tuple G = (N, {Sᵢ}ᵢ∈N, {uᵢ}ᵢ∈N) where:
-- N = {1, 2, ..., n} is a finite set of players
-- Sᵢ is a finite set of pure strategies for player i
-- uᵢ: S₁ × S₂ × ... × Sₙ → ℝ is player i's payoff function
-- A strategy profile s = (s₁, s₂, ..., sₙ) ∈ S = ×ᵢ Sᵢ specifies one strategy for each player
+Every game in this module consists of:
+- A set of **players** — everyone with their own objective (you, a competitor, a user, an RL agent)
+- For each player, a set of **strategies** — their available choices
+- A **payoff function** for each player — their outcome given the full combination of everyone's choices
 
-**Notation convention:** s₋ᵢ = (s₁, ..., sᵢ₋₁, sᵢ₊₁, ..., sₙ) denotes the strategies of all players *except* i. So uᵢ(sᵢ, s₋ᵢ) is player i's payoff when they play sᵢ and everyone else plays s₋ᵢ. This notation will appear in every subsequent definition.
+The shorthand **s₋ᵢ** (read "s minus i") means "everyone's strategy *except* player i's." It lets you ask: "What's the best choice for player i, given what everyone else is doing?" This shorthand appears throughout Module 2 — it is just a compact way to say "all other players."
 
-**Rationality assumption:** A player is *rational* if they choose the strategy that maximises their own payoff, given their beliefs about what others will do. This is the same maximisation as in Module 1 — the new ingredient is that beliefs about others must themselves be strategic.
+**Rationality assumption:** A player is *rational* if they choose the strategy that gives them the best outcome, given their beliefs about what others will do. This is the same maximisation as in Module 1 — the new ingredient is that beliefs about others must themselves be strategic.
 
-**Common knowledge of rationality:** In classical game theory, it is assumed that all players are rational, all players know all players are rational, all players know all players know all players are rational, and so on to infinity. This is "common knowledge of rationality" — a strong assumption that we will critically examine throughout Module 2.
+**Common knowledge of rationality:** Classical game theory assumes all players are rational, all players *know* all players are rational, all players *know that all players know* this, and so on infinitely. This is a strong assumption — one we will test throughout Module 2.
 
 ---
 
