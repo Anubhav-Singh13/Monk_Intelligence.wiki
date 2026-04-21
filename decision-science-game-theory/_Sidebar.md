@@ -102,3 +102,8 @@
 - [**5.8 Rest & Synthesise**](day-63-rest-synthesise)
 - [5.9 Integration: One Framework](day-64-integration)
 - [**5.10 Capstone: The Full Game**](day-65-capstone)
+
+## 📈 Addendum
+*Applied deep-dives · Read after completing the course*
+
+- [**A.1 Investing in Share Markets**](addendum-01-share-market-investing)

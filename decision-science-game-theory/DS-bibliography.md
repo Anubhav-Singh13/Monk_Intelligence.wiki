@@ -320,6 +320,76 @@
 
 ---
 
+---
+
+## Addendum A — Share Market Investing
+
+### Malkiel, Burton G. *A Random Walk Down Wall Street*. 13th ed. W.W. Norton & Company, 2024.
+
+**Role in addendum:** The primary practical spine of Addendum A. The definitive lay-academic treatment of the Efficient Market Hypothesis and its implications for individual investors. Malkiel synthesises fifty years of empirical finance research into a coherent investment philosophy without requiring mathematical sophistication.
+
+**Coverage:** Part I (Stocks and Their Value) builds the case against technical and fundamental analysis. Part III (The New Investment Technology) covers Modern Portfolio Theory and CAPM. Part IV (A Practical Guide) gives the actionable recommendations — tax-advantaged accounts, index funds, rebalancing.
+
+**Hardest section:** Chapter 9 (Behavioural Finance) — requires familiarity with the Module 1 biases to appreciate fully.
+
+**Favoured intuition:** Institutional and empirical. Malkiel's evidence accumulates rather than theorises. After this book, the burden of proof rests with the active manager.
+
+**Addendum sections relying on it most:** The EMH as Nash equilibrium, the practical investor recommendations.
+
+---
+
+### Shiller, Robert J. *Irrational Exuberance*. 3rd ed. Princeton University Press, 2015.
+
+**Role in addendum:** The counterweight to Malkiel — Shiller's case that markets are driven by narrative and psychology, and that prices can deviate from fundamentals for long periods. Both Malkiel and Shiller are correct; they are describing different aspects of the same market.
+
+**Coverage:** Chapter 1 (The Stock Market Level in Historical Perspective) introduces CAPE. Chapters 3–4 (Precipitating Factors, Amplification Mechanisms) trace how bubbles form. Chapter 8 (Psychological Anchors) connects directly to Modules 1 and 5.
+
+**Hardest section:** Chapter 11 (Efficient Markets, Random Walks, and Bubbles) — Shiller's direct engagement with the EMH. Worth reading after Malkiel.
+
+**Favoured intuition:** Historical and narrative. Shiller's charts are among the most instructive in all of finance.
+
+**Addendum sections relying on it most:** Behavioural biases as mispricings; bubbles as coordination equilibria.
+
+---
+
+### Grossman, Sanford J. & Stiglitz, Joseph E. "On the Impossibility of Informationally Efficient Markets." *American Economic Review*, 70(3):393–408, 1980.
+
+**Why it matters:** The formal proof that perfect price efficiency is impossible: if prices fully reflected all information, no one would pay to collect it, causing prices to stop reflecting information. The equilibrium is partial efficiency, where the marginal informed trader earns just enough to cover their information costs. The theoretical foundation for understanding *why* active management survives even though most active managers underperform.
+
+**Where to find it:** JSTOR; AEA website.
+
+**Read:** Pages 393–400 (the model and main result). The technical appendix is for L3 readers.
+
+**Addendum section:** EMH as Nash equilibrium.
+
+---
+
+### Barber, Brad M. & Odean, Terrance. "Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors." *Journal of Finance*, 55(2):773–806, 2000. DOI: `10.1111/0022-1082.00226`.
+
+**Why it matters:** The landmark empirical paper on retail investor underperformance. Using brokerage account data for 66,465 US households, Barber & Odean show that the most active 20% of traders earn 6.5% per year less than the least active 20% — driven by overconfidence and transaction costs, not bad stock picking. The data is from the 1990s; the behavioural mechanism is timeless and has been replicated across markets worldwide.
+
+**Where to find it:** Wiley Online Library; Odean's faculty page at UC Berkeley.
+
+**Read:** Introduction, Section II (Data), and Section IV (Results). Section III is the statistical methodology — skim unless L2.
+
+**Addendum section:** Overconfidence and its market costs.
+
+---
+
+### Harris, Larry. *Trading and Exchanges: Market Microstructure for Practitioners*. Oxford University Press, 2003.
+
+**Role in addendum:** The definitive reference on how equity markets actually work mechanically — order books, market makers, bid-ask spreads, transaction costs, and the information economics of trading. Dense but comprehensive; the relevant chapters can be read in isolation.
+
+**Coverage:** Chapters 1–4 (Introduction to Trading and Market Structure) explain the mechanics. Chapter 9 (Why People Trade) is particularly useful — it classifies traders by their information status and explains why spreads exist. Chapter 14 (Liquidity) connects to transaction cost analysis.
+
+**Hardest section:** Chapters 17–20 on market design and regulation — relevant for L3 readers interested in exchange design as a mechanism design problem.
+
+**Favoured intuition:** Practitioner-first. Harris builds from the mechanics of a trading desk outward to theory.
+
+**Addendum section:** The market as a mechanism; bid-ask spreads; limit vs. market orders.
+
+---
+
 ## Optional Deeper Dives
 
 | Work | Why it's worth it | After which day |

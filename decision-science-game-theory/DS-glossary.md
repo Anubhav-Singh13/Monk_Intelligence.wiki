@@ -60,6 +60,11 @@
 **Formal:** A rooted directed tree where decision nodes (squares) represent agent choices, chance nodes (circles) represent stochastic outcomes with associated probabilities, and terminal nodes carry payoffs. Solved by backward induction.
 **Introduced:** Day 10
 
+### Diversification
+**Plain:** Holding many assets reduces risk without reducing expected return — because the random wobbles of individual stocks partially cancel each other out.
+**Formal:** For a portfolio of n assets with equal weights, variance σ²_p = σ²/n + [(n−1)/n]·ρ·σ², where ρ is the average pairwise correlation. As n → ∞: σ²_p → ρ·σ² (systematic risk floor). The unsystematic component σ²/n → 0 "for free" — the market does not compensate you for bearing it.
+**Introduced:** Addendum A (see also Day 62 — Portfolio Thinking)
+
 ### Dominant Strategy
 **Plain:** A strategy is dominant if it gives you the best outcome no matter what anyone else does — you play it without needing to predict others.
 **Formal:** Strategy sᵢ strictly dominates sᵢ' if uᵢ(sᵢ, s₋ᵢ) > uᵢ(sᵢ', s₋ᵢ) for all s₋ᵢ ∈ S₋ᵢ. A weakly dominant strategy replaces strict inequality with ≥.
@@ -220,10 +225,20 @@
 **Formal:** VoI = E[maxₐ u(a, θ) | learn θ] − maxₐ E[u(a, θ)]. The Expected Value of Perfect Information (EVPI) assumes you learn θ exactly; the Expected Value of Sample Information (EVSI) accounts for imperfect signals.
 **Introduced:** Day 9
 
+### Alpha (Investment)
+**Plain:** The return you earn above and beyond what your level of market risk would predict — genuine skill, not just market exposure.
+**Formal:** α = r_i − [r_f + β_i(r_m − r_f)], where r_i is the asset's return, r_f the risk-free rate, β_i the asset's market beta, and r_m the market return. Positive alpha implies outperformance unexplained by systematic risk. After fees and transaction costs, most actively managed funds show α ≤ 0.
+**Introduced:** Addendum A
+
 ### A/B Test (Randomised Controlled Experiment)
 **Plain:** Split your users into two groups, show each a different version, and measure the difference — sounds simple, but the statistical inference is subtler than most practitioners realise.
 **Formal:** An A/B test is a randomised experiment where units are i.i.d. assigned to treatment T or control C. Under SUTVA, the average treatment effect τ = E[Y(1) − Y(0)] is estimated by the difference in group means. Inference requires pre-registration of sample size, metric, and stopping rule.
 **Introduced:** Day 53
+
+### Adverse Selection (Markets)
+**Plain:** When the counterparty in a trade may know something you don't, the act of them being willing to trade is itself bad news — you face the worst possible pool of sellers.
+**Formal:** In a double auction, the bid-ask spread partly compensates the market maker for adverse selection risk: the probability that the incoming order is from an informed trader who knows the asset is worth more (buy order) or less (sell order) than the quoted price. Spread = 2λσ_v where λ is the probability of an informed trade and σ_v is the variance of the asset's true value.
+**Introduced:** Addendum A (see also Day 27 — Information Asymmetry)
 
 ### Barbell Strategy
 **Plain:** Put most of your resources in safe, boring assets and a small fraction in high-risk, high-upside bets — nothing in the middle where moderate risk meets moderate return.
@@ -234,6 +249,11 @@
 **Plain:** The best outcome you can achieve if the negotiation fails and you walk away — your outside option, which sets your reservation price.
 **Formal:** BATNA defines negotiator i's reservation value rᵢ: the minimum (for sellers) or maximum (for buyers) agreement value at which participation is individually rational. An agreement is reached only if the ZOPA {[r_buyer, r_seller]} is non-empty.
 **Introduced:** Day 59
+
+### Beta (Market Risk)
+**Plain:** A stock's beta measures how much it moves relative to the overall market — beta of 1.5 means the stock rises or falls 50% more than the market on average.
+**Formal:** β_i = Cov(r_i, r_m) / Var(r_m). The CAPM predicts E[r_i] = r_f + β_i·(E[r_m]−r_f). Beta captures only systematic (non-diversifiable) risk; idiosyncratic risk is priced out by diversification.
+**Introduced:** Addendum A
 
 ### Bellman Equation
 **Plain:** The value of being in a state equals the immediate reward plus the discounted value of the best next state — a recursive identity that lets you compute long-run value one step at a time.
@@ -265,10 +285,20 @@
 **Formal:** A dark pattern is an adversarial nudge: a choice-architecture manipulation in which the "nudger" (designer) and the "nudgee" (user) have misaligned objectives, so that the mechanism that steers behaviour maximises the designer's utility at the cost of user welfare.
 **Introduced:** Day 52
 
+### Disposition Effect
+**Plain:** Investors tend to sell winners too early (to lock in the feeling of a gain) and hold losers too long (to avoid realising a loss) — the opposite of what the tax code and expected-value reasoning recommend.
+**Formal:** A behavioural pattern documented by Shefrin & Statman (1985) arising from prospect theory: the S-shaped value function v(x) makes realising a gain feel good and realising a loss feel bad, causing the reference point (purchase price) to anchor ongoing sell/hold decisions even though the purchase price is a sunk cost irrelevant to future expected returns.
+**Introduced:** Addendum A
+
 ### Discount Factor (δ and γ)
 **Plain:** How much you value future payoffs relative to today. In RL, γ makes future rewards worth less. In game theory, δ reflects patience and the probability the game continues.
 **Formal:** In RL: Gₜ = Σ_{k=0}^∞ γᵏ R_{t+k+1}, γ ∈ [0,1). In repeated games: δ = (1−p_exit)·ρ where p_exit is the probability the relationship ends each period and ρ is the pure time discount. Higher δ supports cooperation via Folk Theorem.
 **Introduced:** Day 21 (game theory), Day 41 (RL)
+
+### Efficient Market Hypothesis (EMH)
+**Plain:** In a competitive market, prices quickly incorporate all available information — so you cannot consistently beat the market using publicly known data.
+**Formal:** Fama (1970) defines three forms: (1) weak: prices reflect all past price data; (2) semi-strong: prices reflect all public information (P_t = E[P_{t+1}+D_{t+1} | I_t]/(1+r)); (3) strong: prices reflect all information including private. The semi-strong form is most empirically supported for liquid markets, though not perfectly.
+**Introduced:** Addendum A
 
 ### Efficient Frontier
 **Plain:** The set of portfolios that offer the highest expected return for each level of risk — you cannot do better without accepting more risk.
@@ -374,6 +404,11 @@
 **Plain:** The range of deal terms that both parties would prefer to no deal — if there is no overlap between what the buyer is willing to pay and what the seller is willing to accept, no agreement is possible.
 **Formal:** ZOPA = [r_seller, r_buyer] when r_buyer ≥ r_seller; empty otherwise. Any agreement x ∈ ZOPA is individually rational for both parties. Bargaining theory (Rubinstein, Nash) predicts which point in the ZOPA is selected based on patience parameters and threat points.
 **Introduced:** Day 59
+
+### Volatility Drag
+**Plain:** Volatile investments grow more slowly than their arithmetic average return suggests — because a 50% loss requires a 100% gain to recover, not a 50% gain.
+**Formal:** r_geometric ≈ r_arithmetic − σ²/2. The gap between arithmetic mean and geometric mean equals half the variance. For a strategy with 30% annual volatility, the geometric return is ~4.5% below the arithmetic return. This is why leveraged ETFs reliably underperform their stated multiple over any period beyond one day, and why volatility is a direct cost in compounding portfolios.
+**Introduced:** Addendum A
 
 ---
 
