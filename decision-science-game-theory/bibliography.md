@@ -166,6 +166,90 @@
 
 ---
 
+### 9. Christiano, Paul et al. "Deep Reinforcement Learning from Human Preferences." *Advances in Neural Information Processing Systems (NeurIPS)*, 30, 2017. arXiv: `1706.03741`.
+
+**Why it matters:** The paper that gave RLHF its modern form: a human comparator labelling pairs of trajectory clips, a reward model trained on those preferences, and PPO fine-tuning — exactly the pipeline used in InstructGPT and GPT-4. Highly readable at 9 pages.
+
+**Where to find it:** `arxiv.org/abs/1706.03741`; also on OpenAI's blog.
+
+**Read:** Sections 1–3 (motivation and method). Section 4 (experiments on Atari and MuJoCo) is instructive but not required for the RLHF conceptual foundation.
+
+**Day:** 50 (primary source for RLHF pipeline).
+
+---
+
+### 10. Bai, Yuntao et al. "Constitutional AI: Harmlessness from AI Feedback." Anthropic, 2022. arXiv: `2212.08073`.
+
+**Why it matters:** Introduces Constitutional AI (CAI): having the model critique and revise its own outputs using a written constitution, then using AI-generated preference labels (rather than human harm labels) to train the reward model. Reduces reliance on human labellers for sensitive content, and introduces the idea of principle-based alignment.
+
+**Where to find it:** `arxiv.org/abs/2212.08073`; Anthropic research page.
+
+**Read:** Abstract, Introduction, and Sections 2–3. The full experimental detail is extensive — focus on the two-phase CAI pipeline description.
+
+**Day:** 50 (primary source for Constitutional AI).
+
+---
+
+### 11. Rochet, Jean-Charles & Tirole, Jean. "Platform Competition in Two-Sided Markets." *Journal of the European Economic Association*, 1(4):990–1029, 2003.
+
+**Why it matters:** The foundational paper on two-sided market economics. Derives the Rochet-Tirole pricing formula, explains why platform pricing defies single-sided intuitions (subsidise one side, monetise the other), and shows why the allocation of costs between sides depends on cross-side elasticities.
+
+**Where to find it:** JSTOR; MIT Press Journals; Jean Tirole's website at Toulouse School of Economics.
+
+**Read:** Sections 1–3 (model setup and main results). Section 4 (welfare analysis) is for L3 readers.
+
+**Day:** 51 (primary source for platform mechanism design).
+
+---
+
+### 12. Granovetter, Mark S. "The Strength of Weak Ties." *American Journal of Sociology*, 78(6):1360–1380, 1973.
+
+**Why it matters:** One of the most-cited papers in sociology. Demonstrates empirically that weak acquaintances (not close friends) are the primary channel through which new job opportunities and novel information flow — because they bridge different social clusters. Directly foundational to Day 57's network strategy content.
+
+**Where to find it:** JSTOR; University of Chicago Press Journals.
+
+**Read:** In full — 20 pages, highly readable. Sections 1–3 build the theory; Section 4 applies it to job search.
+
+**Day:** 57 (primary source for network strategy and structural holes).
+
+---
+
+### 13. Markowitz, Harry. "Portfolio Selection." *Journal of Finance*, 7(1):77–91, 1952.
+
+**Why it matters:** The 14-page paper that created modern portfolio theory. Proves that rational investors should choose portfolios on the efficient frontier (maximum return for given risk), and that diversification reduces variance without proportionally reducing expected return. The conceptual spine of Day 62.
+
+**Where to find it:** JSTOR; Wiley Online Library.
+
+**Read:** In full — 14 pages, mathematically accessible. The mean-variance framework is presented with full clarity.
+
+**Day:** 62 (primary source for portfolio thinking and the efficient frontier).
+
+---
+
+### 14. Johari, Ramesh, Pete Koomen, Leonid Pekelis & David Walsh. "Peeking at A/B Tests: Why It Matters, and What to Do About It." *Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, pp. 1517–1525, 2017. DOI: `10.1145/3097983.3097992`.
+
+**Why it matters:** The paper that formalised the "peeking problem" in A/B testing and introduced mSPRT (mixture Sequential Probability Ratio Test) as an always-valid inference procedure — allowing practitioners to peek at results continuously without inflating Type I error rates. Used daily at LinkedIn, Airbnb, and most major tech platforms.
+
+**Where to find it:** ACM Digital Library; preprint at `arxiv.org/abs/1512.04922`.
+
+**Read:** Sections 1–4 (problem formulation and the mSPRT construction). Section 5 (empirical validation at LinkedIn) demonstrates the practical stakes.
+
+**Day:** 53 (primary source for sequential A/B testing).
+
+---
+
+### 15. Flyvbjerg, Bent. "From Nobel Prize to Project Management: Getting Risks Right." *Project Management Journal*, 37(3):5–15, 2006.
+
+**Why it matters:** Formalises reference class forecasting into a four-step practitioner method, drawing on decades of infrastructure project data to show that the planning fallacy is systematic and quantifiable — and directly correctable by outside-view base rates. The methodological companion to Kahneman's inside/outside view distinction.
+
+**Where to find it:** Wiley Online Library; also available on Flyvbjerg's faculty page at Oxford Said Business School.
+
+**Read:** In full — 10 pages. The four-step method (Sections 3–4) is directly actionable.
+
+**Day:** 60 (primary source for reference class forecasting).
+
+---
+
 ## Video Lectures & Courses
 
 ### 1. Polak, Ben. *Game Theory (ECON 159)*. Yale Open Courses, 2007.
@@ -240,10 +324,16 @@
 
 | Work | Why it's worth it | After which day |
 |------|-------------------|-----------------|
-| Russell, Stuart. *Human Compatible: Artificial Intelligence and the Problem of Control*. Viking, 2019. | The most compelling book-length argument for preference-based AI and alignment by design. Deepens Day 52 significantly. | Day 52 |
+| Russell, Stuart. *Human Compatible: Artificial Intelligence and the Problem of Control*. Viking, 2019. | The most compelling book-length argument for preference-based AI and alignment by design. Deepens Days 50 and 54 significantly. | Day 50 |
 | Axelrod, Robert. *The Evolution of Cooperation*. Basic Books, 1984. | Full book treatment of the tournament results summarised in the 1981 paper. Richer case studies and implications. | Day 23 |
-| Roughgarden, Tim. *Twenty Lectures on Algorithmic Game Theory*. Cambridge University Press, 2016. Free: `timroughgarden.org`. | Graduate textbook for Day 39's material. Chapters 1–5 are accessible; go deeper for L3. | Day 39 |
-| Tetlock, Philip & Gardner, Dan. *Superforecasting: The Art and Science of Prediction*. Crown, 2015. | Decades of forecasting research distilled into practical calibration training. Directly applicable to Days 4, 5, and 63. | Day 63 |
+| Roughgarden, Tim. *Twenty Lectures on Algorithmic Game Theory*. Cambridge University Press, 2016. Free: `timroughgarden.org`. | Graduate textbook for Day 38's Price of Anarchy material. Chapters 1–5 are accessible; go deeper for L3. | Day 38 |
+| Tetlock, Philip & Gardner, Dan. *Superforecasting: The Art and Science of Prediction*. Crown, 2015. | The empirical backbone of Day 61 — the Good Judgment Project results, how superforecasters think, and what separates them from experts. Read before or after Day 61. | Day 61 |
 | Osborne, Martin J. *An Introduction to Game Theory*. Oxford University Press, 2004. Free PDF: `economics.utoronto.ca/osborne/igt/`. | A clean, freely available alternative to Tadelis for the formal game theory material. Excellent exercises. | Day 14 |
 | Fudenberg, Drew & Tirole, Jean. *Game Theory*. MIT Press, 1991. | The graduate-level reference — encyclopaedic and rigorous. For L3 readers or when Tadelis leaves gaps. | Day 38 |
 | Milgrom, Paul. *Putting Auction Theory to Work*. Cambridge University Press, 2004. | Deep dive into auction design for practitioners — spectrum auctions, combinatorial auctions. After Day 26 for L2. | Day 26 |
+| Burt, Ronald S. *Structural Holes: The Social Structure of Competition*. Harvard University Press, 1992. | Book-length treatment of brokerage, information arbitrage, and network positioning strategy — extends Day 57's content for anyone thinking seriously about career or organisational network design. | Day 57 |
+| Ariely, Dan & Wertenbroch, Klaus. "Procrastination, Deadlines, and Performance: Self-Control by Precommitment." *Psychological Science*, 13(3):219–224, 2002. | The clean experimental evidence behind commitment devices: students given self-imposed deadlines outperform those with free choice, even when the deadlines are binding. Six pages, directly actionable after Day 58. | Day 58 |
+| Laibson, David. "Golden Eggs and Hyperbolic Discounting." *Quarterly Journal of Economics*, 112(2):443–477, 1997. | The landmark economics paper formalising quasi-hyperbolic discounting and its implications for savings, consumption, and commitment devices. More technical than Day 58 — for L2/L3 readers wanting the formal model. | Day 58 |
+| Mnih, Volodymyr et al. "Playing Atari with Deep Reinforcement Learning." arXiv: `1312.5602`, 2013. | The DQN preprint (precursor to the 2015 Nature paper, Landmark Paper 6). Explains experience replay and fixed Q-targets in more pedagogical detail. Useful supplement after Days 44–45. | Day 45 |
+| Silver, David et al. "Mastering the Game of Go without Human Knowledge." *Nature*, 550:354–359, 2017. DOI: `10.1038/nature24270`. | AlphaGo Zero — self-play from scratch using MCTS + neural network, no human data. The clearest demonstration that multi-agent self-play produces superhuman policies. Directly relevant to Days 48 and 54. | Day 48 |
+| Kahneman, Daniel, Lovallo, Dan & Sibony, Olivier. "Before You Make That Big Decision…" *Harvard Business Review*, June 2011. | Practical 12-question checklist for auditing strategic recommendations for cognitive bias — the decision-hygiene toolkit from Day 60 operationalised for organisations. 10 pages, immediately applicable. | Day 60 |
