@@ -1,8 +1,8 @@
 ## 🎯 Decision Science & Game Theory
-- [🏠 Home](README)
-- [📋 Learning Path](learning-path)
-- [📚 Bibliography](bibliography)
-- [🔤 Glossary](glossary)
+- [🏠 Home](DS-README)
+- [📋 Learning Path](DS-learning-path)
+- [📚 Bibliography](DS-bibliography)
+- [🔤 Glossary](DS-glossary)
 
 ---
 
