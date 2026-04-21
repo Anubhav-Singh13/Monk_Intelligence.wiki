@@ -10,11 +10,11 @@
 
 It is 1654. The Chevalier de Méré, a French nobleman with a gambling problem, has noticed something strange. He has been winning consistently by betting that a 6 will appear at least once in four rolls of a die. But a similar bet — that double sixes appear at least once in 24 rolls of two dice — is losing him money. Both bets feel roughly equivalent. Why is one profitable and one not?
 
-He writes to his friend Blaise Pascal. Pascal writes to Pierre de Fermat. The two mathematicians — one a prodigy, one a civil servant — exchange a series of letters that effectively invent probability theory.
+He writes to his friend Blaise Pascal. Pascal writes to Pierre de Fermat. The two mathematicians exchange a series of letters that effectively invent probability theory.
 
-At the centre of their exchange is a single idea that every subsequent decision theory rests on: **when outcomes are uncertain, the rational way to value a gamble is to weight each outcome by its probability and sum.** Expected value.
+At the centre of their exchange is a single idea that every subsequent decision theory rests on: **when outcomes are uncertain, the rational way to value a gamble is to weight each outcome by its probability and sum.** That is expected value.
 
-Before we critique it (Day 3 will show it is incomplete as a model of human choice), we need to understand it well enough to use it and to know when it fails.
+Before we critique it (Day 3 will show it is incomplete as a model of human choice), you need to understand it well enough to use it — and to know when it fails.
 
 ---
 
@@ -22,22 +22,22 @@ Before we critique it (Day 3 will show it is incomplete as a model of human choi
 
 Start with the simplest possible gamble. A fair coin: Heads you win $10, Tails you win $0. What is this gamble *worth*?
 
-Intuitively: half the time you get $10, half the time you get $0. On average, you get $5. The gamble is worth $5.
+Half the time you get $10, half the time you get $0. On average, you get $5. The gamble is worth $5.
 
-That calculation — probability × outcome, summed over all possibilities — is expected value.
+That calculation — multiply each outcome by its probability, then add them up — is expected value (EV).
 
 ```
 EV = (0.5 × $10) + (0.5 × $0) = $5
 ```
 
-Now, the Chevalier de Méré's puzzle. 
+Now, the Chevalier de Méré's puzzle.
 
 **Bet 1:** Roll one die four times. Win if at least one 6 appears.
 - P(no 6 in one roll) = 5/6
 - P(no 6 in four rolls) = (5/6)⁴ = 625/1296 ≈ 0.4823
 - P(at least one 6) = 1 − 0.4823 = **0.5177**
 
-The probability of winning is slightly above 50%. With a fair bet (win $1, lose $1), the expected value per play is:
+The probability of winning is slightly above 50%. With a fair bet (win $1, lose $1):
 
 ```
 EV = (0.5177 × $1) + (0.4823 × −$1) = +$0.035
@@ -56,17 +56,17 @@ Probability of winning is slightly *below* 50%.
 EV = (0.4914 × $1) + (0.5086 × −$1) = −$0.017
 ```
 
-Negative — a losing bet. By a small margin, but over thousands of plays the house wins. De Méré's intuition that the bets were "equivalent" was wrong by exactly this margin.
+Negative — a losing bet. By a small margin, but over thousands of plays the house wins. De Méré's instinct that the bets were "equivalent" was wrong by exactly this margin.
 
-**The lesson:** Expected value turns vague intuitions about "roughly equivalent" into precise comparisons. Small differences in probability compound into large differences in long-run outcome.
+**The lesson:** EV turns vague intuitions about "roughly equivalent" into precise comparisons. Small differences in probability compound into large differences in long-run outcome.
 
 ---
 
 ### EV in AI product decisions
 
-Expected value is not just a gambling tool. Every A/B test decision is an EV calculation. Every feature prioritisation is an EV comparison. Every model deployment decision involves uncertain outcomes weighted by probabilities.
+Expected value is not just a gambling tool. Every A/B test decision is an EV calculation. Every feature prioritisation is an EV comparison. Every model deployment involves uncertain outcomes weighted by probabilities.
 
-Here is a concrete product example:
+Here is a concrete product example.
 
 You are deciding whether to ship a recommendation algorithm change. Your best estimates:
 - 60% chance it increases 7-day retention by 2 percentage points (worth $400K/month in revenue)
@@ -85,42 +85,21 @@ Ship it. But notice what this calculation forces you to do: **explicitly state y
 
 ## The Formal Picture
 
-**Definition.** For a discrete lottery *L* = {(x₁, p₁), (x₂, p₂), ..., (xₙ, pₙ)} where xᵢ are outcomes and pᵢ are probabilities (with Σpᵢ = 1):
+For a decision with multiple possible outcomes, each with a probability and a value, the expected value is:
 
 ```
-EV(L) = Σᵢ pᵢ · xᵢ
-       = p₁x₁ + p₂x₂ + ... + pₙxₙ
+EV = (probability of outcome 1 × value 1) + (probability of outcome 2 × value 2) + ...
 ```
 
-For a continuous probability distribution with density f(x):
-
-```
-EV = ∫ x · f(x) dx
-```
-
-You will only need the continuous version on Day 9 (Value of Information). The discrete version is sufficient for everything through Day 8.
+You will only need the more advanced continuous version on Day 9 (Value of Information). The version above is sufficient for everything through Day 8.
 
 ---
 
-**The law of large numbers (why EV matters)**
+**The law of large numbers — why EV matters**
 
-EV is most meaningful as a long-run average. If you play a gamble with EV = $5 once, you might win $10 or $0. If you play it 10,000 times, your average payoff per play will be close to $5 — and the deviation from $5 shrinks as the number of plays grows.
+EV is most meaningful as a long-run average. If you play a gamble with EV = $5 once, you might win $10 or $0. If you play it 10,000 times, your average payoff per play will be close to $5 — and the gap from $5 shrinks as the number of plays grows.
 
-Formally: if X₁, X₂, ... are independent and identically distributed with EV = μ, then (X₁ + ... + Xₙ)/n → μ as n → ∞ (the Weak Law of Large Numbers).
-
-**The critical implication:** EV reasoning is most reliable when you will face *many similar decisions* — not when you will face a decision once. A venture capital firm making 100 investments should maximise EV. An individual making one career-bet of their life cannot simply apply EV mechanics, because the law of large numbers does not apply to n = 1. This distinction will be crucial on Day 3 and Day 13.
-
----
-
-**Decision rule under expected value**
-
-Given a set of options {A₁, A₂, ..., Aₖ}, the EV-maximising decision is:
-
-```
-A* = argmax_i EV(Aᵢ)
-```
-
-If you must choose between taking a job offer with uncertain outcomes versus staying in your current role, EV says: compute the probability-weighted average outcome of each, pick the higher one.
+**The critical implication:** EV reasoning is most reliable when you will face *many similar decisions* — not when you face a decision once. A venture capital firm making 100 investments should maximise EV. An individual making one career-bet of their life cannot simply apply EV mechanics, because repeating the situation thousands of times is not an option. This distinction will be crucial on Day 3 and Day 13.
 
 ---
 
@@ -152,24 +131,20 @@ EV says these are equivalent. But if you need exactly $40,000 to pay your mortga
 
 **Limitation 2: The St. Petersburg Paradox.**
 
-Consider this gamble: flip a fair coin repeatedly until Heads appears. Win $2ⁿ where n is the number of flips. 
-- Heads on flip 1: win $2. P = 1/2.
-- Heads on flip 2: win $4. P = 1/4.
-- Heads on flip n: win $2ⁿ. P = 1/2ⁿ.
+Consider this gamble: flip a fair coin repeatedly until Heads appears. Win $2ⁿ where n is the number of flips.
+- Heads on flip 1: win $2. Probability = 1/2.
+- Heads on flip 2: win $4. Probability = 1/4.
+- Heads on flip n: win $2ⁿ. Probability = 1/2ⁿ.
 
-```
-EV = Σₙ (1/2ⁿ) × 2ⁿ = Σₙ 1 = ∞
-```
-
-The expected value is infinite. Yet no sane person would pay more than ~$20 to play this game. EV fails here because the huge but astronomically improbable payoffs carry too much weight. This paradox — posed by Nicolas Bernoulli in 1713 — motivated the invention of utility theory, which is Day 3's subject.
+The expected value of this game is infinite. Yet no sane person would pay more than ~$20 to play. EV fails here because the huge but astronomically improbable payoffs carry too much weight. This paradox — posed by Nicolas Bernoulli in 1713 — motivated the invention of utility theory, which is Day 3's subject.
 
 **Limitation 3: EV requires calibrated probabilities.**
 
 Expected value is only as good as your probability estimates. If your 60% is actually 30%, your EV calculation is wrong. We will address this directly on Days 4–5 (probability calibration and Bayesian updating). For now: treat EV calculations as only as reliable as the probability estimates that feed them.
 
-**Limitation 4: EV is a description of the rational model, not actual human behaviour.**
+**Limitation 4: EV describes the rational model, not actual human behaviour.**
 
-Humans do not maximise expected value — they systematically deviate from it in predictable ways (Days 6–8). This is not a reason to abandon EV; it is a reason to use it as a *prescription* for how to decide and as a *diagnostic* for spotting your own biases.
+Humans do not maximise expected value — they systematically deviate from it in predictable ways (Days 6–8). This is not a reason to abandon EV. It is a reason to use it as a *prescription* for how to decide and as a *diagnostic* for spotting your own biases.
 
 ---
 
@@ -255,9 +230,9 @@ Think about the difference between winning $1M and winning $2M. Is the second mi
 
 ## Connect It Back
 
-Yesterday you learned that most decisions feel like System 2's work but are often System 1's. Today you built System 2's primary tool: a precise, computable way to evaluate uncertain choices. Expected value is the rational baseline — the answer to "what *should* a purely rational agent do?"
+Yesterday you learned that most decisions feel like System 2's work but are often System 1's. Today you built System 2's primary tool: a precise, computable way to evaluate uncertain choices. Expected value is the rational baseline — the answer to "what *should* a rational person do?"
 
-But notice what we brushed past: two gambles with identical expected values can be very different propositions depending on your financial situation, your variance tolerance, and — crucially — the shape of your relationship to money. A gain of $100 is not twice as valuable to most people as a gain of $50. The EV model assumes it is.
+But notice what we brushed past: two gambles with identical expected values can be very different propositions depending on your financial situation, your tolerance for risk, and — crucially — the shape of your relationship to money. A gain of $100 is not twice as valuable to most people as a gain of $50. The EV model assumes it is.
 
 Tomorrow we fix this. The fix is **utility theory** — and it will explain why buying insurance is rational, why startups take asymmetric bets, and why the St. Petersburg Paradox disappears once you stop measuring value in dollars.
 

@@ -96,23 +96,17 @@ Three interpretations of probability exist, and you need to know which one you a
 > A) Linda is a bank teller.
 > B) Linda is a bank teller who is active in the feminist movement.
 
-85% of people in early studies chose B. But P(B) ≤ P(A) always — a conjunction cannot exceed either of its parts. The description makes B feel more *representative* of Linda, which System 1 converts into "more probable." This is pure calibration failure.
+85% of people in early studies chose B. But the probability of two things both being true can never be higher than the probability of either one alone. Linda being a feminist bank teller requires her to be a bank teller — so it cannot be more likely. The description makes B feel more *representative* of Linda, which System 1 converts into "more probable." This is pure calibration failure.
 
 ---
 
 ## The Formal Picture
 
-**Calibration definition:** A forecasting system is perfectly calibrated if, for every stated probability p ∈ [0,1], the empirical frequency of events in the class {events assigned probability p} converges to p.
+**Calibration defined:** A forecaster is perfectly calibrated if, for every confidence level they use, the fraction of events that actually happen matches that confidence level. If you say "70% confident" about 100 different things, roughly 70 of them should come true — not 50, not 90. If you said "90% confident" about another batch and only 60 came true, you are overconfident.
 
-Formally: if *n(p)* events are assigned probability *p*, and *k(p)* of those events occur, then calibration requires:
+**Brier score** — the standard metric for grading probabilistic forecasts:
 
-```
-k(p) / n(p) → p   as n(p) → ∞
-```
-
-**Brier score** — the standard metric for evaluating probabilistic forecasts:
-
-For a forecast *f* ∈ [0,1] for binary event *o* ∈ {0,1}:
+For a forecast *f* (a number from 0 to 1) and a binary outcome *o* (either 0 = didn't happen, or 1 = did happen):
 
 ```
 Brier = (f − o)²
@@ -203,7 +197,7 @@ a) "Our next feature ships on time" vs. "Our next feature ships on time AND rece
 
 b) "The model improves accuracy" vs. "The model improves accuracy AND doesn't increase latency"
 
-c) For your current project: pick any single-condition success criterion and a conjunction of two conditions. Estimate both probabilities. Do they satisfy P(A ∩ B) ≤ P(A)?
+c) For your current project: pick any single-condition success criterion and a conjunction of two conditions. Estimate both probabilities. Does the two-condition probability stay lower than the single-condition one? It must logically — two things both being true can never be more likely than just one of them being true.
 
 ---
 

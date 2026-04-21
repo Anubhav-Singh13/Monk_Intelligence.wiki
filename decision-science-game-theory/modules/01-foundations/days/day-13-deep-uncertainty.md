@@ -142,27 +142,23 @@ The generalist path is most robust. Not because it's best in any individual scen
 
 ## The Formal Picture
 
-**Maximin:**
-```
-Choose a* = argmax_{a ∈ A} min_{θ ∈ Θ} u(a, θ)
-```
-Where A = action set, Θ = scenario set, u(a,θ) = payoff.
+**Maximin — in plain terms:**
 
-**Minimax regret:**
-```
-Regret(a, θ) = max_{a'} u(a', θ) − u(a, θ)
+Look at each action and identify its worst possible outcome across all scenarios. Then choose the action whose worst case is the *least bad*. You are maximising the minimum payoff.
 
-Choose a* = argmin_{a ∈ A} max_{θ ∈ Θ} Regret(a, θ)
-```
+**Minimax regret — in plain terms:**
 
-**Robustness (satisficing version):**
+For each action and each scenario, calculate regret:
 ```
-Acceptable(a, θ) = 1 if u(a, θ) ≥ threshold_θ, else 0
-
-Choose a* = argmax_{a ∈ A} Σ_{θ ∈ Θ} Acceptable(a, θ)
+Regret = (best payoff anyone could have got in that scenario) − (your actual payoff)
 ```
+Find the largest regret each action could produce. Then choose the action with the *smallest* maximum regret.
 
-**Relationship to EV:** Under known probabilities, EV dominates all three. Maximin and minimax regret are appropriate when the probability distribution is itself uncertain. Robustness is appropriate when the scenario set is incomplete.
+**Robustness — in plain terms:**
+
+Set a minimum acceptable threshold for each scenario (what counts as "good enough"). For each action, count how many scenarios it clears that threshold. Choose the action that clears the threshold in the most scenarios.
+
+**Relationship to EV:** When you know the probabilities, expected value beats all three. These tools are for when you genuinely don't — when the probability distribution itself is uncertain or the scenario set is incomplete.
 
 ---
 

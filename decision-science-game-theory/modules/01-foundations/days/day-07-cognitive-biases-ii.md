@@ -90,25 +90,20 @@ Same people. Same values. Completely different outcomes. The only difference: wh
 
 ## The Formal Picture
 
-### Loss aversion in equations
+### Loss aversion — the numbers
 
-In Prospect Theory (Day 8), the value function v(x) is defined over *gains and losses* relative to a reference point. The key property is:
-
-```
-For x < 0: |v(x)| > v(−x) for x > 0
-```
-
-More precisely: Kahneman and Tversky estimated the loss aversion coefficient λ ≈ 2.25, meaning:
+In Prospect Theory (Day 8), your sense of value is measured relative to a starting point — a gain or a loss from where you currently are. Kahneman and Tversky found that losses hit roughly 2.25 times harder than equivalent gains feel good:
 
 ```
-v(−x) = −λ · v(x)    where λ ≈ 2.25
+Loss aversion coefficient ≈ 2.25
+The pain of losing $X ≈ 2.25 × the pleasure of gaining the same $X
 ```
 
-Losing x "feels" 2.25 times worse than gaining x feels good.
+So if you find $100, you feel a certain pleasure. To feel the same intensity in the opposite direction, you'd only need to *lose* about $44.
 
-The function is also:
-- **Concave** for gains (diminishing marginal value of gains)
-- **Convex** for losses (diminishing marginal disvalue of losses — the first $100 lost hurts more than the 100th $100 lost, for large losses)
+The value curve also has these properties:
+- **In the gains zone:** each extra dollar gained matters a little less than the one before (the same diminishing returns from Day 3).
+- **In the losses zone:** the first $100 lost hurts more than the *next* $100 — losing $200 doesn't hurt twice as much as losing $100.
 
 This gives the characteristic S-shape:
 
@@ -135,7 +130,7 @@ The rational rule is simple: at each decision point, compute the *continuation v
 
 Status quo bias is not a separate mechanism — it is loss aversion applied to the *current state* as reference point. Changing from the status quo involves potential losses (what you give up) and potential gains (what you acquire). Loss aversion makes the losses feel larger, creating a net preference for staying put — even when the expected value of changing is positive.
 
-Mathematically: if the status quo is the reference point, then gains from changing (above the reference) are downweighted relative to losses from changing (below the reference). The "endowment effect" — overvaluing things simply because you own them — is the same mechanism.
+In plain terms: if the status quo is your reference point, the things you'd gain by switching feel smaller than the things you'd give up — because losses loom larger. The "endowment effect" — valuing something more just because you already own it — is the same mechanism at work.
 
 ---
 

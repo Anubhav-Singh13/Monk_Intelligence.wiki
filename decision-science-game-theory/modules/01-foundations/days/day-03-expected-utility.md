@@ -10,9 +10,9 @@
 
 Daniel Bernoulli, nephew of the man who posed the St. Petersburg Paradox, wrote a paper in 1738 that solved it — and in doing so laid the foundation for all of modern decision theory.
 
-His insight: people do not value money in direct proportion to its amount. A poor person cares enormously about gaining $100. A billionaire barely notices. The *same dollar amount* has different value to different people, and to the same person at different wealth levels.
+His insight: people do not value money in direct proportion to its amount. A poor person cares enormously about gaining $100. A billionaire barely notices. The *same dollar amount* has different value to different people — and to the same person at different wealth levels.
 
-This seems obvious once stated. But its implications are profound, and working them through will change how you think about risk, insurance, startup equity, and user behaviour.
+This seems obvious once stated. But its implications are profound. Working through them will change how you think about risk, insurance, startup equity, and user behaviour.
 
 ---
 
@@ -20,18 +20,18 @@ This seems obvious once stated. But its implications are profound, and working t
 
 ### The curved value of money
 
-Imagine you are at a wealth of $0 (just to make the math clean). You are offered a choice:
+Imagine your total wealth is currently $0 (just to keep the math clean). You are offered a choice:
 
 - **Option A:** $500,000 for certain.
 - **Option B:** Flip a fair coin. Heads: $1,000,000. Tails: $0.
 
 Both have the same expected value: $500,000. EV says you should be indifferent. But almost everyone prefers Option A — not because they are bad at math, but because the *benefit* of going from $0 to $1M is less than twice the benefit of going from $0 to $500K.
 
-Why? Think about what $500K actually buys you: financial security, reduced anxiety, the ability to make long-term plans. Going from $500K to $1M gives you more comfort — but not a second complete transformation of your situation. The first $500K is *more valuable* than the second.
+Why? Think about what $500K actually buys you: financial security, reduced anxiety, the ability to make long-term plans. Going from $500K to $1M gives you more comfort — but not a second complete transformation of your life. The first $500K is *more valuable* than the second.
 
-This is **diminishing marginal utility**: each additional dollar provides less additional satisfaction than the previous one. Not because money stops mattering, but because the *most pressing* needs get met first.
+This is called **diminishing marginal utility**: each additional dollar provides less additional satisfaction than the one before it. Not because money stops mattering, but because your most pressing needs get met first.
 
-Draw a curve of "satisfaction vs. wealth." If it were linear, the slope would be constant — every dollar worth the same. But for most people in most situations, the curve flattens as wealth grows:
+Draw a curve of "satisfaction vs. wealth." If it were a straight line, every dollar would be worth the same. But for most people in most situations, the curve flattens as wealth grows:
 
 ```
 Utility
@@ -45,24 +45,22 @@ Utility
   └─────────────────────────────── Wealth
 ```
 
-On a concave curve, the midpoint of a gamble (e.g., $500K) always has *higher utility* than the average of the utilities at the endpoints (e.g., average of U($0) and U($1M)). This is what makes people prefer certainty over a fair gamble — **risk aversion**.
+On a curve like this, the guaranteed midpoint ($500K) has *higher utility* than the average of the two extremes (average of $0 and $1M). This is what makes people prefer certainty over a fair gamble — it is called **risk aversion**, and it is not irrational. It is the correct response to how satisfaction actually scales with money.
 
 ---
 
 ### Why insurance is rational (and why EV says it shouldn't be)
 
-Expected value says buying insurance is irrational. Here's why:
+Expected value says buying insurance is irrational. Here is why.
 
-Your house is worth $400,000. There's a 0.2% chance it burns down each year. An insurer charges you $1,000/year for full coverage.
+Your house is worth $400,000. There is a 0.2% chance it burns down each year. An insurer charges you $1,000/year for full coverage.
 
-```
-EV(no insurance) = −(0.002 × $400,000) − (0.998 × $0) = −$800
-EV(with insurance) = −$1,000
-```
+- EV of no insurance: −(0.002 × $400,000) = −$800 per year
+- EV of insurance: −$1,000 per year
 
-EV says don't insure — you lose more in premiums than in expected losses. But most rational people buy insurance. Why?
+EV says do not insure — you lose more in premiums than in expected losses. But most rational people buy insurance anyway. Why?
 
-Because the *utility* of losing $400,000 (losing your home) is catastrophically worse than the utility of losing $1,000 (a premium). You're not paying $1,000 to avoid an expected $800 loss — you're paying $1,000 to avoid a *possible* catastrophe that would devastate your utility even if its expected dollar cost is less.
+Because the *satisfaction hit* of losing $400,000 — losing your home — is catastrophically worse than the satisfaction hit of losing $1,000 in premiums. You are not paying $1,000 to avoid an expected $800 loss. You are paying $1,000 to avoid a *possible catastrophe* that would devastate your life, even if its expected dollar cost is smaller.
 
 Expected utility reconciles this: the utility cost of the premium is small; the utility cost of the catastrophe is enormous. Insurance buys you certainty at a price your utility function is willing to pay.
 
@@ -70,84 +68,75 @@ Expected utility reconciles this: the utility cost of the premium is small; the 
 
 ### The formal construction
 
-**Step 1: A utility function maps outcomes to utility**
+**Step 1: A utility function converts outcomes into a satisfaction number.**
 
-A utility function u(x) converts monetary outcomes (or any outcomes) into utility numbers. The key property is that these numbers are *ordinal* — u(A) > u(B) means you prefer A to B — and the shape of the function captures your attitude toward risk.
+A utility function u(x) maps money (or any outcome) to a number representing how much you value it. The key property: u(A) > u(B) means you prefer A to B. The *shape* of the function captures your attitude toward risk.
 
-**Step 2: Expected Utility replaces Expected Value**
+**Step 2: Replace expected value with expected utility.**
 
-Instead of computing EV(L) = Σpᵢxᵢ, we compute:
+Instead of multiplying probabilities by dollar amounts and summing, you multiply probabilities by *utility* amounts and sum:
 
 ```
-EU(L) = Σᵢ pᵢ · u(xᵢ)
+EU = (probability of outcome 1 × utility of outcome 1) + (probability of outcome 2 × utility of outcome 2) + ...
 ```
 
-**Step 3: The shape of u determines risk attitude**
+**Step 3: The shape of u determines how you feel about risk.**
 
-| Shape of u | Risk attitude | Behaviour |
-|------------|--------------|-----------|
-| Concave (curves downward) | Risk-averse | Prefer certainty over fair gamble |
-| Linear | Risk-neutral | Indifferent; EU = EV |
-| Convex (curves upward) | Risk-seeking | Prefer gamble over certainty |
+| Shape of your satisfaction curve | Risk attitude | Behaviour |
+|----------------------------------|--------------|-----------|
+| Bends downward (concave) | Risk-averse | Prefer certainty over a fair gamble |
+| Straight line | Risk-neutral | Indifferent; expected utility equals expected value |
+| Curves upward (convex) | Risk-seeking | Prefer the gamble over a sure thing |
 
-Most people are risk-averse for moderate to large gains and losses, risk-seeking for small probabilities of large gains (which is why people buy lottery tickets despite negative EV — a convex bulge at small probabilities, which Prospect Theory captures on Day 8).
+Most people are risk-averse for moderate to large gains and losses. They are risk-seeking for small probabilities of large gains — which is why people buy lottery tickets despite negative EV. Day 8 (Prospect Theory) captures this pattern fully.
 
 ---
 
-### The von Neumann-Morgenstern theorem (why this is not arbitrary)
+### The von Neumann-Morgenstern theorem — why this is not arbitrary
 
 You might wonder: isn't the utility function just made up? Doesn't everyone have a different one?
 
-In 1944, John von Neumann and Oskar Morgenstern proved something remarkable: **if your preferences over lotteries satisfy four axioms** — completeness, transitivity, continuity, and independence — **then there exists a utility function u such that you always prefer the lottery with higher EU, and this function is unique up to linear transformation.**
+In 1944, John von Neumann and Oskar Morgenstern proved something remarkable. **If your preferences satisfy four basic consistency conditions, then a utility function must exist** — one that you are already implicitly maximising whenever you make choices. You do not choose the utility function; your preferences reveal it.
 
-The four axioms are:
-1. **Completeness:** For any two options A and B, you either prefer A, prefer B, or are indifferent.
-2. **Transitivity:** If you prefer A to B and B to C, you prefer A to C.
-3. **Continuity:** If you prefer A to B and B to C, there exists some probability p such that you are indifferent between B and the gamble (A with prob p, C with prob 1−p).
-4. **Independence:** If you prefer A to B, then you prefer (A with prob p, C with prob 1−p) to (B with prob p, C with prob 1−p) — mixing in a third option C doesn't flip the preference.
+The four conditions are:
 
-The theorem says: if you satisfy these axioms, *behaving as an EU maximiser* is not an assumption — it is a *theorem*. Your preferences imply the utility function.
+1. **Completeness:** For any two options, you either prefer one, prefer the other, or are indifferent. You are never stuck without an opinion.
+2. **Transitivity:** If you prefer A to B and B to C, you prefer A to C. No circular preferences.
+3. **Continuity:** If you prefer A to C, there is some probability p where you are indifferent between B and a gamble (A with probability p, C with probability 1−p).
+4. **Independence:** If you prefer A to B, mixing a third option C into both equally does not flip the preference. The background does not change your relative ranking of A and B.
 
-The practical upshot: EU is not just a convenient model — it is what rationality *requires*, given minimal consistency conditions. When people violate EU, they are violating one of these axioms. Days 6–8 will catalogue exactly which axioms break and how.
+The theorem says: if you satisfy these conditions, behaving as an expected utility maximiser is not an assumption — it is a *theorem*. Your preferences imply the utility function.
+
+The practical upshot: expected utility is not just a convenient model. It is what rationality *requires*, given minimal consistency. When people violate it, they are violating one of these four conditions. Days 6–8 will catalogue exactly which ones break and how.
 
 ---
 
 ## The Formal Picture
 
-**Definition.** An expected utility function over lotteries L = {(x₁,p₁),...,(xₙ,pₙ)} is:
+**Expected utility formula:**
+
+The calculation works just like expected value — but you replace dollar amounts with satisfaction scores:
 
 ```
-EU(L) = Σᵢ pᵢ · u(xᵢ)
+EU = (probability of outcome 1 × satisfaction of outcome 1) + (probability of outcome 2 × satisfaction of outcome 2) + ...
 ```
 
-where u: X → ℝ is the agent's von Neumann-Morgenstern utility function.
+The satisfaction score comes from your utility function — the curve that converts money into a personal value rating.
 
-**Risk aversion:** An agent is *risk-averse* if u is strictly concave — i.e., u''(x) < 0 for all x. Equivalently, they satisfy Jensen's inequality:
-
-```
-u(E[X]) > E[u(X)]
-```
-
-(The utility of the expected value exceeds the expected utility of the gamble — so they prefer the certain expected value.)
-
-**The Arrow-Pratt measure of risk aversion:** How risk-averse is an agent at wealth level x? The degree of local risk aversion is:
-
-```
-r(x) = −u''(x) / u'(x)
-```
-
-This is the *absolute risk aversion coefficient*. It tells you how quickly the marginal utility of wealth is declining. Higher r(x) = more risk-averse at wealth x.
+**Risk aversion:** You are risk-averse if your satisfaction curve bends downward as wealth grows. In plain terms: the satisfaction of a guaranteed amount is higher than the *average* satisfaction you'd get from a gamble with the same average payout. You prefer the sure thing.
 
 **Common utility functions:**
 
-| Function | Formula | Properties |
-|----------|---------|------------|
-| Log utility | u(x) = ln(x) | Concave; r(x) = 1/x (decreasing absolute risk aversion) |
-| Power utility | u(x) = x^α, 0 < α < 1 | Concave; constant relative risk aversion |
-| Quadratic | u(x) = x − bx² | Concave for x < 1/2b; tractable but unrealistic for large x |
-| CARA (exponential) | u(x) = −e^(−ax) | Constant absolute risk aversion = a; common in finance models |
+Each of the following captures diminishing returns in a slightly different way. For this course, log utility is the one worth knowing.
 
-For this course, log utility is the most important. It is the natural choice when thinking about wealth, portfolio decisions, and career bets — because it captures the intuition that each doubling of wealth provides the same increment of utility, regardless of starting level.
+| Function | Plain meaning | Key property |
+|----------|--------------|-------------|
+| Log utility | Satisfaction grows with each *doubling* of wealth, not with each dollar added — so going from £1K to £2K matters more than going from £100K to £200K | Each doubling of wealth adds the same satisfaction increment |
+| Power utility | Like log utility, but you can tune how strongly diminishing returns kick in | Used in formal economics |
+| Quadratic | A simple approximation that works for moderate wealth levels; breaks down at extremes | Tractable but unrealistic for very large or very small values |
+| Exponential (CARA) | Your appetite for risk stays the same no matter how rich or poor you are | Risk aversion is constant regardless of wealth level |
+
+For this course, log utility is the most important. It captures the intuition that each *doubling* of wealth provides the same increment of satisfaction — regardless of your starting level. It comes up in wealth, portfolio decisions, and career bets.
 
 ---
 
@@ -155,17 +144,17 @@ For this course, log utility is the most important. It is the natural choice whe
 
 **Limitation 1: The utility function is unobservable.**
 
-We cannot directly measure u(x). We can infer it from choices — but only if choices are consistent, which brings us to...
+You cannot directly measure u(x). You can infer it from choices — but only if choices are consistent, which brings us to the next problem.
 
 **Limitation 2: Real preferences violate the axioms.**
 
-The *independence axiom* (Axiom 4) is violated systematically by real humans — this is the *Allais Paradox* (1953):
+The independence axiom (condition 4 above) is violated systematically by real humans. This is the *Allais Paradox* (1953):
 
 Choose between:
 - **A:** $1M for certain.
 - **B:** 89% chance of $1M, 10% chance of $5M, 1% chance of $0.
 
-Most people choose A (prefer certainty of $1M).
+Most people choose A (prefer the certainty of $1M).
 
 Now choose between:
 - **C:** 11% chance of $1M, 89% chance of $0.
@@ -177,7 +166,7 @@ But choosing A and D together violates the independence axiom — you can prove 
 
 **Limitation 3: What counts as an outcome?**
 
-EU theory is silent on whether you should measure outcomes as final wealth levels, changes from a reference point, consumption, or something else. This matters enormously in practice. Kahneman and Tversky showed (Day 8) that people evaluate outcomes as gains and losses relative to a reference point — not as final wealth states as EU assumes.
+Expected utility theory is silent on whether you should measure outcomes as final wealth levels, changes from a reference point, or something else. This matters enormously in practice. Kahneman and Tversky showed (Day 8) that you evaluate outcomes as gains and losses relative to a reference point — not as final wealth states as EU assumes.
 
 **What EU is for, precisely:**
 - EU is the correct *normative* model: how a rational agent *should* decide if they have consistent preferences.
@@ -219,7 +208,7 @@ You are an early-stage startup founder. You have a 70% chance your company is wo
 
 An acquirer offers to buy you out now for $800K.
 
-Assume your utility function is u(x) = √x (square root — a concave function).
+Assume your utility function is u(x) = √x — the square root of your wealth. This is a concave (downward-bending) curve: it means each extra dollar matters less as your wealth grows.
 
 a) What is the EV of waiting?
 b) What is the EU of waiting?
@@ -281,7 +270,7 @@ Choosing A and D simultaneously means: you prefer A's 11% component in one frami
 
 ## Connect It Back
 
-Yesterday you built the rational baseline: expected value. Today you fixed its most important flaw — it treats all dollars as equal regardless of context. Expected utility fixes this by curving the value function. Risk aversion is not irrationality; it is the correct response to diminishing marginal utility.
+Yesterday you built the rational baseline: expected value. Today you fixed its most important flaw — it treats all dollars as equal regardless of context. Expected utility fixes this by curving the value function. Risk aversion is not irrationality. It is the correct response to diminishing marginal utility.
 
 But notice what you discovered in Exercise 1: your utility function is probably *not* the same in the gains domain as in the losses domain. Most people are risk-averse for gains and risk-seeking for losses. And you may have chosen the $90 certainty in (c) despite 1% × $10,000 = $100 EV — suggesting you overweight small probabilities.
 

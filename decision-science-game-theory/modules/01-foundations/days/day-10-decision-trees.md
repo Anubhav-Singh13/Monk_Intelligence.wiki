@@ -8,13 +8,13 @@
 
 ## The Hook
 
-A PM walks into a planning meeting with a genuinely complex decision: whether to build a risky new feature that requires a new vendor integration, where the vendor's reliability is uncertain, the feature's market reception is uncertain, and the engineering cost depends on which path the vendor integration takes.
+A PM walks into a planning meeting with a genuinely complex decision: build a risky new feature that needs a new vendor integration, where the vendor's reliability is uncertain, the feature's market reception is uncertain, and the engineering cost depends on which path the integration takes.
 
 Three people argue for 45 minutes. One person keeps saying "it depends." Nobody tracks the probabilities. The decision is made by whoever argued most confidently.
 
-The PM who had sketched a decision tree before the meeting says: "The EV is $180K if we use Vendor A and $40K if we use Vendor B — and that's assuming our 30% market success estimate is right. Let me show you what changes the recommendation." The meeting ends in 10 minutes with a documented rationale.
+The PM who sketched a decision tree before the meeting says: "The EV is $180K if we use Vendor A and $40K if we use Vendor B — assuming our 30% market success estimate is right. Let me show you what changes the recommendation." The meeting ends in 10 minutes with a documented rationale.
 
-Decision trees do not guarantee the right answer. They guarantee that your reasoning is *explicit, auditable, and correctable*.
+Decision trees don't guarantee the right answer. They guarantee your reasoning is *explicit, auditable, and correctable*.
 
 ---
 
@@ -22,7 +22,7 @@ Decision trees do not guarantee the right answer. They guarantee that your reaso
 
 ### The three nodes
 
-A decision tree has three types of nodes. Understanding each one is the entire skill.
+A decision tree has three types of nodes. Understanding each is the entire skill.
 
 ```
 □ Decision node (square)
@@ -35,14 +35,13 @@ A decision tree has three types of nodes. Understanding each one is the entire s
     Probabilities must sum to 1.
 
 ◆ Terminal node (leaf / endpoint)
-    The payoff. A single number representing the outcome
-    at the end of this path.
+    The payoff. A single number at the end of this path.
 ```
 
 **The one rule for solving a tree: fold back from right to left.**
 
 At each chance node: compute the expected value (probability-weighted sum of downstream values).
-At each decision node: take the maximum (or minimum if minimising cost).
+At each decision node: take the maximum (or minimum if you're minimising cost).
 Work from terminal nodes leftward until you reach the root.
 
 ---
@@ -54,7 +53,7 @@ You are a founder deciding whether to pitch Investor A (big fund, low probabilit
 **Investor A:** 20% chance of $2M investment, 80% chance of rejection (you get nothing).
 **Investor B:** 60% chance of $500K investment, 40% chance of rejection.
 
-You can only pitch one (assume time cost makes pitching both infeasible).
+You can only pitch one (pitching both isn't feasible in the time you have).
 
 ```
                                   ○──[Success 20%]──◆ $2,000K
@@ -75,13 +74,13 @@ EV(Pitch B) = 0.60 × $500K + 0.40 × $0 = **$300K**
 
 At the decision node: choose Pitch A (higher EV).
 
-The tree makes the comparison precise and the assumptions legible — anyone can challenge the 20% or 60% estimates, which is the right conversation to have.
+The tree makes the comparison precise and the assumptions visible — anyone can challenge the 20% or 60% estimates, which is the right conversation to have.
 
 ---
 
 ### Adding sequential structure
 
-Now suppose you have the option to pitch Investor B first, observe the outcome, and then decide whether to pitch Investor A. The sequential structure changes the tree:
+Now suppose you can pitch Investor B first, observe the outcome, and then decide whether to pitch Investor A. The sequence changes everything:
 
 ```
                                [Success 60%]──◆ $500K
@@ -97,7 +96,7 @@ Now suppose you have the option to pitch Investor B first, observe the outcome, 
 
 **Fold back:**
 
-At the "Pitch A vs Stop" decision node (reached after B rejection):
+At the "Pitch A vs Stop" decision node (reached after B rejects you):
 - EV(Pitch A) = 0.20 × $2,000K + 0.80 × $0 = $400K
 - EV(Stop) = $0
 → Choose Pitch A. Value here = $400K.
@@ -107,7 +106,7 @@ At the B chance node:
 
 Pitching B first, then A if rejected, yields **$460K** — better than pitching A first ($400K).
 
-The sequential structure captures information value: rejection from B gives you a "free" reframe and keeps Investor A open. This is exactly the EVSI calculation from Day 9, expressed as a tree.
+The sequential structure captures information value: rejection from B keeps Investor A open and reframes your pitch. This is exactly the EVSI calculation from Day 9, expressed as a tree.
 
 ---
 
@@ -138,9 +137,9 @@ Arrows:
        ○
 ```
 
-Reading this: Revenue depends on Market Size, Feature Quality, and Competitor Response. Your decision (Launch?) influences Feature Quality (by determining how much you invest). This compact form lets you reason about dependencies before building the full tree.
+Reading this: Revenue depends on Market Size, Feature Quality, and Competitor Response. Your decision (Launch?) influences Feature Quality by determining how much you invest. This compact form lets you reason about dependencies before drawing the full tree.
 
-**Key rule:** An arrow from a chance node to a decision node means the decision is made *with knowledge of* that chance outcome (it is observed before you decide). An arrow from a chance node to another chance node means causation or correlation.
+**Key rule:** An arrow from a chance node to a decision node means you observe that outcome before you decide. An arrow from one chance node to another means causation or correlation.
 
 ---
 
@@ -154,27 +153,29 @@ function rollback(node):
     return payoff(node)
   
   if node is chance:
-    return Σᵢ P(branchᵢ) × rollback(childᵢ)
+    return (probability of branch 1 × rollback(branch 1))
+         + (probability of branch 2 × rollback(branch 2))
+         + ...   (i.e. the expected value)
   
   if node is decision:
-    return max over branches { rollback(childᵢ) }
+    return the highest value among all available branches
 ```
 
-This is O(n) in the number of nodes — linear in tree size. It is the same backward induction that underpins sequential game solving (Day 19), Q-value computation in RL (Day 45), and any dynamic programming problem.
+This runs in linear time — proportional to the number of nodes. It is the same backward induction that underpins sequential game solving (Day 19), Q-value computation in RL (Day 45), and any dynamic programming problem.
 
 **Building a decision tree — the protocol:**
 
-1. **Identify the decision(s):** What choices are yours to make, and in what order?
+1. **Identify the decisions:** What choices are yours to make, and in what order?
 2. **Identify the uncertainties:** What does nature control? What are the possible outcomes and their probabilities?
 3. **Identify the payoffs:** What is the final outcome of each complete path?
-4. **Structure the tree:** Decisions first (left), then chance nodes, then payoffs (right). Time flows left to right; information flows left to right.
+4. **Structure the tree:** Your decisions first (left), then chance nodes, then payoffs (right). Time flows left to right; information flows left to right.
 5. **Assign probabilities:** Use calibrated estimates (Day 4). State them explicitly — they are the most challengeable part.
 6. **Roll back:** Compute EVs from right to left.
 7. **Sensitivity analysis:** What probability estimate, if changed, would flip the optimal decision? This is the most important step.
 
-**Sensitivity analysis:** After solving the tree, ask: *"Which input probability or payoff, if changed, would change my recommended action?"* Then ask: *"Is my estimate of that input reliable enough to trust the recommendation?"*
+**Sensitivity analysis:** After solving the tree, ask: which input, if changed, would change my recommended action? Then ask: is my estimate of that input reliable enough to trust the recommendation?
 
-If your recommendation is robust to large changes in uncertain inputs, act confidently. If it flips on small changes in uncertain inputs, gather more information (Day 9's EVSI analysis) or choose the more conservative option.
+If the recommendation holds up under large changes to uncertain inputs, act confidently. If it flips on small changes, either gather more information (Day 9's EVSI) or choose the more conservative option.
 
 ---
 
@@ -214,24 +215,24 @@ EV(Don't build) = $0
 
 → Build the feature. EV = $285K.
 
-**Sensitivity check:** If technical feasibility drops from 70% to what value does "Build" become worse than "Don't build"?
+**Sensitivity check:** At what technical feasibility probability does "Build" become worse than "Don't build"?
 
 Set EV(Build) = 0: p × $450K + (1−p) × (−$100K) = 0
 450p − 100 + 100p = 0
 550p = 100
 p = 100/550 ≈ 18%
 
-The recommendation flips only if you believe there's less than an 18% chance of success — much lower than your 70% estimate. The decision is robust.
+The recommendation flips only if you believe there's less than an 18% chance of success — far below your 70% estimate. The decision is robust.
 
 ---
 
 ## Where It Breaks / What It Is Not
 
 **Limitation 1: Trees grow exponentially.**
-With n binary decisions and m binary uncertainties, the tree has 2^(n+m) terminal nodes. For complex decisions with many variables, trees become unmanageable. Influence diagrams are the solution for structure; simulation (Monte Carlo) is the solution for computation.
+With n binary decisions and m binary uncertainties, the tree has 2^(n+m) terminal nodes. For complex decisions, trees become unmanageable. Influence diagrams handle structure; simulation (Monte Carlo) handles computation.
 
 **Limitation 2: Trees require all probabilities upfront.**
-You must specify P(success) before building the tree. If you have no basis for a number, the tree is only as good as your calibration. This is a feature, not a bug — it surfaces the fact that you're making probability judgements whether or not you write them down.
+You must specify P(success) before building the tree. If you have no basis for a number, the tree is only as good as your calibration. This is a feature, not a bug — it surfaces the fact that you are making probability judgements whether or not you write them down.
 
 **Limitation 3: Trees assume sequential structure is known.**
 In practice, the order of events and decisions is often itself uncertain. Influence diagrams handle this better than trees.

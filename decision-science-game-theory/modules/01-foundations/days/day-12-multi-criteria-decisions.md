@@ -112,27 +112,25 @@ Now the conversation is precise: if you want to switch from C to B, you need to 
 
 **Multi-Attribute Utility Theory (MAUT):**
 
-Given n criteria {X₁, X₂, ..., Xₙ} with ranges [xᵢ_min, xᵢ_max] and weights {w₁, ..., wₙ} summing to 1:
-
-The **additive value function** is:
+For a set of criteria — each scored from 0 (worst in your option set) to 100 (best) — the overall score is:
 
 ```
-V(x) = Σᵢ wᵢ · vᵢ(xᵢ)
+Total score = (weight of criterion 1 × score on criterion 1)
+            + (weight of criterion 2 × score on criterion 2)
+            + ...     (all weights must add to 1.0)
 ```
 
-Where vᵢ(xᵢ) is the normalised single-attribute value function for criterion i, scaled so vᵢ(xᵢ_best) = 1 and vᵢ(xᵢ_worst) = 0.
-
-The additive form is valid when criteria satisfy **preferential independence**: your preference between values of attribute i does not depend on the level of attribute j. (If quality and compliance are not independent — e.g., you only care about quality if compliance is met — you need a more complex multiplicative form.)
+This is called the **additive value function**. It works when your criteria are reasonably independent — meaning your preference for one criterion doesn't change based on how another criterion is doing. (If they're not independent — for example, you only care about quality *if* compliance is already satisfied — you need a more complex form described in the primary source.)
 
 **When to use the additive form:** When criteria are reasonably independent and the decision is not one you'd describe as having "threshold requirements" on any single criterion.
 
 **When to use a threshold constraint instead:** When a criterion is truly non-negotiable — not "most important" but "we will not proceed if this criterion falls below X." Model this as a hard constraint (eliminate options that fail the threshold) rather than a weight. If Vendor B's compliance score of 55 represents a legal violation, eliminate it first, then score the survivors.
 
-**The swing weight procedure (formal):**
+**The swing weight procedure:**
 
-1. Define a "worst" alternative: all criteria at their worst level.
-2. For each criterion i, imagine swinging it from worst to best (holding all others at worst). Assign a relative value to this swing: wᵢ* ∈ [0,100].
-3. Normalise: wᵢ = wᵢ* / Σⱼ wⱼ*.
+1. Imagine a "worst possible" option where every criterion is at its worst level.
+2. For each criterion, ask: if you could improve just this one criterion from worst to best (holding all others at worst), how much would you value that improvement? Score it 0–100.
+3. Divide each criterion's score by the total of all scores so the final weights add to 1.
 
 The swing weight procedure anchors weights to the *range of variation that actually exists among your options* — not to abstract importance.
 

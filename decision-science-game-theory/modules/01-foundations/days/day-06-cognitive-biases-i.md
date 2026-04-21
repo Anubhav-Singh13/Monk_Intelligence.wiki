@@ -10,11 +10,11 @@
 
 In 1974, Amos Tversky and Daniel Kahneman published a paper called "Judgment Under Uncertainty: Heuristics and Biases." It is one of the most-cited papers in the history of psychology, and it was built on a single uncomfortable insight:
 
-Human judgment is not random noise. It is *systematically wrong* in predictable directions.
+Human judgment is not random noise. It is *systematically wrong in predictable directions*.
 
-The biases they documented are not failures of intelligence — they are byproducts of the same mental machinery that makes us efficient. Heuristics — rules of thumb — work well in familiar situations. They fail, reliably, in the situations that matter most for modern decision-making: probability estimation, evaluation of options, prediction of outcomes.
+The biases they documented are not failures of intelligence. They are byproducts of the same mental machinery that makes us efficient. Mental shortcuts — rules of thumb — work well in familiar situations. They fail, reliably, in the situations that matter most for modern decision-making: probability estimation, evaluating options, predicting outcomes.
 
-This page covers the three biases that corrupt the *perception* stage of decision-making — before you even begin to reason. Day 7 covers the biases that corrupt the *evaluation* stage.
+This page covers three biases that corrupt the *perception* stage — they distort how the decision arrives in your mind before you start reasoning. Day 7 covers the biases that corrupt the *evaluation* stage.
 
 ---
 
@@ -27,9 +27,9 @@ This page covers the three biases that corrupt the *perception* stage of decisio
 Subjects who saw 10: average estimate = 25%
 Subjects who saw 65: average estimate = 45%
 
-The wheel spin was visibly random. Subjects *knew* it was random. And yet it pulled their estimates toward the anchor by ~20 percentage points.
+The wheel spin was visibly random. Subjects *knew* it was random. And yet it pulled their estimates toward the anchor by about 20 percentage points.
 
-**Why it happens:** When you encounter a number — any number — System 1 uses it as a starting point and adjusts from there. The problem is that adjustment is almost always insufficient. You stop adjusting when you reach a value that "seems plausible," but you stop too soon, biased toward the anchor.
+**Why it happens:** When you encounter a number — any number — your fast-thinking brain uses it as a starting point and adjusts from there. The problem is that adjustment is almost always insufficient. You stop adjusting when you reach a value that "seems plausible," but you stop too soon, pulled back toward the anchor.
 
 **Where it appears in real life:**
 - *Salary negotiation:* The first offer anchors the entire negotiation. Whoever makes the first offer wins more on average.
@@ -38,7 +38,7 @@ The wheel spin was visibly random. Subjects *knew* it was random. And yet it pul
 - *AI product:* If you show users a default value in a form, most will use it. The default is an anchor.
 
 **How to counter it:**
-1. *Consider the opposite:* Before finalising an estimate, ask "what would make this dramatically higher/lower?"
+1. *Consider the opposite:* Before finalising an estimate, ask "what would make this dramatically higher or lower?"
 2. *Generate your own estimate first:* Don't let an anchor into your mind before forming your view.
 3. *Multiple reference points:* Deliberately seek anchors from different directions.
 
@@ -48,14 +48,14 @@ The wheel spin was visibly random. Subjects *knew* it was random. And yet it pul
 
 **The experiment:** Kahneman asked subjects: "Are there more words in English that start with K, or have K as the third letter?"
 
-Most people answer: "Start with K." 
+Most people answer: "Start with K."
 
 The correct answer: K appears as the third letter roughly twice as often as at the start. But it is far easier to think of words starting with K (king, kit, keen) than words with K in third position (awkward, like, make). The ease of retrieval corrupts the probability estimate.
 
-**The mechanism:** System 1 estimates frequency by asking "how easily do instances come to mind?" — a process called the availability heuristic. Vivid, recent, emotional, or frequently-discussed events are easier to retrieve — so they feel more common.
+**The mechanism:** Your fast-thinking brain estimates frequency by asking "how easily do examples come to mind?" Vivid, recent, emotional, or frequently-discussed events are easier to retrieve — so they feel more common.
 
 **Where it appears in real life:**
-- *Risk perception:* People overestimate the frequency of plane crashes (vivid, media-covered) and underestimate the frequency of car accidents (normalised). This is why people fear flying more than driving despite cars being far more dangerous per hour travelled.
+- *Risk perception:* People overestimate the frequency of plane crashes (vivid, media-covered) and underestimate car accidents (normalised). This is why people fear flying more than driving, despite cars being far more dangerous per hour travelled.
 - *Post-mortem analysis:* The most recent failure dominates the post-mortem, even if it was atypical.
 - *Product decisions:* The loudest customer complaint (vivid, emotional) gets more engineering resources than the silent majority's need (diffuse, unspoken).
 - *Hiring:* The candidate you interviewed last is easiest to recall, which biases your comparison.
@@ -69,7 +69,7 @@ The correct answer: K appears as the third letter roughly twice as often as at t
 
 ### Bias 3: Framing
 
-**The experiment:** Two groups were given identical scenarios but framed differently.
+**The experiment:** Two groups were given identical scenarios but described differently.
 
 *Group A:* "A disease will kill 600 people. Program A will save 200 people. Program B has 1/3 probability of saving all 600, 2/3 probability of saving no one. Which do you choose?"
 
@@ -80,42 +80,37 @@ Group B: 22% chose Program A (the certain option).
 
 **Mathematically identical choices. Drastically different decisions.**
 
-"Save 200" and "400 deaths" describe the same outcome. But "save" activates the gains frame (take the safe option), while "deaths" activates the losses frame (risk it to avoid the loss). Prospect Theory (Day 8) will give us the formal model for this asymmetry. The key insight today: the *way an option is described* changes how it is valued.
+"Save 200" and "400 deaths" describe the same outcome. But "save" triggers a gains mindset (take the safe option), while "deaths" triggers a losses mindset (risk it to avoid the loss). Prospect Theory (Day 8) gives us the formal model for this asymmetry. The key insight today: the *way an option is described* changes how it is valued.
 
 **Where it appears in real life:**
 - *Subscription pricing:* "Pay $120/year" vs. "Pay $10/month" — same amount, different psychology. Monthly feels smaller.
 - *Medical consent:* Doctors who present procedures as "90% survival rate" get higher consent than those presenting "10% mortality rate."
 - *AI outputs:* "Your data is used to improve our services" vs. "We share your data with our AI training team" — technically identical, very different reactions.
-- *Product onboarding:* "Join 10,000 users who trust us" vs. "9 out of 10 users succeed" — same fact, different anchor on social proof vs. personal outcome.
+- *Product onboarding:* "Join 10,000 users who trust us" vs. "9 out of 10 users succeed" — same fact, different emphasis.
 
 ---
 
 ## The Formal Picture
 
-The three biases share a common structure: they are properties of System 1's *representation* of the decision, not failures of computation on a correctly-perceived problem.
+All three biases share a common structure. They are properties of how your fast-thinking brain *represents* the decision — not failures of computation on a correctly-perceived problem.
 
-**Anchoring — formal mechanism:**
+**Anchoring — what's actually happening:**
 
-Epley and Gilovich (2006) showed that anchoring involves two sub-processes:
-1. *Selective accessibility:* The anchor activates information consistent with it, biasing the information set System 2 works with.
-2. *Insufficient adjustment:* Even when people explicitly try to move away from the anchor, they stop too soon.
+Research by Epley and Gilovich (2006) showed that anchoring works through two sub-processes:
+1. *Selective accessibility:* The anchor activates information consistent with it, biasing what your slow-thinking brain works with.
+2. *Insufficient adjustment:* Even when you explicitly try to move away from the anchor, you stop too soon.
 
-The bias persists even when:
-- People are told the anchor is random
-- People are incentivised to be accurate
-- People are experts in the domain
+The bias persists even when you are told the anchor is random, when you are incentivised to be accurate, and when you are an expert in the domain. Knowing about anchoring doesn't fix it — structural processes do.
 
-Anchoring is not "fixable" by knowing about it — it requires structural interventions.
+**Availability — what's actually happening:**
 
-**Availability — formal mechanism:**
+The availability shortcut replaces the hard question "how frequent is X?" with the easy question "how easily do examples of X come to mind?" Kahneman calls this *attribute substitution* — your brain quietly swaps a hard question for an easier one.
 
-The availability heuristic replaces the difficult question "how frequent is X?" with the easier question "how easily do instances of X come to mind?" This substitution — called *attribute substitution* by Kahneman — is the general mechanism behind most heuristics.
+The problem: ease of retrieval is driven by factors that have nothing to do with actual frequency — recency, emotional impact, media coverage, personal experience. These introduce *systematic bias* rather than random error.
 
-The key formal property: the ease of retrieval is influenced by factors *orthogonal* to actual frequency: recency, emotional salience, media coverage, and personal experience. These factors introduce *systematic bias* rather than random error.
+**Framing — what's actually happening:**
 
-**Framing — formal mechanism:**
-
-Framing effects violate *description invariance* — the principle that logically equivalent descriptions of a problem should produce the same choice. Description invariance is a basic rationality requirement. Its systematic violation means that preferences are not defined over *outcomes* but over *descriptions of outcomes* — a fact that Prospect Theory (Day 8) formalises via reference dependence.
+Framing effects violate a basic principle of rational choice: descriptions that mean the same thing should produce the same choice. Their systematic violation means that preferences are not defined over *outcomes* but over *descriptions of outcomes*. Prospect Theory (Day 8) formalises this via the idea of a reference point.
 
 ---
 
@@ -133,15 +128,15 @@ Framing effects violate *description invariance* — the principle that logicall
 
 **Misconception 1: "I know about biases, so I'm immune."**
 
-No. This is one of the most consistent findings in the field. Knowledge of a bias reduces its effect slightly in some conditions and not at all in others. A 2015 meta-analysis by Sellier, Scopelliti & Morewedge found that debiasing training had modest effects — and the effects were smallest in real-world high-stakes situations, which is exactly when you need them most. What works: *processes* (checklists, pre-mortems, structured decision frameworks) rather than willpower.
+No. This is one of the most consistent findings in the field. Knowledge of a bias reduces its effect slightly in some conditions and not at all in others. A 2015 meta-analysis by Sellier, Scopelliti and Morewedge found that debiasing training had modest effects — and the effects were smallest in real-world high-stakes situations, exactly when you need them most. What works: *processes* (checklists, pre-mortems, structured decision frameworks) rather than willpower.
 
-**Misconception 2: "These biases affect only unsophisticated people."**
+**Misconception 2: "These biases only affect unsophisticated people."**
 
-Kahneman, Slovic, and Tversky ran many experiments on expert populations: judges, financial analysts, medical doctors. All showed substantial anchoring, availability, and framing effects. Expertise helps within a domain with tight feedback loops; it does not generalise to novel decision structures.
+Kahneman, Slovic, and Tversky ran many experiments on expert populations: judges, financial analysts, medical doctors. All showed substantial anchoring, availability, and framing effects. Expertise helps within a domain with tight feedback loops. It does not generalise to novel decision structures.
 
 **Misconception 3: "Framing is just spin."**
 
-Framing effects are not manipulation in the pejorative sense — they are a fundamental property of how humans encode information. A communicator who presents data in a gains frame is not lying; they are choosing a description. The ethical question is whether the chosen frame serves the audience's interests or exploits the bias against those interests. This distinction will be central to Day 53 (nudge design).
+Framing effects are not manipulation in a simple sense — they are a fundamental property of how humans encode information. A communicator who presents data in a gains frame is not lying; they are choosing a description. The ethical question is whether the chosen frame serves the audience's interests or exploits the bias against those interests. This distinction will be central to Day 53 (nudge design).
 
 **What these biases do not explain:** Why people are *more* risk-seeking in the losses domain than the gains domain. That requires Prospect Theory (Day 8) — we will see framing's deeper mechanism there.
 
@@ -166,7 +161,7 @@ d) A product review site shows you 847 reviews before you read any of them.
 
 a) The 1879 anchor will pull Gandhi estimates down. (Gandhi was born in 1869 — close, but the anchor still creates systematic pull.)
 
-b) The $3M anchor will make you less likely to ask for $5M and more likely to accept $3M. You should form your own valuation analysis *before* the meeting.
+b) The $3M anchor will make you less likely to ask for $5M and more likely to accept $3M. Form your own valuation analysis *before* the meeting.
 
 c) The 3-week anchor will pull estimates toward 3 weeks regardless of the actual scope difference.
 
@@ -189,9 +184,9 @@ Does your preference change across framings? If so, the neutral frame is your be
 
 **Exercise 3 — Availability audit (10 min, L2)**
 
-You are making a risk assessment for a new AI model deployment. List the top 5 failure modes that come to mind *immediately* (availability list). Then:
+You are making a risk assessment for a new AI model deployment. List the top 5 failure modes that come to mind *immediately* (your availability list). Then:
 
-1. For each, estimate: Is this high on your list because it is genuinely frequent/severe, or because it is vivid, recent, or media-covered?
+1. For each, ask: Is this high on my list because it is genuinely frequent or severe — or because it is vivid, recent, or media-covered?
 2. Look up or estimate actual base rates for each failure mode.
 3. After the base-rate check, re-rank your 5 failure modes. What changed?
 
@@ -199,7 +194,7 @@ You are making a risk assessment for a new AI model deployment. List the top 5 f
 
 ## Connect It Back
 
-Today's three biases corrupt the *perception* stage — they distort how the decision arrives in your mind before you begin to reason. The anchor contaminates your numerical estimate. The availability heuristic distorts your probability assessment. The frame determines whether you approach the decision as a gain or a loss.
+Today's three biases corrupt the *perception* stage — they distort how the decision arrives in your mind before you begin to reason. The anchor contaminates your numerical estimate. The availability shortcut distorts your probability assessment. The frame determines whether you approach the decision as a gain or a loss.
 
 Tomorrow (Day 7) covers the biases that operate *during* evaluation — once you have perceived the decision, these forces warp how you weigh it. Loss aversion, sunk cost, and status quo bias are the three largest. Together with today's three, they form the complete picture that Prospect Theory (Day 8) synthesises into one formal model.
 

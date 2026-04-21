@@ -102,23 +102,23 @@ Small probability of catastrophe. Combined with loss aversion (losses feel worse
 Expected utility treats probabilities literally — 1% means 1%. Prospect Theory says humans distort probabilities in a systematic, predictable way:
 
 ```
-π(p) — decision weight as a function of stated probability p
+Decision weight vs. stated probability
 
-π(p)
+Decision weight
 1.0 │                                      ●──● (ideal: diagonal)
     │                              ●──────
     │                        ●────     ╲  actual curve
     │                  ●────             ╲
     │          ●──────                    ●
     │   ●─────                         ───●
-0.0 └──────────────────────────────────────────── p
+0.0 └──────────────────────────────────────────── Stated probability
     0                0.5                  1.0
 ```
 
 The curve has three critical features:
-1. **Overweighting of small probabilities:** π(0.01) > 0.01. A 1% chance feels like more than 1%. This explains lottery tickets and insurance for rare disasters.
-2. **Underweighting of moderate-to-high probabilities:** π(0.7) < 0.7. A 70% chance feels like less than 70%. This pushes people toward certainty.
-3. **Subcertainty:** π(p) + π(1−p) < 1. The decision weights of complementary probabilities do not add up to 1. People overvalue certainty relative to near-certainty. (A 99% chance and a 100% chance are treated very differently — despite a 1 percentage point difference.)
+1. **Overweighting of small probabilities:** A 1% chance *feels* bigger than 1%. This explains why people buy lottery tickets and insure against rare disasters even when the expected value is negative.
+2. **Underweighting of moderate-to-high probabilities:** A 70% chance *feels* smaller than 70%. This pushes people toward the certainty option, which they treat as special.
+3. **Certainty is disproportionately valued:** The step from 99% to 100% feels far larger than any other 1-percentage-point change. A sure thing is treated as categorically different from a very-likely thing — even though the probability difference is tiny.
 
 The overweighting of small probabilities combined with the value function's concavity in gains produces the classic "certainty effect": people pay a premium to eliminate risk entirely, even when the probability is already very low.
 
@@ -126,43 +126,34 @@ The overweighting of small probabilities combined with the value function's conc
 
 ## The Formal Picture
 
-**The Prospect Theory value function** (from Kahneman & Tversky, 1992 — the "cumulative" version):
+**The Prospect Theory value function** (Kahneman & Tversky, 1992):
+
+The S-shaped curve from the Building the Intuition section has three parameters. You don't need to memorise them — just know what each does:
+
+- **Gains side:** bends gently downward (risk aversion). The curve is mild — almost a straight line (curvature α ≈ 0.88).
+- **Losses side:** steeper overall and bends upward (risk-seeking for large losses). Same mild curvature (β ≈ 0.88), but pulled downward by the loss aversion factor.
+- **Loss aversion coefficient λ ≈ 2.25** — this single number explains why losses feel 2.25× worse than equivalent gains feel good.
+
+**The probability weighting function** *(L2 — the exact formula is in the primary source for those who want to compute with it):*
+
+The overweighting of small probabilities and underweighting of high ones follows a specific S-shaped curve with a curvature parameter (γ ≈ 0.65 for gains). For most applications, knowing the *shape* is more useful than the formula: small probabilities are inflated, high probabilities are deflated, and certainty is treated as categorically special.
+
+**The Prospect Theory value of a gamble:**
+
+For a two-outcome gamble (gain x with probability p, or loss y with probability q):
 
 ```
-v(x) = { x^α           if x ≥ 0 (gains)
-        {−λ(−x)^β      if x < 0 (losses)
+Value = decision_weight(p) × value(gain x) + decision_weight(q) × value(loss y)
 ```
 
-Where:
-- **α ≈ 0.88** — curvature of gains (close to 1, slightly concave)
-- **β ≈ 0.88** — curvature of losses (same shape, slightly convex)
-- **λ ≈ 2.25** — loss aversion coefficient (losses feel ~2.25× worse than equivalent gains)
-
-**The probability weighting function** (Tversky & Kahneman, 1992):
-
-```
-π(p) = p^γ / [p^γ + (1−p)^γ]^(1/γ)
-```
-
-Where **γ ≈ 0.65** for gains, **γ ≈ 0.69** for losses.
-
-**The Prospect Theory value of a prospect (x, p; y, q):**
-
-For a two-outcome prospect (win x with prob p, win y with prob q, where x > 0 > y — mixed gain/loss):
-
-```
-V = π(p) · v(x) + π(q) · v(y)
-```
-
-Evaluated separately for the gain and loss components, then combined.
+This mirrors the expected value formula from Day 2 — but with distorted probabilities (decision weights, not raw numbers) and distorted values (the S-shaped curve, not dollar amounts).
 
 **What this model predicts:**
 
-1. Reference dependence: outcomes evaluated as gains/losses, not final wealth
-2. Loss aversion: λ ≈ 2.25 produces asymmetric sensitivity
-3. Diminishing sensitivity: α = β ≈ 0.88 produces S-shape
-4. Probability distortion: γ ≈ 0.65 produces overweighting of tails
-5. Certainty effect: π(1) >> π(0.99) — people pay huge premiums for certainty
+1. **Reference dependence** — outcomes are evaluated as gains or losses from a starting point, not as final wealth levels
+2. **Loss aversion** — losses feel ~2.25× worse than equivalent gains feel good
+3. **Diminishing sensitivity** — each additional gain or loss matters less than the one before
+4. **Probability distortion** — small probabilities are overweighted; high probabilities are underweighted; certainty is treated as categorically special
 
 ---
 

@@ -12,9 +12,11 @@ A junior PM asks: "Should we run a user study before we build this feature?"
 
 A senior PM asks: "What decision would this user study change, and by how much?"
 
-The junior PM is asking a question about process. The senior PM is asking a question about *value* — and it is the only question that matters. Information is not free. User studies, A/B tests, market research, and technical spikes all cost time, money, and opportunity. The only way to decide whether to gather information is to estimate what it is worth.
+The junior is asking about process. The senior is asking about *value* — and that is the only question that matters.
 
-The surprising thing: this is computable. Not precisely — but with enough precision to make better decisions about when to investigate and when to ship.
+User studies, A/B tests, market research, and technical spikes all cost time, money, and opportunity. The only way to decide whether to gather information is to estimate what it is worth.
+
+The surprising thing: this is computable. Not precisely — but precisely enough to make better decisions about when to investigate and when to ship.
 
 ---
 
@@ -22,7 +24,7 @@ The surprising thing: this is computable. Not precisely — but with enough prec
 
 ### A toy problem
 
-You are deciding whether to launch Feature X. Based on current knowledge:
+You are deciding whether to launch Feature X. Based on what you know right now:
 - 40% chance the feature succeeds (generates $500K in revenue)
 - 60% chance the feature fails (costs $100K in engineering with no revenue gain)
 
@@ -40,7 +42,7 @@ EV(don't launch) = $0
 
 Launch now. EV = $140K > $0.
 
-Now a researcher offers you a perfect oracle: before you launch, the oracle will tell you whether the feature will succeed or fail. What is this oracle worth?
+Now a researcher offers you a perfect oracle: before you launch, the oracle tells you whether the feature will succeed or fail. What is this oracle worth?
 
 If the oracle says "success" (40% of the time):
 → You launch. Gain $500K.
@@ -53,7 +55,7 @@ EV(with perfect information) = (0.40 × $500K) + (0.60 × $0)
                               = $200K
 ```
 
-**Value of Perfect Information (EVPI):**
+**Value of Perfect Information (EVPI)** — the most any information could ever be worth for this decision:
 ```
 EVPI = EV(with perfect info) − EV(best decision without info)
      = $200K − $140K
@@ -62,19 +64,17 @@ EVPI = EV(with perfect info) − EV(best decision without info)
 
 The oracle is worth at most $60,000. If a user study costs $10K and gives you something close to perfect information, run it. If it costs $80K, don't.
 
-**This is the fundamental insight:** EVPI is the maximum any information could possibly be worth for this decision. No research project, however perfect, should cost more than EVPI. If it does, act now.
+**This is the fundamental insight:** EVPI is a ceiling. No research project should cost more than EVPI. If it does, act now.
 
 ---
 
-### The geometry of EVPI
+### Why EVPI is never zero (or is it?)
 
-There's an elegant way to see why EVPI is always non-negative and often positive.
+Without information, you must commit to one action before knowing the outcome.
 
-Without information, you must choose the action with the highest EV *across all scenarios* — you commit to one action before knowing the outcome.
+With perfect information, you can tailor your action to each scenario — launch if success, skip if failure. You always choose the best action given the situation.
 
-With perfect information, you can *tailor* your action to each scenario — launch if success, don't if failure. You always choose the best action given the state.
-
-The expected value of perfect information is exactly the *cost of uncertainty* — how much better you could do if the world had no uncertainty. It measures the regret of being forced to commit without knowing.
+EVPI measures the improvement from being able to choose optimally in each scenario. It is the *cost of having to commit early*.
 
 ```
 State: Success (p=0.4)          State: Failure (p=0.6)
@@ -91,33 +91,33 @@ Improvement from info:
 EVPI = 0.4×$0 + 0.6×$100K = $60K  ✓
 ```
 
-EVPI is the probability-weighted average *improvement* from being able to choose optimally in each state.
+EVPI is zero only if your best action is the same regardless of what you learn. When information cannot change your decision, it has no value — even if it costs nothing to get.
 
 ---
 
-### Imperfect information: EVSI
+### Imperfect information (EVSI)
 
-Real research doesn't give you an oracle — it gives you a noisy signal. A user study might reveal "users seem to like it" or "users seem confused." These signals are correlated with success/failure but not perfectly so.
+Real research doesn't give you an oracle. A user study might reveal "users seem to like it" or "users seem confused." These signals are correlated with success or failure but not perfectly.
 
-**Expected Value of Sample Information (EVSI):**
+**Expected Value of Sample Information (EVSI)** — the value of a real, imperfect signal:
 ```
 EVSI = EV(best strategy with the signal) − EV(best decision without signal)
 ```
 
-EVSI is always ≤ EVPI (you can't do better with imperfect than perfect information).
+EVSI is always ≤ EVPI. A noisy signal can't do better than a perfect one.
 
-To compute EVSI, you need:
-- The likelihood of each signal given each state (how diagnostic is the test?)
-- Bayesian updating to compute the posterior given each signal (Day 5)
-- The optimal action given each posterior
+To compute EVSI you need:
+- How likely each signal is, given each outcome (how diagnostic is the test?)
+- Bayesian updating to revise your belief after each signal (Day 5)
+- The best action given each updated belief
 
 **Example — a diagnostic user study:**
 
-The study costs $15K and has these properties:
+The study costs $15K. Its properties:
 - If the feature will succeed: 80% chance the study says "positive," 20% "negative"
 - If the feature will fail: 30% chance the study says "positive," 70% "negative"
 
-**Step 1: Compute probability of each signal**
+**Step 1: How likely is each signal?**
 ```
 P(positive signal) = P(pos|success)×P(success) + P(pos|failure)×P(failure)
                    = 0.80×0.40 + 0.30×0.60
@@ -127,22 +127,22 @@ P(negative signal) = 0.20×0.40 + 0.70×0.60
                    = 0.08 + 0.42 = 0.50
 ```
 
-**Step 2: Update posteriors (Bayes' theorem)**
+**Step 2: Update your belief after each signal (Bayes' theorem)**
 ```
-P(success | positive) = (0.80×0.40) / 0.50 = 0.32/0.50 = 0.64
-P(success | negative) = (0.20×0.40) / 0.50 = 0.08/0.50 = 0.16
+P(success | positive) = (0.80×0.40) / 0.50 = 0.64
+P(success | negative) = (0.20×0.40) / 0.50 = 0.16
 ```
 
-**Step 3: Optimal action under each signal**
+**Step 3: Best action under each updated belief**
 
-*If study says positive (P(success) = 0.64):*
+*If study says positive (you now think 64% chance of success):*
 ```
 EV(launch | positive) = (0.64×$500K) + (0.36×−$100K) = $320K − $36K = $284K
 EV(don't launch)      = $0
 → Launch. Value = $284K
 ```
 
-*If study says negative (P(success) = 0.16):*
+*If study says negative (you now think only 16% chance of success):*
 ```
 EV(launch | negative) = (0.16×$500K) + (0.84×−$100K) = $80K − $84K = −$4K
 EV(don't launch)      = $0
@@ -160,7 +160,7 @@ EVSI = EV(with study) − EV(best without study)
      = $2K
 ```
 
-The study is worth only $2,000 in expectation. Since it costs $15,000, **don't run it** — the study's diagnostic power is not strong enough to change your decision often enough to be worth the cost.
+The study is worth only $2,000 in expectation. It costs $15,000. **Don't run it.** The study's diagnostic power isn't strong enough to change your decision often enough to be worth the cost.
 
 ---
 
@@ -168,66 +168,51 @@ The study is worth only $2,000 in expectation. Since it costs $15,000, **don't r
 
 **EVPI (Expected Value of Perfect Information):**
 
-```
-EVPI = E_θ[max_a u(a, θ)] − max_a E_θ[u(a, θ)]
-```
-
-Where:
-- θ = uncertain state of the world
-- a = action
-- u(a, θ) = payoff of action a in state θ
-- The first term: if you know θ before acting, take the best action for each θ
-- The second term: take the action with highest expected payoff across all θ
-
-EVPI ≥ 0 always (more information never hurts in theory).
-
-**EVSI (Expected Value of Sample Information):**
+In plain terms:
 
 ```
-EVSI = E_s[max_a E_θ[u(a, θ) | s]] − max_a E_θ[u(a, θ)]
+EVPI = (what you'd earn if you always knew the right answer before deciding)
+     − (what you earn choosing the best action under your current uncertainty)
 ```
 
-Where s = the observed signal. Requires:
-1. Specifying P(s | θ) — the signal model
-2. Bayesian updating: P(θ | s) via Bayes' theorem
-3. Re-optimising action given posterior
+The first number: imagine you could always pick the perfect action for each possible state of the world. What would you earn on average? The second number: your best expected value without any new information — your current plan.
 
-EVSI ≤ EVPI ≤ ∞ (in theory; bounded by the payoff range in practice).
+EVPI ≥ 0 always. More information never hurts in theory — you can always choose to ignore it.
 
 **Key properties:**
-- Information that doesn't change your optimal action has EVSI = 0 regardless of cost
-- Information becomes more valuable when: (a) you are near-indifferent between actions, (b) the decision is high-stakes, (c) the signal is highly diagnostic
-- Information becomes worthless when: (a) your optimal action is clear regardless of state, (b) the signal is noise, (c) the decision is irreversible and already made
+- Information that doesn't change your optimal action has EVSI = 0, regardless of cost
+- Information is most valuable when you are near-indifferent between actions, the decision is high-stakes, and the signal is highly diagnostic
+- Information is worthless when your optimal action is obvious regardless of the state, the signal is noise, or the decision is already made
 
 ---
 
 ### When is information most valuable?
 
-Three factors drive high EVPI/EVSI:
+Three things drive high EVPI and EVSI:
 
-**1. Decision sensitivity:** If your optimal action changes drastically with new information, information is valuable. If you'd do the same thing regardless, it is not.
+**1. Decision sensitivity:** If new information would change what you do, it has value. If you'd act the same regardless, it doesn't.
 
-**2. Payoff stakes:** A 5% probability update is worth much more on a $10M decision than a $10K decision.
+**2. Stakes:** A 5% belief update matters far more on a $10M decision than a $10K one.
 
-**3. Signal quality (for EVSI):** The diagnostic value of your test — how much it discriminates between states — determines how much of EVPI you can capture.
+**3. Signal quality:** The more a test separates success from failure, the more of EVPI it captures.
 
-A useful heuristic: *"What would have to be true for me to make a different decision?"* If the answer is plausible, information is valuable. If it requires extraordinary evidence, act now.
+A useful check: *"What would have to be true for me to make a different decision?"* If the answer is plausible, information is valuable. If it requires extraordinary evidence, act now.
 
 ---
 
 ## Where It Breaks / What It Is Not
 
-**Limitation 1: EVPI assumes you know your prior probabilities.**
-The calculation requires you to estimate P(success) = 0.40. If this prior is wildly wrong, so is your EVPI. Calibration (Day 4) is the prerequisite.
+**Limitation 1: EVPI assumes you know your starting probabilities.**
+The calculation requires P(success) = 0.40. If that starting belief is way off, so is your EVPI. Calibration (Day 4) comes first.
 
-**Limitation 2: Information has commitment costs.**
-Waiting for information delays action. In competitive markets, delay has an option value of information but also an opportunity cost. The real calculation is EVSI minus the cost of delay — which requires estimating what you lose by waiting.
+**Limitation 2: Waiting for information has a cost.**
+Delay means competitors can move. The real calculation is EVSI minus the cost of waiting — which requires estimating what you lose by not acting sooner.
 
-**Limitation 3: Information can change the decision context.**
-Running a public user study about Feature X signals to competitors that you're building it. Sometimes "gathering information" is itself a strategic action with consequences (Module 2 will formalise this).
+**Limitation 3: Gathering information is itself a signal.**
+Running a public user study about Feature X tells competitors you're building it. Sometimes "research" is a strategic action with real consequences. Module 2 formalises this.
 
 **Limitation 4: EVPI is not the value of certainty.**
-Perfect information is not the same as certainty. EVPI tells you what it is worth to *know* the outcome before choosing — not what it is worth to *control* the outcome. Don't conflate the two.
+Perfect information means knowing the outcome before you choose — not controlling the outcome. Don't confuse them.
 
 ---
 

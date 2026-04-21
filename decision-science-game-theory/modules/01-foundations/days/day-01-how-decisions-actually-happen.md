@@ -8,13 +8,13 @@
 
 ## The Hook
 
-You are in a meeting. A vendor is pitching their API pricing model. The numbers add up, the slides are polished, the person is confident and warm. And yet — something feels wrong. You cannot say what. You smile, take notes, say you will think about it.
+You are in a meeting. A vendor is pitching their API pricing model. The numbers add up, the slides are polished, the person is confident and warm. Something feels wrong. You cannot say what. You smile, take notes, say you will think about it.
 
-Three days later, reading their docs at midnight, you find it: a clause that would have locked you into a pricing tier with no exit ramp. Your "something feels wrong" detector fired three days before your conscious mind caught up.
+Three days later, reading their docs at midnight, you find it: a clause that would have locked you into a pricing tier with no exit ramp. Your gut fired three days before your conscious mind caught up.
 
 Question: Was that instinct reliable? Should you trust it next time?
 
-The answer — which we will spend the next 13 days establishing — is: *sometimes yes, often no, and the difference is learnable.* But before you can learn it, you need a model of what is actually happening inside your head when you decide.
+The answer — which we will spend 13 days establishing — is: *sometimes yes, often no, and the difference is learnable.* But before you can learn it, you need a model of what is actually happening inside your head when you decide.
 
 ---
 
@@ -24,9 +24,9 @@ Your brain does not work like a courtroom — gathering evidence, deliberating, 
 
 **Person 1** drives most of the time. They are fast, automatic, and extraordinarily good at pattern-matching on familiar situations. They recognise faces instantly, complete the sentence "bread and ..." without effort, and swerve before they consciously decide to swerve. They are also wildly overconfident, easily fooled by vivid stories, and nearly useless at probability. They never sleep.
 
-**Person 2** is the deliberate one. They can do arithmetic, reason about hypotheticals, hold several things in mind at once, and override Person 1's snap judgements — but they are lazy, expensive to run, and get tired quickly. They only show up when asked, and Person 1 usually does not bother asking.
+**Person 2** is the deliberate one. They can do arithmetic, reason about hypotheticals, hold several things in mind at once, and override Person 1's snap judgements. But they are lazy, expensive to run, and get tired quickly. They only show up when asked — and Person 1 usually does not bother asking.
 
-Here is the key insight that makes this more than a parlour trick: **most decisions feel like Person 2's work but are actually Person 1's.** Person 1 proposes an answer. Person 2 endorses it without really checking. The feeling of having "thought it through" is often Person 1 narrating a conclusion they had already reached.
+Here is the key insight: **most decisions feel like Person 2's work but are actually Person 1's.** Person 1 proposes an answer. Person 2 endorses it without really checking. The feeling of having "thought it through" is often Person 1 narrating a conclusion they had already reached.
 
 Let's make this concrete with three quick examples before we put any names on it.
 
@@ -52,7 +52,7 @@ The answer is **5 cents**. More than 50% of MIT undergrads in one study answered
 
 **Example 2 — The hiring interview**
 
-You meet a candidate. They are well-spoken, make eye contact, and have a firm handshake. Person 1 has already decided within 90 seconds. Person 2 now has the job of "evaluating" them — reading the resume, asking questions — but the verdict was in before the first question. Person 2 is doing post-hoc justification, not evaluation.
+You meet a candidate. They are well-spoken, make eye contact, have a firm handshake. Person 1 has already decided within 90 seconds. Person 2 now has the job of "evaluating" them — reading the resume, asking questions — but the verdict was in before the first question. Person 2 is doing post-hoc justification, not evaluation.
 
 This is not a flaw unique to bad interviewers. Research by psychologist Nalini Ambady shows that 30-second silent video clips of teachers predict end-of-semester student evaluations almost as accurately as the full semester of teaching. We are extraordinarily good at thin-slicing. And we cannot tell the difference between a reliable thin-slice and a prejudice.
 
@@ -62,7 +62,7 @@ This is not a flaw unique to bad interviewers. Research by psychologist Nalini A
 
 You are about to push a major change to production. Something feels off. This is Person 1 firing on a pattern — they may have noticed an unusual log message, a config value that didn't match, a test coverage gap in the diff. This time, listen. This is Person 1 doing what they are genuinely good at: noticing pattern violations in a domain they know well.
 
-The lesson: Person 1's instincts are most reliable in *high-familiarity domains with tight feedback loops* — firefighting, chess, production systems you have run for years. They are least reliable in *low-familiarity domains, probabilistic reasoning, and novel situations* — exactly the domains where consequential decisions are made.
+The lesson: Person 1's instincts are most reliable in *high-familiarity domains with tight feedback loops* — firefighting, chess, production systems you have run for years. They are least reliable in *low-familiarity domains, probabilistic reasoning, and novel situations* — exactly the domains where consequential decisions get made.
 
 ---
 
@@ -96,29 +96,29 @@ The arrow from System 2 back to System 1 is the override path — it exists but 
 
 ## The Formal Picture
 
-In cognitive psychology, this is called **dual-process theory**, developed by psychologists Keith Stanovich and Richard West (2000) — who coined the System 1 / System 2 terminology — and brought to a wide audience by Daniel Kahneman (2011). You will sometimes see it called Type 1 / Type 2 processing in the academic literature.
+Psychologists call this **dual-process theory** (named by Keith Stanovich and Richard West in 2000, popularised by Kahneman in 2011). You may also see it called Type 1 / Type 2 processing.
 
-**System 1 — the associative engine**
-- Operates below conscious awareness; generates outputs (feelings, impressions, inclinations) automatically
-- Runs heuristics: mental shortcuts that are computationally cheap and accurate on average but fail in *systematic*, *predictable* ways
-- Cannot be switched off — it is always generating candidate answers
-- Domain: familiarity, pattern recognition, emotional response, perceptual processing
+**System 1 — your fast, pattern-matching mind**
+- Runs automatically, below conscious awareness
+- Uses mental shortcuts — cheap and usually accurate, but fails in *systematic, predictable* ways
+- Never switches off; always generating an answer
+- Strongest at: familiar situations, recognising patterns, emotional responses
 
-**System 2 — the rule-based monitor**
-- Operates consciously and sequentially; requires working memory
-- Follows explicit rules, performs step-by-step calculation, monitors System 1's outputs *when alerted*
-- Limited by cognitive load: the more you are juggling mentally, the less capacity System 2 has
-- Domain: novel reasoning, probabilistic calculation, deliberate planning, overriding impulse
+**System 2 — your slow, deliberate mind**
+- Operates consciously, one step at a time
+- Follows rules, does careful calculation, can override System 1 — but only when it's actually engaged
+- Tires quickly; stress and distraction drain it fast
+- Strongest at: new problems, probability, planning, resisting impulse
 
-**The three-failure modes to memorise:**
+**Three situations where things go wrong:**
 
-| Condition | What happens | Example |
+| Situation | What happens | Everyday example |
 |-----------|-------------|---------|
-| Time pressure | System 2 doesn't engage | Snapping at a colleague in a tense meeting |
-| Cognitive load | System 2 capacity degraded | Making worse financial decisions when stressed |
-| High fluency | System 1 feels "right" | Believing a plausible but false claim stated in a clear font |
+| Time pressure | System 2 never gets involved | Snapping at a colleague in a tense meeting |
+| Mental overload | System 2 runs at reduced capacity | Making worse money decisions when you're stressed |
+| Something feels obvious | System 1's confidence shuts System 2 down | Believing a plausible-sounding claim because it's stated confidently |
 
-**A note on the names:** "System 1" and "System 2" are labels of convenience, not brain regions. There is no single neural module that is System 1. These terms describe *modes of processing*, not anatomical structures. The distinction is real; the names are shorthand.
+**One important note:** "System 1" and "System 2" are labels of convenience, not actual brain regions. They describe *how* you're thinking, not *where* in your brain. The distinction is real; the names are just shorthand.
 
 ---
 
@@ -130,7 +130,7 @@ No. System 1 is the seat of expert intuition. A chess grandmaster's "feeling" th
 
 **Misconception 2: "I can just engage System 2 when it matters."**
 
-The insidious part: System 2 does not know when System 1 has made an error. System 1 delivers its answer with a feeling of confidence — it does not attach a warning label. System 2 then searches for reasons to endorse the conclusion (a process called *motivated reasoning*) rather than testing it. You cannot will your way into better decisions just by "trying harder." You need structural interventions — checklists, decision journals, explicitly asking "what would have to be true for me to be wrong?" These are System 2 scaffolds.
+The insidious part: System 2 does not know when System 1 has made an error. System 1 delivers its answer with a feeling of confidence — no warning label attached. System 2 then searches for reasons to endorse the conclusion rather than testing it. You cannot will your way into better decisions just by "trying harder." You need structural interventions — checklists, decision journals, explicitly asking "what would have to be true for me to be wrong?" These are System 2 scaffolds.
 
 **Misconception 3: "Experts are immune."**
 
