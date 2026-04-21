@@ -79,7 +79,7 @@ What is the socially optimal level of a public good?
 **Samuelson condition:**
 
 ```
-MC(G*) = Σᵢ MBᵢ(G*)
+Marginal cost of one more unit = Sum of all users' marginal benefits
 ```
 
 The marginal cost of an additional unit of the public good should equal the sum of all marginal benefits across all users.
@@ -181,41 +181,27 @@ This is Ostrom's framework applied to an emerging common-pool resource problem.
 
 **Public good (definition):**
 
-A public good G is:
-- Non-excludable: If G > 0, all agents consume G.
-- Non-rival: Agent i's utility uᵢ(G) doesn't depend on others' consumption of G.
+A public good has two properties:
+- **Non-excludable:** Once provided, everyone benefits — you cannot prevent non-payers from consuming it.
+- **Non-rival:** One person consuming it does not reduce how much is available to others.
 
 **Samuelson optimality condition:**
 
-Social optimum G* maximises:
+The socially optimal amount of a public good is found by maximising the sum of all agents' benefits minus the cost of providing the good. The optimality condition says:
 
-```
-Σᵢ uᵢ(G) − C(G)
-```
+> **Sum of all agents' marginal benefits = Marginal cost of provision**
 
-First-order condition:
+This differs from private goods (where one person's marginal benefit = marginal cost) because the public good benefits everyone simultaneously. The optimal level is higher precisely because each additional unit benefits all n people.
 
-```
-Σᵢ ∂uᵢ/∂G = ∂C/∂G    (sum of marginal benefits = marginal cost)
-```
+**Nash equilibrium provision:**
 
-**Nash equilibrium provision (voluntary contribution game):**
+When individuals voluntarily decide how much to contribute, each person only considers their *own* marginal benefit — ignoring the benefit they'd create for everyone else. Each person contributes until their own marginal benefit equals their private cost, which happens at a much lower level than Samuelson's optimum.
 
-Agent i chooses gᵢ ≥ 0 to maximise uᵢ(G) − gᵢ where G = Σⱼ gⱼ.
-
-First-order condition for interior solution:
-
-```
-∂uᵢ/∂G = 1    (private marginal benefit = private cost)
-```
-
-Nash equilibrium has each agent equate *their own* marginal benefit to cost — ignoring others' benefits. Since Σᵢ ∂uᵢ/∂G = n at Nash equilibrium but Samuelson requires it to equal 1 (normalised cost), the Nash equilibrium provision level is too low.
-
-**The gap:** G_Nash << G*. The underprovision becomes more severe as n grows — each agent's free-riding is "lost" benefit for the n−1 others.
+The gap: Nash equilibrium provides far too little. The shortfall grows with the number of people n — because each additional person means more free-riding and more ignored benefits.
 
 **Lindahl equilibrium (theoretical optimum):**
 
-Assign each agent a "personalised price" pᵢ for the public good equal to their marginal willingness to pay. Each agent demands the public good at their price; the prices sum to the marginal cost. This achieves the Samuelson optimum. Problem: requires knowing each agent's willingness to pay — private information, subject to misrepresentation.
+Assign each person a personalised price for the public good equal to their own marginal willingness to pay. The personalised prices sum to the total marginal cost. If each person pays their personalised price and demands the good at that price, the result achieves Samuelson's optimum. The problem: you need to know each person's willingness to pay — private information that everyone has incentive to understate.
 
 ---
 

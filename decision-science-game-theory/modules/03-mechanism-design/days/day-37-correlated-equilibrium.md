@@ -77,13 +77,9 @@ Neither player has incentive to deviate from their signal. This is a correlated 
 
 **Correlated equilibrium:**
 
-A probability distribution p over strategy profiles S = S₁ × ... × Sₙ is a correlated equilibrium if, for every player i and every pair of strategies sᵢ, sᵢ' ∈ Sᵢ:
+A joint probability distribution over all possible combinations of players' strategies is a correlated equilibrium if it passes one test: for every player and every alternative action they could take instead of their recommended one, following the recommendation gives at least as high an expected payoff as deviating — given what that player can infer about the others' recommendations from their own signal.
 
-```
-Σ_{s₋ᵢ} p(sᵢ, s₋ᵢ) × [uᵢ(sᵢ, s₋ᵢ) − uᵢ(sᵢ', s₋ᵢ)] ≥ 0
-```
-
-**Reading this:** Given that player i is recommended sᵢ (and believes others follow their recommendations), i prefers sᵢ to any deviation sᵢ'. The mediator's recommendation is a best response for each player conditional on the recommendation received.
+In plain terms: a mediator draws from the joint distribution and privately tells each player what to do. A correlated equilibrium is a distribution where no player, upon receiving their private recommendation, wishes they had done something else instead.
 
 ---
 

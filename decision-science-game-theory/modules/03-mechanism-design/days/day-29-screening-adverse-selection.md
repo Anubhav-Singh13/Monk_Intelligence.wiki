@@ -156,40 +156,31 @@ The "Pro" plan is deliberately limited — not because 5 users is a natural tech
 
 ## The Formal Picture
 
-**The screening problem (general two-type case):**
+**The screening problem — key constraints:**
 
-Principal designs a menu {(q_H, t_H), (q_L, t_L)} where qᵢ is quantity/quality and tᵢ is payment.
+The designer offers a menu of two contracts: one aimed at H types (high-value customers), one at L types.
 
-Type θᵢ has utility u(qᵢ, tᵢ; θᵢ) = θᵢ · v(qᵢ) − tᵢ. (θ_H > θ_L: H types value quality more.)
+Each contract specifies a quality level and a price. The designer must satisfy four constraints:
 
-Principal solves:
-```
-max   π_H · t_H + π_L · t_L       [maximise expected revenue]
-subject to:
-  θ_H · v(q_H) − t_H ≥ 0          [IR-H]
-  θ_L · v(q_L) − t_L ≥ 0          [IR-L]
-  θ_H · v(q_H) − t_H ≥ θ_H · v(q_L) − t_L    [IC-H: H doesn't mimic L]
-  θ_L · v(q_L) − t_L ≥ θ_L · v(q_H) − t_H    [IC-L: L doesn't mimic H]
-```
+- **H participates:** H's contract gives H at least as much as walking away.
+- **L participates:** L's contract gives L at least as much as walking away.
+- **H self-selects:** H prefers their own contract to the one meant for L.
+- **L self-selects:** L prefers their own contract to the one meant for H.
 
-**Optimal solution:**
+The designer maximises expected revenue subject to all four constraints.
 
-- IR-L and IC-H bind.
-- IR-H and IC-L are slack.
-- q_H* satisfies: θ_H · v'(q_H) = 1 (first-best for H type).
-- q_L* satisfies: [θ_L − π_H/(π_H + π_L) × (θ_H − θ_L)] · v'(q_L) = 1 (downward distortion).
+**What the optimal solution looks like:**
 
-**The information rent to H:**
-
-```
-Rent_H = (θ_H − θ_L) · v(q_L*)
-```
-
-Higher q_L* → higher information rent → principal reduces q_L* to reduce rent.
+- L's participation constraint binds: L gets exactly zero surplus (the designer extracts everything from L).
+- H's self-selection constraint binds: H is just indifferent between their contract and L's contract.
+- **H gets the first-best contract** — no distortion at the top.
+- **L gets a distorted contract** — less quality than L would ideally want, to make it less attractive to H types.
+- **H earns information rent** — extra surplus the designer must leave H to prevent mimicry. This rent equals (the difference in H and L's valuation) × (the quality offered to L).
+- The designer reduces L's quality specifically to reduce this rent — trading L's efficiency for lower payments to H.
 
 **Revelation Principle:**
 
-Any equilibrium of any mechanism can be replicated by a direct mechanism where types truthfully report their type, and truth-telling is an equilibrium. This means we can always restrict attention to incentive-compatible direct mechanisms — a major simplification for mechanism design (Day 30).
+Any game or mechanism, no matter how complex, can be replaced by a simpler direct mechanism: just ask everyone to report their type, and give them the same outcome they would have received in the complex mechanism. Truth-telling is then an equilibrium. This means you can always search among truth-telling mechanisms — a huge simplification for mechanism design (Day 30).
 
 ---
 

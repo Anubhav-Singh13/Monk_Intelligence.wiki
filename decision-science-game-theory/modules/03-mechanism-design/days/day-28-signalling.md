@@ -140,40 +140,31 @@ When a Tier 1 VC leads a funding round, it signals to other investors that the s
 
 ## The Formal Picture
 
-**Signalling game (extensive form):**
+**Signalling game — the structure:**
 
-1. Nature assigns type θ ∈ {H, L} to the informed player (Sender) with probabilities (q, 1−q).
-2. Sender observes θ and chooses signal m ∈ M.
-3. Receiver observes m (not θ) and takes action a ∈ A.
-4. Payoffs: u_S(θ, m, a) for Sender; u_R(θ, m, a) for Receiver.
+1. The Sender (informed party) privately learns their type — H or L.
+2. The Sender chooses a signal to send (e.g., how much education to get).
+3. The Receiver observes the signal (not the type directly) and responds (e.g., what wage to offer).
+4. Both parties get payoffs that depend on type, signal, and the response.
 
 **Perfect Bayesian Equilibrium (PBE):**
 
-A signalling game is solved with Perfect Bayesian Equilibrium (a refinement of Nash equilibrium for games with incomplete information):
+Signalling games are solved using Perfect Bayesian Equilibrium — a refinement of Nash equilibrium that also specifies what beliefs the Receiver holds after seeing each possible signal. Four requirements:
 
-1. **Strategies:** Sender's strategy σ_S: Θ → Δ(M); Receiver's strategy σ_R: M → Δ(A).
-2. **Beliefs:** Receiver's posterior belief μ(θ | m) after observing m.
-3. **Belief consistency:** Beliefs are updated by Bayes' rule on the equilibrium path.
-4. **Sequential rationality:** Strategies are best responses given beliefs at every information set.
+1. **Strategies:** The Sender's strategy says what signal to send for each type. The Receiver's strategy says what action to take after each possible signal.
+2. **Beliefs:** After seeing any signal, the Receiver has a belief about which type sent it.
+3. **Belief consistency:** On paths that are actually followed in equilibrium, beliefs must be updated correctly using Bayes' rule (Day 5).
+4. **Sequential rationality:** Every player's strategy must be a best response given their beliefs at every point in the game.
 
 **Separating equilibrium condition:**
 
-A PBE is separating if σ_S(H) ≠ σ_S(L) — different types send different signals. Required:
+A separating equilibrium exists when different types choose different signals, so the Receiver can perfectly infer type. This requires:
+- The H type prefers their own signal over the L type's signal (given the responses each triggers).
+- The L type prefers their own signal over the H type's signal.
 
-```
-u_S(H, m_H, a(m_H)) ≥ u_S(H, m_L, a(m_L))    [H prefers m_H]
-u_S(L, m_L, a(m_L)) ≥ u_S(L, m_H, a(m_H))    [L prefers m_L, given a(·)]
-```
+**Spence's single-crossing condition:**
 
-**Spence's single-crossing condition (formal):**
-
-The cost difference c_L(e) − c_H(e) is increasing in e. Equivalently, the marginal cost of education is higher for L types:
-
-```
-∂c_L/∂e > ∂c_H/∂e    for all e
-```
-
-This ensures that indifference curves in (e, wage) space cross exactly once.
+The cost of education rises faster for L types than for H types as education increases. This means the indifference curves of H and L types in (education, wage) space cross exactly once — ensuring that any education level that separates the types does so cleanly without overlap.
 
 ---
 

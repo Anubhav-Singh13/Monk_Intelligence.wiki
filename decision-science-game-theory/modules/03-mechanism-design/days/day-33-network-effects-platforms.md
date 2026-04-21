@@ -159,34 +159,23 @@ An incumbent platform can defend its position by refusing interoperability (user
 
 **Network effect model:**
 
-Agent i joins platform iff v(nᵢ) − pᵢ ≥ 0, where nᵢ is the number of other agents on the platform.
+A user joins a platform if the value the platform provides (which depends on how many other users are already on it) exceeds the price they're charged.
 
-With n agents, total demand at price p: n(p) = n s.t. v(n) = p. Equilibrium: n* solves v(n*) = p (the platform is sustainable at price p with n* users).
+At any given price, there is an equilibrium number of users n* where the value of the network to the marginal user exactly equals the price. If the value curve bends back on itself (at a low enough user count, more users can push value below price), multiple equilibria exist:
 
-**Multiple equilibria:**
-
-If v(n) − p is not monotone in n, multiple equilibria exist:
-- n = 0 (no users, no value — always an equilibrium).
-- n = n_high (above critical mass — self-sustaining).
-- n = n_crit (the unstable equilibrium separating the basins of attraction).
+- **Zero users** (no one joins because there is no network — always an equilibrium).
+- **Above critical mass** — a large self-sustaining user base.
+- **The unstable tipping point** — the exact user count separating "growth spiral" from "death spiral."
 
 **Rochet-Tirole two-sided pricing:**
 
-Platform chooses (pS, pB) to maximise profit π:
+The platform chooses a price for each side (sellers and buyers). Its profit depends on: the margin on sellers × the number of sellers, plus the margin on buyers × the number of buyers, minus fixed costs. The equilibrium on each side depends on what the other side is doing — the two sides are coupled through cross-side externalities.
 
-```
-π = (pS − cS)nS(pS, nB) + (pB − cB)nB(pB, nS) − F
-```
+**Optimal pricing split across sides (Lerner condition for platforms):**
 
-where F is fixed cost and cᵢ are per-user marginal costs. Equilibrium: mutual best responses on both sides, accounting for cross-side feedback.
+The total price level (seller price + buyer price, minus total marginal cost) follows standard monopoly pricing logic — the markup over total marginal cost is inversely related to overall demand elasticity.
 
-**Optimal total price (Lerner condition for platforms):**
-
-```
-(pS + pB − cS − cB) / p̄ = 1/ε̄
-```
-
-where ε̄ is the platform's overall elasticity. The *total* price level is governed by standard monopoly pricing; the *split* between sides is governed by cross-side externalities.
+The *split* between the two sides is determined by cross-side externalities: charge less to the side whose presence creates more value for the other side.
 
 ---
 

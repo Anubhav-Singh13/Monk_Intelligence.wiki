@@ -156,28 +156,23 @@ The academic job market (economics, law) uses a matching market structure. Datin
 
 **Matching market (two-sided, one-to-one):**
 
-Two finite sets: Doctors D = {d₁, ..., dₙ} and Hospitals H = {h₁, ..., hₘ}.
+There are two groups — doctors and hospitals (or students and schools, etc.). Each agent has a strict ranking of everyone on the other side, plus the option of remaining unmatched.
 
-Each agent has a strict preference ordering over the other side (and an "unmatched" option).
+A **matching** assigns each doctor to at most one hospital and each hospital to at most one doctor, with the constraint that if doctor d is matched to hospital h, then h is also matched to d (the assignment is mutual).
 
-A **matching** μ: D ∪ H → D ∪ H is a function where:
-- μ(dᵢ) ∈ H ∪ {dᵢ} (doctor matches to a hospital or stays unmatched).
-- μ(hⱼ) ∈ D ∪ {hⱼ} (hospital matches to a doctor or stays unfilled).
-- μ(dᵢ) = hⱼ ⟺ μ(hⱼ) = dᵢ.
+**Stability — the key requirement:**
 
-**Stability:**
-
-A matching μ is **stable** if:
-1. **Individual rationality:** No agent prefers being unmatched to their current match.
-2. **No blocking pair:** There is no (d, h) such that d prefers h to μ(d) AND h prefers d to μ(h).
+A matching is stable if:
+1. **Individual rationality:** No agent would rather be unmatched than accept their current assignment.
+2. **No blocking pair:** There is no doctor-hospital pair (d, h) who are *not* matched to each other but *both* prefer each other to their current assignments. If such a pair existed, they'd walk away from the central matching.
 
 **Gale-Shapley Theorem:**
 
-For any preference profile, the doctor-proposing Gale-Shapley algorithm terminates in at most n² rounds and produces the unique doctor-optimal stable matching.
+For any combination of preferences, the doctor-proposing algorithm terminates in at most n² rounds and produces the unique doctor-optimal stable matching — the best stable outcome for doctors, simultaneously, across all possible stable matchings.
 
 **Many-to-one matching:**
 
-Each hospital has capacity cⱼ (can match multiple doctors). The algorithm generalises: hospitals hold their top-cⱼ applicants each round. All results extend: stability exists, Gale-Shapley finds the doctor-optimal stable matching, and truth-telling is dominant for doctors.
+Each hospital can take multiple doctors (capacity cⱼ). The algorithm generalises: each round, hospitals hold their top-cⱼ applicants and reject the rest. All main results still hold: stable matchings exist, the algorithm finds the doctor-optimal one, and truth-telling is a dominant strategy for doctors.
 
 ---
 

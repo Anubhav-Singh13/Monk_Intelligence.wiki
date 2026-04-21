@@ -112,19 +112,9 @@ n jobs assigned to m machines; each job independently picks the least-loaded mac
 
 Roughgarden (2009) introduced **smoothness**, a single condition that implies PoA bounds for a wide range of games:
 
-A game is (λ, μ)-smooth if, for all strategy profiles s and s*:
+A game is "smooth" (with constants λ and μ) if, when you measure the benefit each player would gain from switching to the socially optimal strategy — given everyone else is still playing selfishly — that total benefit is at least λ times the social optimum minus μ times the current social cost.
 
-```
-Σᵢ uᵢ(sᵢ*, s₋ᵢ) ≥ λ · OPT − μ · C(s)
-```
-
-where OPT is the social optimum, C(s) is the social cost of s, and (λ, μ) are game-specific constants.
-
-**If a game is (λ, μ)-smooth, then:**
-
-```
-PoA ≤ μ / (1 − λ)    (for cost-minimisation games, suitably adapted)
-```
+This captures the intuition that the optimal outcome must be "reachable" from any Nash equilibrium via a systematic improvement. When a game is smooth, the PoA is bounded by **μ / (1 − λ)** — a ratio determined entirely by the two constants, not by the specific network or player count.
 
 Smoothness is powerful because:
 1. It provides PoA bounds in a unified framework.
@@ -193,28 +183,21 @@ Modern traffic navigation apps (Google Maps, Waze) route individual drivers self
 
 **Congestion game:**
 
-Players N = {1,...,n}. Resources E. Each player i selects a strategy sᵢ ⊆ E. Load on resource e: xₑ(s) = |{i: e ∈ sᵢ}|. Cost of resource e at load xₑ: cₑ(xₑ). Player i's cost: Σ_{e ∈ sᵢ} cₑ(xₑ(s)).
+A congestion game has a set of players and a set of shared resources. Each player chooses a subset of resources to use (e.g., a set of roads forming a path through a network). Each resource has a cost that rises with the number of players using it. Each player's total cost is the sum of costs across all the resources in their chosen path.
 
-**Social cost:** C(s) = Σᵢ Σ_{e ∈ sᵢ} cₑ(xₑ(s)) = Σₑ xₑ(s) · cₑ(xₑ(s)).
+**Social cost:**
+
+The social cost of a situation is the sum of every player's individual cost — a measure of how much total harm selfish play inflicts. It equals the total load on each resource, multiplied by that resource's cost at that load, summed across all resources.
 
 **Price of Anarchy:**
 
-```
-PoA = max_{s ∈ NE} C(s) / min_{s'} C(s')
-```
+The PoA is the ratio of two numbers: the cost of the *worst* Nash equilibrium (the most damaging way selfish play can land), divided by the cost of the *social optimum* (the best possible outcome under coordinated routing). A PoA of 4/3 means even the worst selfish outcome is at most one-third more costly than the ideal.
 
 **Roughgarden-Tardos theorem (2002):**
 
-For selfish routing with affine latency functions cₑ(x) = aₑx + bₑ:
+For selfish routing where each road's travel time grows linearly with traffic (the realistic highway model), **PoA ≤ 4/3**. The bound is tight — there exist specific networks where selfish routing is exactly 4/3 worse than coordinated routing, and no network makes it worse.
 
-```
-PoA ≤ 4/3
-```
-
-**Proof sketch:** Show the game is (3/4, 1)-smooth:
-Σᵢ costᵢ(sᵢ*, s₋ᵢ) ≥ (3/4) OPT − (1) C(s) → PoA ≤ 1/(1 − 3/4) = 4.
-
-Then tighten by combining both directions of the bound.
+**Proof idea:** Show that the total benefit players would gain by switching to the optimal routes — given everyone else is routing selfishly — is always at least 3/4 of the optimal social cost. This "smoothness" property implies the 4/3 bound through a short algebraic argument.
 
 ---
 

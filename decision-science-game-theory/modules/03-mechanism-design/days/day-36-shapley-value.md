@@ -26,19 +26,14 @@ Cooperative game theory models what each coalition can achieve, not how individu
 
 **Formal setup:**
 
-Players: N = {1, 2, ..., n}.
-Coalition: any S ⊆ N.
-Value function: v: 2ᴺ → ℝ, where v(S) is the total payoff coalition S can guarantee itself.
-
-**Normalisation:** v(∅) = 0 (empty coalition produces nothing).
+- Players: a set N of n individuals or firms.
+- A **coalition** is any subset of players.
+- The **value function** v assigns a number v(S) to every possible coalition S — the total payoff that coalition can guarantee itself if its members cooperate.
+- By convention: the empty coalition produces nothing.
 
 **Superadditivity (usually assumed):**
 
-```
-v(S ∪ T) ≥ v(S) + v(T)    for disjoint S, T ⊆ N
-```
-
-Superadditivity means there's always (weakly) something to gain from combining coalitions — making cooperation worthwhile.
+Combining two separate coalitions (that don't overlap) produces at least as much as the two coalitions generate separately. In other words: merging is never worse than staying split. This is what makes cooperation worthwhile.
 
 **The partnership example:**
 
@@ -87,23 +82,13 @@ The content creator receives the most because they contribute the most to every 
 
 ### The Shapley formula
 
-For player i in game (N, v), the Shapley value is:
+The Shapley value for player i is:
 
-```
-φᵢ(v) = Σ_{S ⊆ N\{i}} [|S|!(|N|−|S|−1)! / |N|!] × [v(S∪{i}) − v(S)]
-```
+> The average of player i's marginal contribution across all possible orderings in which the grand coalition could form.
 
-The weight [|S|!(|N|−|S|−1)! / |N|!] is the fraction of orderings in which player i joins a coalition of exactly size |S|. The term [v(S∪{i}) − v(S)] is i's marginal contribution when they join S.
+For each possible ordering (sequence in which players join), you calculate: how much extra value did player i add when they arrived? Average that across all orderings. The worked example above (with 6 orderings and 3 players) shows exactly how this is computed.
 
-**Equivalent (more intuitive) form:**
-
-Average over all orderings σ of N:
-
-```
-φᵢ(v) = (1/n!) × Σ_σ [v(S_σ(i) ∪ {i}) − v(S_σ(i))]
-```
-
-where S_σ(i) = players who precede i in ordering σ.
+**The weighting logic:** Orderings where player i arrives into a coalition of size k occur with a specific frequency — proportional to how many arrangements have k players arriving before i, and n − k − 1 players arriving after. This gives each ordering equal probability, which is what "average over all orderings" means.
 
 ---
 
@@ -112,10 +97,8 @@ where S_σ(i) = players who precede i in ordering σ.
 Shapley showed his value is the *unique* function satisfying these axioms:
 
 **Axiom 1 — Efficiency:**
-```
-Σᵢ φᵢ(v) = v(N)
-```
-The entire value of the grand coalition is distributed. Nothing is wasted; nothing is created from nothing.
+
+The sum of all players' Shapley values equals the total value of the grand coalition. Everything gets distributed — nothing is wasted or left out.
 
 **Axiom 2 — Symmetry:**
 If players i and j are interchangeable (v(S∪{i}) = v(S∪{j}) for all S not containing i or j), then φᵢ = φⱼ. Symmetric players receive the same payoff.
@@ -136,13 +119,7 @@ The uniqueness is what makes the Shapley value compelling — it's not just one 
 
 The Shapley value tells you how to divide value — but will the grand coalition actually form? Players might defect if a subcoalition can do better on its own.
 
-**The core** is the set of allocations (φ₁, ..., φₙ) such that no coalition has incentive to defect:
-
-```
-Σᵢ∈S φᵢ ≥ v(S)    for all S ⊆ N
-```
-
-Every coalition gets at least what it could guarantee on its own.
+**The core** is the set of allocations where no coalition has incentive to defect: every coalition receives at least what it could generate on its own, without the remaining players. If each group's share is at least their standalone value, no group wants to break away.
 
 **If the core is empty:** No allocation is stable — some group will always want to break away. Common in non-superadditive games or games where coalitional values are very unequal.
 

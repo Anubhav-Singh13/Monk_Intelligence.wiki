@@ -89,8 +89,8 @@ With Bidder 3, optimal allocation: A+B to Bidder 3 ($150). Or A to 1, B to 2 ($1
 
 When the designer maximises expected revenue (not welfare), the VCG mechanism is suboptimal. Myerson showed the revenue-maximising mechanism:
 
-- Transform each type θ into a "virtual value" ψ(θ) = θ − (1 − F(θ))/f(θ).
-- Allocate to the bidder with the highest *virtual* value (not true value).
+- Transform each bidder's true value into a "virtual value" — their true value minus an "information rent discount" that reflects how easily they could game the system by understating their type.
+- Allocate to the bidder with the highest *virtual* value (not necessarily the highest true value).
 - Set a reserve price: exclude bidders whose virtual value is negative.
 
 The virtual value discounts each bidder's true value by their "information rent" — the surplus they'd extract by understating their type. Optimal allocation shades toward high virtual values (bidders with the least rent-extraction power).
@@ -148,37 +148,29 @@ RLHF trains AI models using human preference judgments. The human raters are age
 
 ## The Formal Picture
 
-**Mechanism design problem (formal):**
+**Mechanism design problem — the key elements:**
 
-- A set of agents N = {1, ..., n}, each with private type θᵢ ∈ Θᵢ.
-- A social choice function f: Θ₁ × ... × Θₙ → X, mapping type profiles to outcomes.
-- A mechanism M = (S₁, ..., Sₙ, g) where Sᵢ is agent i's message space and g: S → X is the outcome function.
+- There are n agents, each with a private type (their preferences, valuations, costs) that only they know.
+- A social choice function describes the desired outcome for every possible combination of agent types.
+- A mechanism is a set of rules: what each agent can communicate, and what outcome is produced from those communications.
 
-**Implementation:** Mechanism M **implements** f in dominant strategies if, for each agent i and all type profiles:
+**Implementation in dominant strategies:**
 
-```
-uᵢ(g(sᵢ*(θᵢ), s₋ᵢ), θᵢ) ≥ uᵢ(g(sᵢ', s₋ᵢ), θᵢ)    for all sᵢ' ∈ Sᵢ, s₋ᵢ ∈ S₋ᵢ
-```
+A mechanism implements a desired outcome in dominant strategies when each agent's best move — regardless of what others do — is to take the action the mechanism was designed around (e.g., report their true type). No agent can do better by lying or gaming the rules.
 
-where sᵢ*(θᵢ) is agent i's dominant strategy given type θᵢ.
+**Revelation Principle (plain version):**
 
-**Revelation Principle (formal):**
-
-If M implements f in dominant strategies, then the direct mechanism M' = (Θ₁×...×Θₙ, f) — where agents directly report types and truth-telling is a dominant strategy — also implements f.
+Any complex mechanism with a dominant-strategy equilibrium can be replaced by a simple "tell-me-your-type" mechanism that produces the same outcome with truth-telling as the dominant strategy. This means designers only need to search among truth-telling mechanisms — every complex mechanism has an equivalent simple one.
 
 **VCG mechanism:**
 
-Allocation: x*(θ) = argmax_{x∈X} Σᵢ vᵢ(x, θᵢ).
-
-Payment for agent i: tᵢ(θ) = −Σⱼ≠ᵢ vⱼ(x*(θ), θⱼ) + hᵢ(θ₋ᵢ)
-
-where hᵢ is any function independent of θᵢ. Each agent pays the externality they impose on others.
+- Allocation: choose the outcome that maximises total reported value across all agents (efficiency).
+- Payment for each agent: equal to the reduction in everyone *else's* total value caused by that agent's presence. (If you're not there, others share more; the VCG tax recovers this difference.)
+- Each agent pays the harm they impose on others — giving them incentive to report honestly.
 
 **Myerson's virtual value:**
 
-ψᵢ(θᵢ) = θᵢ − (1 − Fᵢ(θᵢ)) / fᵢ(θᵢ)
-
-Optimal allocation: give the item to the agent with the highest positive virtual value; exclude all with negative virtual value (reserve price).
+Each bidder's "virtual value" discounts their true value by their information rent — the surplus they could extract by strategically understating their type. The optimal auction allocates to the bidder with the highest *virtual* value (not necessarily the highest true value), and excludes anyone with a negative virtual value (the reserve price mechanism).
 
 ---
 

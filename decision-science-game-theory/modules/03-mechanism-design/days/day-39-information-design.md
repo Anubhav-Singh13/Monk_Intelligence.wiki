@@ -22,15 +22,15 @@ The result is counterintuitive: the sender can sometimes do better by revealing 
 
 ### The basic setup
 
-**Players:** Sender (S) and Receiver (R).
+**Players:** Sender and Receiver.
 
-**State:** ω ∈ Ω, drawn from prior distribution μ₀. The sender observes ω; the receiver does not.
+**State:** A fact about the world — quality of a drug, creditworthiness of a borrower — that the sender observes but the receiver does not. The receiver starts with a prior belief about how likely each state is.
 
-**Information structure (signal):** A mapping π: Ω → Δ(S) from states to distributions over signals. The sender designs π before seeing ω; then ω is drawn, and signal s ~ π(ω) is sent to the receiver.
+**Information structure (signal):** A rule the sender commits to in advance: "If the state is X, I will send signal Y with this probability." The sender designs this rule before seeing the actual state. Once the state is realised, the matching signal is sent to the receiver.
 
-**Receiver's action:** Upon observing s, the receiver updates their belief about ω (by Bayes' rule) and takes the action maximising their own expected utility.
+**Receiver's action:** Upon seeing the signal, the receiver applies Bayes' rule to update their belief, then takes the action that looks best given that updated belief.
 
-**Sender's goal:** Design π to maximise their expected payoff, given that the receiver will act rationally on the signal.
+**Sender's goal:** Design the signal rule to maximise the sender's own expected payoff, knowing the receiver will act rationally on whatever signal they receive.
 
 ---
 
@@ -163,37 +163,23 @@ A recommendation algorithm that shows users why they're being recommended someth
 
 **Information structure:**
 
-π = {S, (π(·|ω))_{ω ∈ Ω}} where S is the signal space and π(s|ω) is the probability of signal s given state ω.
+An information structure is a rule the sender commits to in advance: for each possible true state of the world, it specifies a probability distribution over signals. When the true state is realised, the sender draws a signal from the matching distribution and sends it to the receiver. The receiver never sees the state directly — only the signal.
 
 **Bayes' rule (receiver updates):**
 
-Upon observing s, receiver's posterior:
-```
-μ(ω|s) = π(s|ω) × μ₀(ω) / Σ_{ω'} π(s|ω') × μ₀(ω')
-```
-
-**Receiver's optimal action:** a*(μ) = argmax_a E_{ω~μ}[u_R(a, ω)]
+The receiver uses Bayes' rule (Day 5) to update their belief about the state after seeing the signal. The updated belief — the posterior — tells the receiver how likely each state is, given the signal just received. The receiver then takes whichever action looks best given that posterior.
 
 **Sender's expected payoff:**
 
-Under information structure π:
-```
-V_S(π) = Σ_s P(s) × v_S(a*(μ(·|s)), μ(·|s))
-```
-
-where P(s) = Σ_ω π(s|ω)μ₀(ω) is the marginal probability of signal s.
+The sender's payoff depends on what the receiver does, which depends on what signal the receiver sees, which depends on what the true state turned out to be. Averaging over all possible states and signals — weighted by their probabilities — gives the sender's expected payoff from any given disclosure policy.
 
 **Kamenica-Gentzkow Theorem:**
 
-The maximum sender payoff achievable by any information structure equals the value of the concavification of V_S evaluated at the prior μ₀:
+The best payoff the sender can ever achieve — across all possible disclosure policies — equals the "concavification" of the sender's payoff function, evaluated at the prior belief.
 
-```
-V_S*(μ₀) = co(V_S)(μ₀)
-```
+The concavification is the ceiling you get by drawing the tightest concave curve that lies above the sender's payoff function everywhere. At the prior belief, this ceiling is the maximum the sender can reach by choosing signals cleverly.
 
-where co(V_S) is the smallest concave function that everywhere weakly dominates V_S.
-
-**Corollary:** Persuasion helps the sender iff V_S is not concave at μ₀.
+**Corollary:** Persuasion helps the sender if and only if the sender's payoff function is not already concave at the prior belief — that is, if there is any upward-curving region the sender can exploit by splitting the receiver's beliefs strategically.
 
 ---
 

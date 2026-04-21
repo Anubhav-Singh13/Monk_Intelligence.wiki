@@ -177,26 +177,26 @@ When a platform aggregates user preferences to produce a ranked list of recommen
 
 **Social welfare function:**
 
-A social welfare function f: L(X)ⁿ → L(X) maps a profile of preference orderings (one per voter) to a social preference ordering. L(X) = set of complete, transitive orderings over alternatives X.
+A social welfare function takes a collection of individual preference rankings (one ranking per voter, over all the alternatives) and produces a single collective ranking. It is the mathematical version of a voting system.
 
-**Arrow's four axioms (formal):**
+**Arrow's four axioms (plain version):**
 
-- **(U) Unrestricted Domain:** f is defined for all profiles (R₁, ..., Rₙ) ∈ L(X)ⁿ.
-- **(P) Pareto Efficiency:** If all voters strictly prefer x to y, then f(R) strictly prefers x to y.
-- **(IIA) Independence of Irrelevant Alternatives:** The social preference between x and y depends only on each voter's preference between x and y, not on preferences over other alternatives.
-- **(ND) Non-Dictatorship:** There is no i ∈ N such that, for all profiles, f(R) strictly prefers x to y whenever i strictly prefers x to y.
+- **(U) Unrestricted Domain:** The rule must work for *any* combination of individual preferences. No restrictions on what voters are allowed to prefer.
+- **(P) Pareto Efficiency:** If every voter prefers A to B, the collective ranking must place A above B.
+- **(IIA) Independence of Irrelevant Alternatives:** The collective ranking of A vs. B depends only on individual rankings of A vs. B — not on anything involving other alternatives.
+- **(ND) Non-Dictatorship:** No single voter's preferences always determine the collective ranking, regardless of others.
 
 **Arrow's Impossibility Theorem:**
 
-If |X| ≥ 3 and |N| ≥ 2, no f satisfies U, P, IIA, and ND simultaneously.
+With three or more alternatives and two or more voters, no social welfare function can satisfy all four axioms simultaneously.
 
 **Condorcet winner:**
 
-An alternative x is a Condorcet winner if it defeats every other alternative in pairwise majority voting. A Condorcet winner does not always exist (Condorcet paradox). When it does exist, most reasonable voting systems elect it.
+A Condorcet winner is an alternative that beats every other alternative in head-to-head majority voting. It does not always exist (the Condorcet paradox shows preferences can cycle). When it does exist, most reasonable voting systems elect it.
 
 **Black's median voter theorem:**
 
-If preferences are single-peaked on a one-dimensional space and the number of voters is odd, the median voter's most-preferred alternative is the unique Condorcet winner. Majority rule satisfies U, P, IIA, and ND on the restricted domain of single-peaked preferences.
+If preferences are single-peaked on a one-dimensional issue — everyone has a "favourite" point, and preferences fall off on both sides — then the median voter's top choice is always the Condorcet winner. On this restricted domain, majority rule satisfies all four of Arrow's axioms. This is why political issues are often simplified to a one-dimensional left-right spectrum: it makes collective choice tractable.
 
 ---
 
