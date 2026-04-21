@@ -11,26 +11,25 @@
 
 - [1.0 Module Overview](overview)
 - [1.1 How Decisions Actually Happen](day-01-how-decisions-actually-happen)
-- [1.2 Expected Value](modules/01-foundations/days/day-02-expected-value)
-- [1.3 Expected Utility](modules/01-foundations/days/day-03-expected-utility)
-- [1.4 Probability & Calibration](modules/01-foundations/days/day-04-probability-calibration)
-- [1.5 Bayesian Updating](modules/01-foundations/days/day-05-bayesian-updating)
-- [1.6 Cognitive Biases I](modules/01-foundations/days/day-06-cognitive-biases-i)
-- [1.7 Cognitive Biases II](modules/01-foundations/days/day-07-cognitive-biases-ii)
-- [1.8 Prospect Theory](modules/01-foundations/days/day-08-prospect-theory)
-- [1.9 Value of Information](modules/01-foundations/days/day-09-value-of-information)
-- [1.10 Decision Trees](modules/01-foundations/days/day-10-decision-trees)
-- [**1.11 Rest & Synthesise**](modules/01-foundations/days/day-11-rest-synthesise)
-- [1.12 Multi-Criteria Decisions](modules/01-foundations/days/day-12-multi-criteria-decisions)
-- [1.13 Deep Uncertainty](modules/01-foundations/days/day-13-deep-uncertainty)
+- [1.2 Expected Value](day-02-expected-value)
+- [1.3 Expected Utility](day-03-expected-utility)
+- [1.4 Probability & Calibration](day-04-probability-calibration)
+- [1.5 Bayesian Updating](day-05-bayesian-updating)
+- [1.6 Cognitive Biases I](day-06-cognitive-biases-i)
+- [1.7 Cognitive Biases II](day-07-cognitive-biases-ii)
+- [1.8 Prospect Theory](day-08-prospect-theory)
+- [1.9 Value of Information](day-09-value-of-information)
+- [1.10 Decision Trees](day-10-decision-trees)
+- [**1.11 Rest & Synthesise**](day-11-rest-synthesise)
+- [1.12 Multi-Criteria Decisions](day-12-multi-criteria-decisions)
+- [1.13 Deep Uncertainty](day-13-deep-uncertainty)
 
 ---
-
 ## 2 Game Theory Fundamentals
 *Days 14–27 · Strategic interaction*
 
-- [2.0 Module Overview](modules/02-game-theory/overview)
-- [2.1 What Is a Game?](modules/02-game-theory/days/day-14-what-is-a-game)
+- [2.0 Module Overview](overview)
+- [2.1 What Is a Game?](day-14-what-is-a-game)
 - [2.2 Dominant Strategies](modules/02-game-theory/days/day-15-dominant-strategies)
 - [2.3 Nash Equilibrium](modules/02-game-theory/days/day-16-nash-equilibrium)
 - [2.4 Prisoner's Dilemma](modules/02-game-theory/days/day-17-prisoners-dilemma)
