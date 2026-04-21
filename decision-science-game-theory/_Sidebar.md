@@ -9,8 +9,8 @@
 ## 1 The Science of Choosing
 *Days 1–13 · Individual decisions*
 
-- [1.0 Module Overview](modules/01-foundations/overview)
-- [1.1 How Decisions Actually Happen](modules/01-foundations/days/day-01-how-decisions-actually-happen)
+- [1.0 Module Overview](overview)
+- [1.1 How Decisions Actually Happen](day-01-how-decisions-actually-happen)
 - [1.2 Expected Value](modules/01-foundations/days/day-02-expected-value)
 - [1.3 Expected Utility](modules/01-foundations/days/day-03-expected-utility)
 - [1.4 Probability & Calibration](modules/01-foundations/days/day-04-probability-calibration)
