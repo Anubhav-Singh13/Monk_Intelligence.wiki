@@ -118,49 +118,17 @@ This mirrors the "no distortion at top" result from Day 29's optimal screening t
 
 ## The Formal Picture
 
-**RLHF Objective.** The policy π_θ is trained to maximise:
+**RLHF Objective.** The policy is trained to maximise the expected reward model score on its outputs, minus a KL divergence penalty measuring how far the policy has drifted from the SFT baseline:
 
-```
-J(θ) = E_{x~D, y~π_θ}[r_φ(x,y)] − β · KL(π_θ(·|x) || π_SFT(·|x))
-```
+> **Objective = expected reward − β × KL divergence from SFT**
 
-where x is the prompt, y is the response, r_φ is the reward model, π_SFT is the supervised fine-tuning baseline, and β controls the strength of the KL penalty. Higher β keeps the policy closer to the SFT baseline (more conservative); lower β allows more aggressive reward optimisation (more susceptible to hacking).
+Higher β keeps the policy conservative (close to the SFT model); lower β allows aggressive reward optimisation (more susceptible to hacking). The exercise at the end of this day works through a numerical example of this trade-off.
 
-**Reward Model Training (Bradley-Terry).** Given a preferred response y_w and a rejected response y_l for prompt x, the probability that y_w is preferred under the Bradley-Terry model is:
+**Reward Model Training (Bradley-Terry).** The reward model is trained on human preference pairs: for each pair of responses to the same prompt, one response is labelled as preferred. The Bradley-Terry model converts reward model scores into preference probabilities — the probability that the preferred response is chosen equals the sigmoid of the difference in reward scores. The model is trained to minimise binary cross-entropy: it must assign a higher score to the preferred response than to the rejected one.
 
-```
-P(y_w ≻ y_l | x) = σ(r_φ(x, y_w) − r_φ(x, y_l))
-```
+**Reward Overoptimisation Scaling Law (Gao et al. 2022).** As the policy drifts further from the SFT baseline (measured by KL divergence d), true reward first increases — the policy is genuinely improving — then peaks and declines. The decline is reward hacking: the proxy reward r_φ keeps rising, but the policy has moved out of the distribution where r_φ is calibrated. The practical implication: monitor KL divergence during training and stop before the optimum is overshot.
 
-where σ is the sigmoid function. The reward model is trained to minimise:
-
-```
-L(φ) = −E_{(x,y_w,y_l)~D}[log σ(r_φ(x,y_w) − r_φ(x,y_l))]
-```
-
-This is a binary cross-entropy loss over pairs — the reward model must assign a higher scalar to the preferred response than to the rejected response.
-
-**Reward Overoptimisation Scaling Law (Gao et al. 2022).** Let d = KL(π_θ || π_SFT) measure how far the policy has drifted from the SFT baseline. True reward R (measured by a gold-standard reward model, not r_φ) scales approximately as:
-
-```
-R(d) ≈ α√d − βd
-```
-
-This is maximised at d* = α²/(4β²). For d > d*, the policy is reward-hacking — the proxy reward r_φ continues to increase, but true reward declines. The practical implication: monitor KL divergence during training and stop before d*.
-
-**Constitutional AI Self-Critique.** Given prompt x, initial response y, and constitution C, generate critique:
-
-```
-c ~ p_θ(critique | x, y, C)
-```
-
-Then generate revision:
-
-```
-y' ~ p_θ(revision | x, y, c)
-```
-
-The preference pair (y, y') — where y' is preferred because it better satisfies the constitution — is used as a training example for RLAIF, replacing human preference labels.
+**Constitutional AI Self-Critique.** Given a prompt, an initial response, and the constitution, the model is prompted to generate a critique explaining how the response violates constitutional principles. It then generates a revised response incorporating the critique. The (initial response, revised response) pair — with the revised response preferred — becomes a training example, replacing an equivalent human preference label.
 
 ---
 

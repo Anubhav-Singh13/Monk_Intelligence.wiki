@@ -138,81 +138,26 @@ The deeper framing: the experiment period is exploration; the deployment decisio
 
 ## The Formal Picture
 
-**Standard t-test statistic:**
+**Standard t-test — what it assumes.** The t-test computes how many standard errors apart the two conversion rates are. If that gap is large enough (roughly two standard errors for α = 0.05), you declare significance. The catch is that "standard error" is calculated using the sample sizes — and the test is only valid if those sample sizes were locked in before you saw any data. The moment you let results influence when you stop, the standard error calculation is wrong and the p-value is unreliable.
 
-```
-T = (X̄_B − X̄_A) / SE
+**Peeking error inflation — the numbers.** If you run one peek at α = 0.05, your false positive risk is exactly 5%. If you peek every day for a month and stop at the first crossing, the false positive risk compounds:
 
-where  SE = √(σ²_A/N_A + σ²_B/N_B)
+- 20 independent peeks: roughly 64% chance of at least one false positive under the null
+- 30 independent peeks: roughly 79%
 
-Reject H₀ if |T| > z_{α/2}
-```
+Sequential p-values are correlated (not truly independent), so the real inflation is lower than this simple calculation suggests. Johari et al. measured it empirically under realistic conditions and found approximately 26% — still more than five times the nominal 5%.
 
-Valid *only* if N_A and N_B are determined before the experiment begins.
+**mSPRT always-valid guarantee (Johari et al. 2017).** The mixture Sequential Probability Ratio Test computes a running likelihood ratio that tracks how much more consistent the accumulating data is with the alternative hypothesis than with the null. The key guarantee: no matter when you stop — whether after 10 observations or 10 million — the probability of a false positive stays at or below your chosen level α. You can peek freely. This is fundamentally different from the standard t-test, where validity requires deciding the stopping time in advance.
 
-**Peeking error inflation:**
+**Bayesian update — the Beta rule.** Start with a prior belief about arm A's conversion rate, expressed as Beta(α₀, β₀). After observing s conversions in n trials, the posterior is:
 
-If you peek k times, each at level α, the probability of at least one false positive under H₀ is approximately:
+> **p_A | data  ~  Beta(α₀ + s,  β₀ + n − s)**
 
-```
-P(at least one false positive) ≈ 1 − (1 − α)^k
+This is the formula for Exercise 2. With a uniform starting belief Beta(1, 1) and 50 conversions in 1,000 trials, the posterior becomes Beta(51, 951), giving a mean of 51/1,002 ≈ 5.1% and a 95% credible interval computed from the Beta distribution's quantiles.
 
-For k = 20 peeks, α = 0.05:
-P ≈ 1 − 0.95^20 ≈ 0.64
+**Thompson Sampling — how allocation shifts.** At each step, draw one sample from each arm's current posterior. Route the next user to whichever arm drew the higher value. Early in the experiment, posteriors are wide and uncertain — both arms get roughly equal traffic. As evidence accumulates that one arm is better, its posterior shifts higher and draws higher values more reliably, so it receives more traffic. Regret grows at most logarithmically with total users — compare that to fixed 50/50 exploration, where regret grows linearly with the true gap between arms multiplied by how long exploration continues.
 
-For k = 30 peeks, α = 0.05:
-P ≈ 1 − 0.95^30 ≈ 0.79
-```
-
-This assumes independence across peeks, which overstates the problem slightly (sequential p-values are correlated). The true rate found by Johari et al. under realistic conditions is approximately 26% — still more than five times the nominal 5%.
-
-**mSPRT always-valid guarantee (Johari et al. 2017):**
-
-```
-Let Λ_t = mixture likelihood ratio at time t.
-
-Guarantee: P(Λ_t ≥ 1/α for some t | H₀ true) ≤ α
-
-This holds for ALL stopping rules, including continuous checking.
-```
-
-**Bayesian update:**
-
-```
-Prior:    p_A ~ Beta(α₀, β₀)
-Observed: s successes in n trials
-Posterior: p_A | data ~ Beta(α₀ + s, β₀ + n − s)
-
-For uniform prior Beta(1,1):
-After 50 conversions in 1000 trials:
-Posterior: Beta(51, 951)
-Mean: 51/1002 ≈ 0.051
-95% credible interval computed from Beta quantiles
-```
-
-**Thompson Sampling allocation:**
-
-```
-At each step t:
-  Sample p̃_A ~ posterior_A(t)
-  Sample p̃_B ~ posterior_B(t)
-  Serve arm = argmax(p̃_A, p̃_B)
-
-Expected cumulative regret: O(log T)
-
-Compare to fixed 50/50 exploration:
-  Regret proportional to Δ·(T/2) where Δ = true difference in means
-  For large T and small Δ, Thompson Sampling regret is much smaller
-```
-
-**Benjamini-Hochberg FDR control:**
-
-```
-Given m tests with p-values p_(1) ≤ p_(2) ≤ ... ≤ p_(m):
-Reject all H_(k) where k ≤ max{i : p_(i) ≤ (i/m)·α}
-
-This controls E[FDP] ≤ α where FDP = false positives / total rejections
-```
+**Benjamini-Hochberg FDR control.** Sort all m test p-values from smallest to largest. Working from the smallest upward, find the last test where the p-value is no larger than (its rank / m) times your target false discovery rate. Declare every test up to that point significant. This controls the expected fraction of your significant results that are actually false positives — a much weaker and more practical guarantee than trying to prevent any false positive at all.
 
 ---
 

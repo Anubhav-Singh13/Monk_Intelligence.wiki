@@ -37,13 +37,9 @@ At each time step t:
 3. The environment transitions to a new state sₜ₊₁.
 4. The agent receives a scalar reward rₜ₊₁.
 
-The agent's goal: find a policy π that maximises expected **cumulative discounted reward**:
+The agent's goal: find a policy that maximises expected **cumulative discounted reward** — the sum of all future rewards, where rewards further in the future are shrunk by a discount factor γ (the same δ from Day 21's repeated games). The next reward counts in full; the reward after that counts at γ; the one after that at γ², and so on.
 
-```
-G_t = rₜ₊₁ + γ·rₜ₊₂ + γ²·rₜ₊₃ + ... = Σ_{k=0}^∞ γᵏ · rₜ₊₁₊ₖ
-```
-
-where γ ∈ [0, 1) is the discount factor — the same δ from Day 21's repeated games. γ close to 1 means the agent values future rewards almost as much as immediate ones; γ = 0 is purely myopic.
+γ close to 1 means the agent values future rewards almost as much as immediate ones; γ = 0 is purely myopic — only the very next reward matters.
 
 **The discount factor connects to economics:** In Day 21, cooperation in repeated games required δ ≥ (T−R)/(T−P). An RL agent with γ near 1 will "cooperate" with its future self — accepting short-term pain for long-term gain. An RL agent with γ = 0 is always myopic, equivalent to the last-round defection in finite games.
 
@@ -53,56 +49,27 @@ where γ ∈ [0, 1) is the discount factor — the same δ from Day 21's repeate
 
 From Day 10, backward induction rolled back expected values from terminal nodes. The RL **value function** does the same, but for every possible state:
 
-**State value function V^π(s):**
+**State value function V(s):**
 
-The expected cumulative reward starting from state s and following policy π:
+The value of a state is the expected cumulative reward the agent collects from that state onward, following its policy. The **Bellman equation** defines this recursively: the value of a state equals the immediate reward you expect to receive, plus the discounted value of whatever state you land in next. That next state's value is itself defined the same way — and so on, recursively, all the way to the future.
 
-```
-V^π(s) = E_π[G_t | sₜ = s]
-        = E_π[rₜ₊₁ + γ·V^π(sₜ₊₁) | sₜ = s]
-```
+This is backward induction: the value of each state depends on the values of the states it leads to. For finite problems, you compute it exactly by rolling back from the end. For infinite-horizon problems, you solve it by iteration.
 
-The second line is the **Bellman equation** — the recursive definition of value. "The value of state s is the expected immediate reward plus the discounted value of the next state."
+**Action-value function Q(s, a):**
 
-This is backward induction: V(s) depends on V(s'), which depends on V(s''), and so on. For finite MDPs (next day), you literally compute it by backward induction. For infinite-horizon problems, it's solved iteratively.
+Rather than asking "how good is this state?", the Q-function asks "how good is taking this specific action in this state?" — then following the policy from there on.
 
-**Action-value function Q^π(s, a):**
-
-The expected return starting from state s, taking action a, then following policy π:
-
-```
-Q^π(s, a) = E_π[rₜ₊₁ + γ·V^π(sₜ₊₁) | sₜ = s, aₜ = a]
-```
-
-The Q-function is more useful for learning: once you know Q*(s, a) for all (s, a), the optimal policy is simply:
-
-```
-π*(s) = argmax_a Q*(s, a)
-```
-
-Pick the action with the highest Q-value at every state.
+The Q-function is more useful for learning: once you know the best Q-value for every (state, action) pair, the optimal policy is just "pick whichever action has the highest Q-value in the current state."
 
 ---
 
 ### The Bellman optimality equations
 
-The **optimal value function** V*(s) satisfies:
+The **Bellman optimality equation** says: the optimal value of a state is whichever action gives the highest sum of (a) the immediate reward from that action plus (b) the discounted expected value of the state you land in — averaged across all the states the environment might transition you to, weighted by their probability.
 
-```
-V*(s) = max_a [ R(s,a) + γ · Σ_{s'} P(s'|s,a) · V*(s') ]
-```
+This is exactly the rollback algorithm from Day 10, applied to every state simultaneously, with probabilistic transitions instead of fixed ones.
 
-where R(s,a) is the expected immediate reward of action a in state s, and P(s'|s,a) is the transition probability.
-
-**Reading this:** The optimal value of state s is the maximum (over actions) of immediate reward plus discounted expected value of the resulting state. This is exactly the rollback algorithm from Day 10 — but now applied to every state simultaneously, and with stochastic transitions.
-
-**The Bellman equation is a contraction mapping.** Starting from any initial guess V₀, repeatedly applying the Bellman operator:
-
-```
-V_{n+1}(s) = max_a [ R(s,a) + γ · Σ_{s'} P(s'|s,a) · Vₙ(s') ]
-```
-
-...converges to V* for any γ < 1. This is **value iteration** — the simplest RL algorithm, and the foundation of Q-learning (Day 45).
+**Value iteration** starts from any arbitrary guess of state values, then repeatedly applies this equation — replacing each state's value estimate with the best-action calculation above. For any discount factor less than 1, this process is guaranteed to converge to the true optimal values. Value iteration is the simplest RL algorithm, and the foundation of Q-learning (Day 44).
 
 ---
 
@@ -153,24 +120,17 @@ The Bellman equation is the most important connection: it is backward induction 
 
 **Markov Decision Process (MDP):**
 
-A tuple (S, A, P, R, γ) where:
-- S: state space
-- A: action space
-- P(s'|s,a): transition probability
-- R(s,a): expected reward
-- γ ∈ [0,1): discount factor
+An MDP has five components: a set of states, a set of actions, a transition rule (for each state and action, a probability distribution over next states), a reward function (expected reward for each state-action pair), and a discount factor.
 
-**The Markov property:** The future depends only on the current state, not history: P(sₜ₊₁|sₜ, aₜ, sₜ₋₁, aₜ₋₁, ...) = P(sₜ₊₁|sₜ, aₜ).
+**The Markov property:** The environment's next state depends only on the current state and action — not on the full history of how you got here. This is what makes the Bellman equation work: you can summarise everything relevant in a single "current state."
 
-**Bellman equation (for Q*):**
+**Bellman equation (for optimal Q-values):**
 
-```
-Q*(s,a) = R(s,a) + γ · Σ_{s'} P(s'|s,a) · max_{a'} Q*(s',a')
-```
+The optimal Q-value of taking action a in state s equals the immediate reward, plus the discounted expected value of the best action available in whatever state you land in next — averaged across all possible landing states, weighted by their probability.
 
 **Policy improvement theorem:**
 
-If Q^π(s, a) > V^π(s) for some state s (i.e., action a is better than the policy's current choice), then the policy π' that takes a in s and follows π elsewhere satisfies V^{π'}(s) ≥ V^π(s) for all s. Repeated policy improvement converges to the optimal policy π*.
+If there exists any action in any state that has a higher Q-value than the action your current policy would take, then switching to that action (keeping everything else the same) produces a policy that is at least as good everywhere. Repeating this improvement step — always switching to better actions whenever found — is guaranteed to converge to the optimal policy.
 
 ---
 

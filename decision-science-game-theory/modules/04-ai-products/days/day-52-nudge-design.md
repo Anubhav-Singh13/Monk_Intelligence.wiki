@@ -161,36 +161,11 @@ These spillovers are essentially impossible to detect in narrow A/B tests that m
 
 ## The Formal Picture
 
-**Prospect Theory Value Function (Kahneman & Tversky, 1979).** The utility of an outcome x relative to a reference point is:
+**Prospect Theory (Kahneman & Tversky, 1979).** People evaluate outcomes relative to a reference point, not in absolute terms. Gains feel good, but losses from the same reference point feel roughly 2.25 times worse — this is loss aversion. The sensitivity to additional gains or losses also diminishes: going from $0 to $10 feels better than going from $100 to $110, even though the monetary difference is the same. These two properties — loss aversion and diminishing sensitivity — explain default bias: switching away from a default feels like accepting a loss of the default option, while staying puts feels like the neutral reference point. Given that losses hurt 2.25 times more than equivalent gains feel good, the psychological pull to stay is substantial even when the alternative is objectively better.
 
-```
-v(x) = x^α                  if x ≥ 0 (gain)
-v(x) = −λ(−x)^β             if x < 0 (loss)
-```
+**Default compliance.** Start with the fraction of people who would genuinely choose option A if the choice were presented neutrally with no default. Setting option A as the default adds a second group on top of that: people who would not have chosen A on their own, but follow the default out of inertia, loss aversion, or a sense that the default is the socially endorsed choice. Researchers call this additional pull the "default compliance rate." Empirically, defaults pull in 30–70% of people who would not otherwise have chosen the default option — depending on how much effort it takes to opt out, how salient the choice is, and how socially endorsed the default feels. Organ donation (high effort to opt out, socially endorsed default) sits near the upper end of that range. Cookie consent banners (often one click to decline) vary widely depending on how the interface is designed.
 
-Empirical estimates: α ≈ β ≈ 0.88 (diminishing sensitivity in both gain and loss domains), λ ≈ 2.25 (loss aversion coefficient). The key asymmetry: losses weigh approximately 2.25 times heavier than equivalent gains. Deviating from the default feels like a loss; staying feels like maintaining the status quo (reference point = no loss).
-
-**Default compliance model.** Let p_0 be the fraction of agents who would choose option A under neutral framing (no default). Under a default that sets option A as the starting point, the fraction choosing A becomes:
-
-```
-p_d ≈ p_0 + (1 − p_0) · δ
-```
-
-where δ is the "default compliance rate" — the fraction of agents who would not have chosen A but follow the default due to inertia, loss aversion, or implicit endorsement. Empirically, δ ∈ [0.3, 0.7] depending on effort required to opt out, salience of the default, and the decision domain. For organ donation (high effort to opt out, socially endorsed default): δ near the upper end. For cookie consent (often one click to decline): δ varies widely by design.
-
-**Social norm linear feedback model.** Let b_i be agent i's behaviour level (e.g., energy consumption) and norm be the stated social norm (e.g., average neighbour energy consumption). Agent i adjusts behaviour toward the norm:
-
-```
-Δb_i = γ · (norm − b_i)
-```
-
-At equilibrium (when the agent has fully adjusted):
-
-```
-b_i* = (1 − γ) · b̄_i + γ · norm
-```
-
-where b̄_i is agent i's baseline behaviour without the nudge and γ ∈ [0, 1] is norm sensitivity. Higher γ means stronger conformity pull. Real-world estimates from energy norm interventions: γ ≈ 0.05 to 0.10, meaning the stated norm accounts for 5–10% of the agent's behaviour in equilibrium — modest but significant at scale.
+**Social norm adjustment.** When someone learns that their behaviour differs from the stated social norm — "your neighbours use 30% less electricity than you" — they tend to adjust toward the norm. The strength of this pull varies by person and context, but energy nudge experiments consistently find that the stated norm explains roughly 5–10% of the person's behaviour once they've had time to adjust. That sounds modest, but at the scale of millions of households, a 5% reduction in energy use from a cheap letter is economically significant.
 
 **Donation default revenue calculation.** For a donation page experiment with three conditions and 1000 visitors:
 

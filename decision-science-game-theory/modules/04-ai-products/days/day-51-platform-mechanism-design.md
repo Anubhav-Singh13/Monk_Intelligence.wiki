@@ -128,43 +128,13 @@ The strategic game: creators learn what content patterns trigger algorithmic dem
 
 ## The Formal Picture
 
-**Platform profit decomposition.** A two-sided platform has demand functions q_A(p_A, q_B) and q_B(p_B, q_A), where demand for side A depends on its own price and on the quantity of side B participating (cross-side network effect), and vice versa. Platform profit is:
+**Platform profit decomposition.** A two-sided platform earns revenue by charging each side above its cost of serving that side, multiplied by how many users from that side participate. Crucially, the demand from each side depends on how many users are on the other side — this is the cross-side network effect. Because the two sides are interlinked, the platform cannot price them independently. Raising the price on side A reduces side A's participation, which reduces side B's value from the platform, which reduces side B's participation, which reduces side A's value — a cascade. The platform must choose both prices simultaneously, trading off the direct revenue from each side against the indirect effect on the other.
 
-```
-Π = (p_A − MC_A) · q_A + (p_B − MC_B) · q_B
-```
+**Rochet-Tirole optimal pricing.** The profit-maximising price for each side follows a modified version of a classic pricing rule. For a normal product, the optimal markup above cost is inversely proportional to price sensitivity — the less sensitive buyers are to price, the more you can charge above cost. For a two-sided platform, the rule has one addition: the effective cost of serving a given side is reduced by the cross-side value that side generates. If each developer who joins creates $3 of value per user already on the platform, then attracting one more developer is worth more to the platform than just the fee that developer pays — it also unlocks $3 per user in indirect value. That indirect value is subtracted from the "effective cost" before applying the markup rule, which pushes the optimal developer price down — sometimes below zero, meaning a subsidy. The side that generates the larger cross-side externality for the other side gets the lower (or negative) price; the side that benefits most from the subsidised side pays more.
 
-Platforms choose p_A and p_B jointly — this is not two independent pricing problems.
+Numerical intuition: if each developer adds $3 of value per user, then the platform's effective gain from attracting one more developer is the developer fee plus $3 multiplied by the number of users. This makes attracting developers more valuable, pushing optimal developer prices down.
 
-**Rochet-Tirole optimal pricing.** Under monopoly platform, the profit-maximising prices satisfy:
-
-```
-p_i* = MC_i − e_{j→i} + (p_i* − MC_i + e_{j→i}) / |η_i|
-```
-
-Rearranging to the markup form:
-
-```
-(p_i* − MC_i + e_{j→i}) / p_i* = 1 / |η_i|
-```
-
-where e_{j→i} is the cross-side externality (value that each unit of side j adds to side i, netted out), and |η_i| is side i's own-price elasticity of demand. This is a modified Lerner condition: the "effective cost" of serving side i includes the loss of cross-side value when side i is undersupplied. When e_{j→i} is large and positive, the optimal price for side i can be below MC (subsidise side i) because the profit from the cross-side externality exceeds the subsidy cost.
-
-Numerical intuition: if each developer (side D) adds $3 of value per user (side U), then the platform's effective gain from attracting one more developer is not just (p_D − MC_D) but (p_D − MC_D) + $3 × q_U. This makes attracting developers more valuable, pushing optimal p_D down.
-
-**Ad auction rank-by-value.** In the Generalised Second Price mechanism, advertisers submit bids b_i. Platform assigns quality scores q_i. Rankings determined by:
-
-```
-Score_i = q_i × b_i
-```
-
-Payment for position k: each winner pays the minimum bid needed to maintain their score above the next-ranked advertiser:
-
-```
-payment_i = (Score_{i+1} / q_i) + ε
-```
-
-This ensures that a high-quality advertiser beats a low-quality, high-bid competitor without paying more than necessary. The social welfare implication: position allocation favours high-quality ads, which generates more clicks per position shown, which benefits both advertisers (pay-per-click efficiency) and users (more relevant ads).
+**Ad auction rank-by-value.** In the Generalised Second Price mechanism, each advertiser submits a bid and the platform assigns a quality score. The ranking score is bid multiplied by quality (as described above in the intuition section). Each winner pays the minimum amount needed to hold their position above the next competitor — not their own bid. Specifically: the winner of position k pays just enough that their quality score times their effective per-click payment equals the quality score times the bid of the advertiser in position k+1. Because payment is based on the competitor below you, not on your own bid, there is no advantage to overbidding. A high-quality advertiser can outrank a high-bid, low-quality competitor at a lower per-click cost — which benefits both advertisers (efficiency) and users (more relevant ads).
 
 ---
 

@@ -137,81 +137,34 @@ This is AI safety as a multi-agent problem, and it requires a multi-agent soluti
 **AI development PD payoff matrix:**
 
 ```
-                    | Slow/Safe | Fast/Unsafe |
---------------------|-----------|-------------|
-Lab Alpha Slow/Safe | (3, 3)    | (0, 5)      |
-Lab Alpha Fast/Unsafe| (5, 0)   | (1, 1)      |
-
-T = 5  (Temptation — defecting while other cooperates)
-R = 3  (Reward — mutual cooperation)
-P = 1  (Punishment — mutual defection)
-S = 0  (Sucker — cooperating while other defects)
-
-PD condition: T > R > P > S   ✓
-Dominance: Fast/Unsafe strictly dominates Slow/Safe
+                      | Slow/Safe | Fast/Unsafe |
+----------------------|-----------|-------------|
+Lab Alpha: Slow/Safe  | (3, 3)    | (0, 5)      |
+Lab Alpha: Fast/Unsafe| (5, 0)    | (1, 1)      |
 ```
 
-**Cooperation threshold in repeated game ([Day 21](../../02-game-theory/days/day-21-repeated-games.md)):**
+Labels: T = 5 (Temptation — racing ahead while the other plays safe), R = 3 (Reward — both go safe), P = 1 (Punishment — both race), S = 0 (Sucker — you play safe while the other races). The Prisoner's Dilemma requires T > R > P > S — satisfied here. Fast/Unsafe is the dominant strategy regardless of what the other lab does.
 
-```
-δ* = (T − R) / (T − P) = (5 − 3) / (5 − 1) = 0.5
+**Cooperation threshold in the repeated game ([Day 21](../../02-game-theory/days/day-21-repeated-games.md)):**
 
-Labs with discount factor δ > 0.5 can sustain cooperation
-under grim trigger strategy in the repeated game.
+For grim trigger cooperation to hold, the future must matter enough:
 
-Requirement: defection must be observable.
-AI safety failure: unsafe development is largely unobservable.
-Effective δ* rises as detection improves.
-```
+> **δ* = (T − R) / (T − P) = (5 − 3) / (5 − 1) = 0.5**
 
-**Effect of safety audit cost c on the payoff matrix:**
+Labs with a discount factor above 0.5 — those that weight the future highly — can sustain cooperation under grim trigger. But the condition also requires that defection is observable. Unsafe AI development is largely invisible from the outside, which means the effective threshold rises and cooperation becomes harder to sustain.
 
-```
-Safety audit forces both labs to bear cost c if they use
-Fast/Unsafe strategy. New payoffs for Fast/Unsafe: (5−c, 0)
-or (1−c, 1−c) when both defect.
+**Effect of a safety audit cost on the payoff matrix.** Suppose a regulation forces any lab using the Fast/Unsafe strategy to bear an additional cost c (from audits, compliance, or liability). If c = 2.5:
 
-For c = 2.5:
-- Mutual Fast/Unsafe: (1 − 2.5, 1 − 2.5) = (−1.5, −1.5)
-- Mutual Slow/Safe:   (3, 3)
+- Mutual Fast/Unsafe: payoffs drop from (1, 1) to (−1.5, −1.5)
+- Mutual Slow/Safe: payoffs stay at (3, 3)
 
-The PD becomes a coordination game where Slow/Safe dominates.
-Critical threshold: c* such that (R − c) < P' or T' < R.
-For this matrix: c > 2 eliminates the dominance of Fast/Unsafe.
-```
+The PD structure collapses. Slow/Safe now beats Fast/Unsafe regardless of what the other lab does — the game has shifted from Prisoner's Dilemma to a coordination game where the cooperative outcome is also the individually rational one. For this matrix, a cost penalty greater than 2 is enough to remove the dominance of Fast/Unsafe entirely.
 
-**Replicator dynamics for safety strategy ([Day 23](../../02-game-theory/days/day-23-evolutionary-game-theory.md)):**
+**Replicator dynamics and safety as an ESS ([Day 23](../../02-game-theory/days/day-23-evolutionary-game-theory.md)).** As the share of labs using safe strategies grows, individual safe labs earn more or less than the industry average — and that gap determines whether safe labs grow or shrink in frequency. Safe strategy is an evolutionarily stable strategy (ESS) if a mostly-safe industry resists invasion by unsafe labs — that is, if a safe lab in a mainly-safe environment outperforms an unsafe competitor attempting to enter.
 
-```
-Let s = fraction of labs using Safe strategy.
-Let f_S = fitness of Safe, f_U = fitness of Unsafe.
-f̄  = average fitness = s·f_S + (1−s)·f_U
+Under current payoffs: unsafe labs earn more than safe labs in every environment, so unsafe strategies invade and drive out safe ones. Under a liability and audit regime: safe labs outperform in a mostly-safe environment, making safe strategy the ESS. Changing the payoff structure — not changing values or appealing to altruism — is what makes safety stable.
 
-ds/dt = s · (f_S − f̄) = s(1−s)(f_S − f_U)
-
-Safe is ESS if: f_S(Safe environment) > f_U(Safe environment)
-i.e., a safe lab in a mostly-safe environment outperforms an
-unsafe lab attempting to invade.
-
-Under current payoffs: f_U > f_S everywhere → unsafe strategy
-invades → ESS is all-unsafe.
-
-Under liability + audit regime: f_S > f_U for s near 1 →
-safe strategy is ESS.
-```
-
-**Price of Anarchy for safety investment (conceptual):**
-
-```
-PoA = W(social optimum) / W(Nash equilibrium)
-
-W(social optimum): development at pace p* with safety s*
-W(Nash equilibrium): development at pace p_Nash > p*, safety s_Nash < s*
-
-PoA > 1; exact magnitude depends on probability and magnitude
-of catastrophic accidents — deeply uncertain but potentially >> 1
-if accident risk is non-negligible.
-```
+**Price of Anarchy for safety investment (conceptual).** The PoA here is the ratio of total social welfare at the optimal development pace and safety level to total social welfare at the Nash equilibrium pace and safety level. The Nash equilibrium involves developing faster and investing less in safety than is collectively optimal. The exact magnitude depends on the probability and severity of catastrophic accidents — uncertain but potentially very large if serious accident risk is non-negligible.
 
 ---
 

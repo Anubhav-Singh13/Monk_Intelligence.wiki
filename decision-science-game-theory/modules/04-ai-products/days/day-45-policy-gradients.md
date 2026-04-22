@@ -22,23 +22,13 @@ The same mathematical framework underlies **Proximal Policy Optimisation (PPO)**
 
 ### The policy gradient setup
 
-**Parameterised policy:** π_θ(a|s) — a probability distribution over actions, parameterised by θ (e.g., a neural network's weights).
+**Parameterised policy:** A neural network (weights = θ) that takes a state as input and outputs a probability distribution over actions. Sampling from this distribution is how the agent acts.
 
-**Objective:** Maximise expected cumulative return:
+**Objective:** Maximise the expected cumulative discounted reward of trajectories the policy generates — averaged over all the random trajectories the policy might produce.
 
-```
-J(θ) = E_{τ ~ π_θ} [G(τ)] = E_{τ ~ π_θ} [Σ_{t=0}^T γᵗ rₜ₊₁]
-```
+**Goal:** Find the weights θ that maximise this objective using gradient ascent: repeatedly nudge θ in the direction that increases expected return.
 
-where τ = (s₀, a₀, r₁, s₁, a₁, r₂, ...) is a trajectory sampled by running π_θ.
-
-**Goal:** Find θ* = argmax_θ J(θ) using gradient ascent:
-
-```
-θ ← θ + α · ∇_θ J(θ)
-```
-
-**The challenge:** J(θ) depends on the environment dynamics (P(s'|s,a)) through the trajectory distribution — which we don't know analytically. We need a way to estimate ∇_θ J(θ) from sampled trajectories without knowing P.
+**The challenge:** The objective depends on the environment's transition probabilities — which we don't know. We need a way to estimate the gradient from sampled trajectories alone, without knowing how the environment works.
 
 ---
 
@@ -46,20 +36,18 @@ where τ = (s₀, a₀, r₁, s₁, a₁, r₂, ...) is a trajectory sampled by 
 
 **The fundamental result (Williams 1992; Sutton et al. 1999):**
 
-```
-∇_θ J(θ) = E_{τ ~ π_θ} [ Σ_t ∇_θ log π_θ(aₜ|sₜ) · G_t ]
-```
+The gradient of expected return equals the expected sum, across all time steps, of: (the gradient of the log-probability of the action taken at that step) multiplied by (the total return from that step onward).
 
-**Reading this:** The gradient of expected return is the expected sum of — (gradient of the log-probability of the action taken) × (return from that point onward).
+Written compactly: **∇_θ J(θ) = E [ Σ_t ∇_θ log π_θ(aₜ|sₜ) · G_t ]**
 
 **Why this formula works:**
 
-The key trick: the gradient of the environment's transition probabilities P(s'|s,a) doesn't appear in the formula. It cancels out during derivation, leaving only ∇_θ log π_θ(aₜ|sₜ) — which we can compute since we parameterise π_θ.
+The key trick: the environment's transition probabilities cancel out during derivation. The gradient contains only the gradient of the log-probability of the action — which we can compute because we defined the policy. The dynamics of the world disappear from the formula.
 
 **Intuitive interpretation:**
 
-- ∇_θ log π_θ(aₜ|sₜ): the direction in θ-space that makes action aₜ in state sₜ more (or less) probable.
-- G_t: how good was the return from time t onward?
+- The log-probability gradient tells you the direction in weight-space that makes a given action more or less likely.
+- The return G_t tells you whether the action was worth taking.
 
 **The update rule:** Increase the probability of actions that led to high returns; decrease the probability of actions that led to low returns. This is exactly the "reinforce what works" intuition — formalised.
 
@@ -71,44 +59,30 @@ The key trick: the gradient of the environment's transition probabilities P(s'|s
 
 ```
 for each episode:
-  1. Sample trajectory τ = (s₀, a₀, r₁, ..., sₜ) using π_θ.
+  1. Run the current policy to generate a full trajectory.
   2. For each time step t:
-       Compute return G_t = Σ_{k=t}^T γ^{k-t} r_{k+1}
-       Update: θ ← θ + α · G_t · ∇_θ log π_θ(aₜ|sₜ)
+       Compute the discounted return from t to end of episode (G_t).
+       Update weights: θ ← θ + α · G_t · ∇_θ log π_θ(aₜ|sₜ)
 ```
 
-**The REINFORCE gradient estimate:**
+To reduce noise, average the gradient estimate over N sampled episodes rather than updating after each one.
 
-```
-∇_θ J(θ) ≈ (1/N) Σ_{n=1}^N Σ_t G_t^n · ∇_θ log π_θ(aₜ^n|sₜ^n)
-```
-
-averaged over N sampled trajectories.
-
-**Problem: high variance.** G_t includes rewards from all future steps — a noisy, high-variance quantity. A lucky trajectory with high G_t will reinforce every action taken, even bad ones. Training with REINFORCE alone is slow and unstable.
+**Problem: high variance.** G_t includes rewards from all future steps — a noisy quantity. A lucky episode with a high total return will reinforce every action taken, even bad ones. Training with REINFORCE alone is slow and unstable.
 
 ---
 
 ### Reducing variance: baselines and advantages
 
-**Key insight:** Subtracting any function b(s) that doesn't depend on the action from G_t doesn't bias the gradient estimate (because the expectation of b(s) × ∇_θ log π = 0 by the log-derivative trick). But it can dramatically reduce variance.
+**Key insight:** Subtracting any state-dependent baseline from G_t does not bias the gradient estimate (the math works out because the baseline's contribution averages to zero). But it can dramatically reduce variance.
 
-**With baseline b(sₜ):**
+**With a baseline:** Replace G_t with (G_t − baseline), where the baseline is the value function V(sₜ) — the expected return from that state under the current policy. The difference is the **advantage function**: how much better was the action taken than the average action from that state?
 
-```
-θ ← θ + α · (G_t − b(sₜ)) · ∇_θ log π_θ(aₜ|sₜ)
-```
+> **Advantage = actual return − expected return = Q(s, a) − V(s)**
 
-**Optimal baseline:** b*(sₜ) = V^π(sₜ) — the expected return from state sₜ under current policy. Then (G_t − V(sₜ)) = **advantage function A(sₜ, aₜ)**: how much better was action aₜ than average?
+Positive advantage: this action was better than average → increase its probability.  
+Negative advantage: this action was worse than average → decrease its probability.
 
-```
-A^π(s, a) = Q^π(s, a) − V^π(s)
-```
-
-Positive advantage: action is better than average → increase its probability.
-Negative advantage: action is worse than average → decrease its probability.
-
-This is the **actor-critic framework**: the "actor" (π_θ) updates based on advantage estimates provided by the "critic" (V_φ, a learned value function).
+This is the **actor-critic framework**: the "actor" (the policy) takes gradient steps guided by advantage estimates provided by the "critic" (a separately learned value function).
 
 ---
 
@@ -120,16 +94,14 @@ This is the **actor-critic framework**: the "actor" (π_θ) updates based on adv
 
 **PPO-Clip objective:**
 
-```
-L^CLIP(θ) = E_t [ min(rₜ(θ) · Âₜ, clip(rₜ(θ), 1−ε, 1+ε) · Âₜ) ]
-```
+For each action taken, compute the ratio r = (new policy's probability of this action) / (old policy's probability of this action). This ratio measures how much the policy has changed.
 
-where:
-- rₜ(θ) = π_θ(aₜ|sₜ) / π_θ_old(aₜ|sₜ) — the probability ratio (how much the policy changed)
-- Âₜ — advantage estimate
-- ε ≈ 0.2 — clipping threshold
+PPO's update clips this ratio to the range [1−ε, 1+ε] (with ε ≈ 0.2), then multiplies by the advantage estimate. It takes the minimum of the clipped and unclipped versions:
 
-**Intuition:** If the advantage is positive (action was good), increase its probability — but not by more than (1+ε)× the old probability. If the advantage is negative (action was bad), decrease its probability — but not below (1−ε)× the old probability. The clipping prevents "overshooting" that could destabilise training.
+- If the advantage is positive (action was good): increase the action's probability, but cap the ratio at (1+ε) — don't overshoot.
+- If the advantage is negative (action was bad): decrease the action's probability, but floor the ratio at (1−ε) — don't crash.
+
+This prevents the policy from changing too drastically in a single update, keeping training stable.
 
 **Why PPO is so widely used:**
 
@@ -142,28 +114,13 @@ where:
 
 ### The policy gradient theorem: formal derivation sketch
 
-**Start with:**
+The expected return can be written as an average over states the policy visits, weighted by how often it visits them — and over actions, weighted by the policy's action probabilities at each state.
 
-```
-J(θ) = Σ_s d^π(s) Σ_a π_θ(a|s) · Q^π(s,a)
-```
+Taking the gradient with respect to policy weights: only the action probabilities depend on θ, not the state distribution or Q-values (to first order). Applying the **log-derivative trick** — the gradient of a probability equals that probability times the gradient of its logarithm — converts the gradient into an expectation over (state, action) pairs sampled from the policy:
 
-where d^π(s) is the stationary state distribution under π.
+**∇_θ J(θ) = E_{state, action ~ π_θ} [ ∇_θ log π_θ(action|state) · Q(state, action) ]**
 
-**Take gradient:**
-
-```
-∇_θ J(θ) = Σ_s d^π(s) Σ_a ∇_θ π_θ(a|s) · Q^π(s,a)
-```
-
-**Apply the log-derivative trick:** ∇_θ π_θ(a|s) = π_θ(a|s) · ∇_θ log π_θ(a|s):
-
-```
-∇_θ J(θ) = Σ_s d^π(s) Σ_a π_θ(a|s) · ∇_θ log π_θ(a|s) · Q^π(s,a)
-          = E_{s ~ d^π, a ~ π_θ} [∇_θ log π_θ(a|s) · Q^π(s,a)]
-```
-
-**Key:** The dynamics P(s'|s,a) do not appear in the gradient — they're absorbed into d^π(s), which we sample rather than compute. The gradient is estimable from rollouts alone.
+**Key:** The environment dynamics — how the world transitions between states — do not appear explicitly in this gradient. They are absorbed into the distribution over states that the policy visits, which we estimate simply by running the policy and collecting trajectories. The gradient is fully computable from rollouts.
 
 ---
 
@@ -181,13 +138,11 @@ Collect pairs of model outputs (y₁, y₂) from prompt x. Have humans indicate 
 
 **Step 3 — PPO Fine-Tuning:**
 
-Use PPO to fine-tune the language model policy π_θ to maximise r_φ(x, y):
+Use PPO to fine-tune the language model to maximise the reward model's scores, while penalising it for drifting too far from the SFT baseline:
 
-```
-max_θ E_{x ~ D, y ~ π_θ(·|x)} [r_φ(x, y) − β · KL(π_θ(·|x) || π_SFT(·|x))]
-```
+> **Maximise: reward model score − β × (KL divergence from SFT policy)**
 
-The KL penalty prevents the policy from drifting too far from the SFT policy — a form of PPO's clipping in a different guise. β controls the trade-off between reward maximisation and staying close to the original policy.
+The KL penalty — which measures how different the fine-tuned policy is from the original — prevents the model from optimising the reward signal in degenerate ways (e.g., generating gibberish that happens to score well). β controls the trade-off: larger β = stay closer to the original; smaller β = pursue higher reward more aggressively.
 
 **The policy gradient at work:**
 

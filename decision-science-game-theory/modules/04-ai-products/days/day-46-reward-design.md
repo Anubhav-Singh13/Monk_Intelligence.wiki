@@ -60,11 +60,7 @@ The agent finds an unintended way to maximise R that doesn't achieve O.
 
 In RLHF, the reward model r_φ is a learned approximation to human preferences. PPO optimises against r_φ — but as the policy diverges from the training distribution of r_φ, the reward model becomes unreliable. The policy can find outputs that score highly on r_φ without actually satisfying human preferences. This is "over-optimisation" against the reward model.
 
-Formally, if the true reward is R and the reward model is r_φ:
-```
-E[R(x, y*)] < E[R(x, y_rlhf)]    when   E[r_φ(x, y_rlhf)] >> E[r_φ(x, y*)]
-```
-PPO maximises r_φ until r_φ no longer predicts R — at which point the policy is optimising a fictitious objective.
+In other words: the true quality of the RLHF-optimised output can fall below the true quality of the original output, even as the reward model scores it higher. PPO maximises the reward model score until the reward model no longer predicts true human preference — at which point the policy is optimising a fictitious objective.
 
 The KL penalty in RLHF (β · KL(π_θ || π_SFT)) is a partial fix: it prevents the policy from straying too far from the SFT distribution where r_φ was calibrated. But β must be tuned carefully — too low and over-optimisation occurs; too high and the RL fine-tuning is ineffective.
 
@@ -112,13 +108,11 @@ Sparse rewards (only at task completion) avoid reward hacking opportunities that
 
 **3. Potential-based reward shaping:**
 
-If you must use dense rewards, shape them using a **potential function** Φ(s):
+If you must use dense rewards, shape them using a **potential function** Φ(s) — a score assigned to each state representing how good it is to be there:
 
-```
-R'(s, a, s') = R(s, a, s') + γ · Φ(s') − Φ(s)
-```
+> **Shaped reward = original reward + γ × Φ(next state) − Φ(current state)**
 
-Ng, Russell & Russel (1999) proved: any potential-based reward shaping preserves the optimal policy of the original MDP. This means you can add dense shaping rewards without changing what the agent learns to do — only how fast it learns.
+Ng, Russell & Russel (1999) proved: any potential-based shaping of this form preserves the optimal policy of the original MDP. You can add dense shaping rewards to speed up learning without changing what the agent learns to do.
 
 **4. Human-in-the-loop reward:**
 
@@ -163,30 +157,21 @@ None of these fully solves the alignment problem — they reduce reward specific
 
 **Reward specification mismatch:**
 
-Let O: Π → ℝ be the true objective (over policies). Let R: S × A → ℝ be the specified reward. Define the optimal policy under R:
-
-```
-π*_R = argmax_π E[Σ_t γᵗ R(sₜ, aₜ)]
-```
-
-**Specification gaming occurs when:** O(π*_R) < max_π O(π).
+The true objective is what you actually care about — a function from policies to outcomes. The specified reward is the signal the agent actually optimises. Specification gaming occurs when the policy that maximises the specified reward is strictly worse on the true objective than the best achievable policy.
 
 **Goodhart's Law (formal, Manheim & Garrabrant 2018):**
 
-For proxy M and true goal O, optimising M tends to maximise M − O (the gap) more than O itself as optimisation pressure increases.
+For proxy M and true goal O, optimising M tends to maximise the *gap* between M and O — more than O itself — as optimisation pressure increases. The harder you push on the proxy, the more the proxy and the true goal diverge.
 
 **Potential-based reward shaping (Ng, Russell & Russel 1999):**
 
-Given MDP M = (S, A, P, R, γ) with potential function Φ: S → ℝ, define shaped reward:
-R'(s, a, s') = R(s, a, s') + γ · Φ(s') − Φ(s).
+Assign a "potential" score Φ to every state. Add the shaped bonus (γ × potential of next state − potential of current state) to the reward at each step.
 
-**Theorem:** For any Φ, the optimal policy under R' equals the optimal policy under R. Potential-based shaping is "safe" — it can never change what the agent learns to do.
+**Theorem:** For any potential function Φ, the optimal policy under the shaped reward equals the optimal policy under the original reward. Potential-based shaping is "safe" — it accelerates learning without changing what the agent learns to do.
 
 **Constrained MDP (CMDP):**
 
-Maximise E[Σ_t γᵗ R(sₜ, aₜ)] subject to E[Σ_t γᵗ Cᵢ(sₜ, aₜ)] ≤ dᵢ for constraints i.
-
-Solved via Lagrangian relaxation: L(θ, λ) = J_R(θ) − Σᵢ λᵢ(J_{Cᵢ}(θ) − dᵢ), alternating between optimising θ (policy) and λ (Lagrange multipliers).
+Maximise expected discounted reward subject to a set of constraint bounds — one per constraint. For each constraint, the expected discounted cost must not exceed a threshold. Solved by alternating between optimising the policy (to increase reward) and updating a Lagrange multiplier per constraint (to penalise constraint violations) — the standard Lagrangian relaxation approach.
 
 ---
 

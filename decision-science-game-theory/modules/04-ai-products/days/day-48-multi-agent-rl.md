@@ -60,21 +60,13 @@ The single-agent RL framework breaks when other agents are in the environment: t
 
 **Nash Q-values:**
 
-```
-Q*ᵢ(s, a₁,...,aₙ) = Rᵢ(s, a) + γ · Σ_s' P(s'|s,a) · Nash-Qᵢ(s', ·)
-```
+In a multi-agent MDP, agent i's optimal Q-value for a joint action (all agents' actions simultaneously) equals agent i's immediate reward plus the discounted Q-value of the Nash equilibrium joint action in the next state.
 
-where Nash-Qᵢ(s', ·) uses the Nash equilibrium action profile at s'.
+**Problem:** Computing the Nash equilibrium action profile at every state is PPAD-hard (computationally as hard as finding a Nash equilibrium — see Day 37). In practice, approximations and heuristics are used.
 
-**Problem:** Finding Nash equilibria at each state is PPAD-hard. In practice, use heuristics.
+**MADDPG centralised critic update:**
 
-**MADDPG centralised critic update** — minimise:
-
-```
-(rᵢ + γ · Q'ᵢ(o'₁,...,o'ₙ, a'₁,...,a'ₙ; θ'ᵢ) − Qᵢ(o₁,...,oₙ, a₁,...,aₙ; θᵢ))²
-```
-
-where a'ₖ ~ μ_k(o'ₖ) is each agent's next action from its current policy.
+The critic for agent i is trained to minimise the squared TD error — the difference between (agent i's immediate reward + discounted critic estimate of the next joint state under all agents' updated policies) and the critic's current estimate of the current joint state. The critic sees everyone's observations and actions; the actor only uses local observation at execution time.
 
 ---
 

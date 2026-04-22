@@ -35,13 +35,7 @@ In real problems, you have neither. You can sample experience — transitions (s
 
 **The sample-based alternative:**
 
-Instead of computing:
-
-```
-V(s) = max_a [R(s,a) + γ · Σ_{s'} P(s'|s,a) · V(s')]    [requires full model]
-```
-
-Use a sampled transition (s, a, r, s') to form a **one-sample estimate**:
+Instead of computing the full Bellman update — which requires knowing the probability of every possible next state — use a single observed transition (s, a, r, s') to form a **one-sample estimate**:
 
 ```
 TD target = r + γ · max_{a'} Q(s', a')    [only uses one observed transition]
@@ -69,11 +63,7 @@ This is the **Q-learning update**. It requires only: observe (s, a, r, s'), comp
    ```
    Pro: unbiased (uses true returns). Con: must wait for episode end; high variance.
 
-2. **Dynamic Programming:** Update using the known model:
-   ```
-   V(s) ← Σ_{s'} P(s'|s,π(s)) · [R(s,π(s)) + γ · V(s')]
-   ```
-   Pro: low variance. Con: requires the model.
+2. **Dynamic Programming:** Update using the full known model — average the Bellman equation over all possible next states, weighted by their transition probabilities. Pro: low variance. Con: requires the model.
 
 3. **TD(0):** Bootstrap from one step:
    ```
@@ -133,17 +123,7 @@ The tabular Q-function requires one value per (s, a) pair. For Atari games with 
 
 **DQN loss:**
 
-```
-L(θ) = E_{(s,a,r,s') ~ D} [(r + γ · max_{a'} Q(s', a'; θ⁻) − Q(s, a; θ))²]
-```
-
-Minimise this with stochastic gradient descent. The gradient is:
-
-```
-∇_θ L = [target − Q(s,a;θ)] · ∇_θ Q(s,a;θ)
-```
-
-This is the Q-learning TD error, multiplied by the gradient of the Q-network. Pure supervised learning, where the target label is the TD bootstrapped estimate.
+The network is trained to minimise the squared TD error — the difference between the target value (reward + discounted best Q-value of next state, from the frozen target network) and the online network's current Q-value estimate. This turns Q-learning into a supervised regression problem: the target label is the bootstrapped TD estimate, and stochastic gradient descent updates the network weights.
 
 ---
 
@@ -206,21 +186,13 @@ Q(s,a) ← (1 − α) · Q(s,a) + α · [r + γ · max_{a'} Q(s',a')]
 
 **Convergence theorem (Watkins & Dayan 1992):**
 
-If every state-action pair (s,a) is visited infinitely often, and the learning rate αₜ satisfies:
-- Σ_t αₜ = ∞  (rates don't decay too fast)
-- Σ_t αₜ² < ∞  (rates decay fast enough)
+Tabular Q-learning converges to the true Q* with probability 1, provided: (a) every state-action pair is visited infinitely often (sufficient exploration), and (b) the learning rate decays over time at an appropriate rate — slow enough that early experience is not immediately discarded, but fast enough that the algorithm can eventually settle.
 
-Then Q_t(s,a) → Q*(s,a) with probability 1.
-
-**Note:** This convergence guarantee holds only for tabular Q-learning. With function approximation, no general convergence theorem exists — convergence depends on the specific architecture, hyperparameters, and problem.
+**Note:** This convergence guarantee holds only for tabular Q-learning. With function approximation (neural networks), no general convergence theorem exists — convergence depends on the architecture, hyperparameters, and problem.
 
 **DQN loss (with target network):**
 
-```
-L(θ) = (1/|B|) Σ_{(s,a,r,s') ∈ B} [r + γ max_{a'} Q(s',a';θ⁻) − Q(s,a;θ)]²
-```
-
-Optimise with Adam or RMSprop. Clip gradient norms to prevent instability.
+Average the squared TD error over a mini-batch of randomly sampled past transitions. The target for each transition uses the frozen target network to compute the best Q-value of the next state. Optimise with Adam or RMSprop; clip gradient norms to prevent instability.
 
 ---
 

@@ -46,45 +46,27 @@ At each time step: agent in state sₜ, chooses action aₜ, transitions to sₜ
 
 ### Policies and value functions
 
-**Policy:** A function π: S → A (deterministic) or π: S → Δ(A) (stochastic) mapping states to actions (or distributions over actions).
+**Policy:** A rule mapping each state to an action (deterministic) or to a probability distribution over actions (stochastic).
 
-**State-value function V^π(s):**
+**State-value function V(s):**
 
-Expected discounted return starting from s, following π:
+The value of a state under a given policy is the expected total discounted reward the agent will collect starting from that state and following the policy indefinitely.
 
-```
-V^π(s) = E_π [Σ_{k=0}^∞ γᵏ · rₜ₊ₖ₊₁ | sₜ = s]
-```
+**Bellman equation for V:**
 
-**Bellman equation for V^π:**
+The value of a state equals the expected immediate reward, averaged across all actions the policy might take and all states the environment might transition you to, plus the discounted expected value of wherever you land.
 
-```
-V^π(s) = Σ_a π(a|s) · [R(s,a) + γ · Σ_{s'} P(s'|s,a) · V^π(s')]
-```
+**Action-value function Q(s, a):**
 
-Reading this: the value of being in state s under policy π is the expected immediate reward (weighted by action probabilities and transition probabilities) plus the discounted value of where you end up.
+The Q-value of a (state, action) pair is the expected return from taking that specific action in that state, then following the policy from the resulting state onward. It equals the immediate reward of the action plus the discounted value of the resulting state.
 
-**Action-value function Q^π(s,a):**
-
-Expected return from (s,a) then following π:
-
-```
-Q^π(s,a) = R(s,a) + γ · Σ_{s'} P(s'|s,a) · V^π(s')
-```
-
-The relationship: V^π(s) = Σ_a π(a|s) · Q^π(s,a).
+The relationship between the two: the value of a state equals the average Q-value of the actions the policy takes there, weighted by how likely the policy is to choose each action.
 
 ---
 
-### Policy evaluation: computing V^π
+### Policy evaluation: computing V
 
-Given a fixed policy π, compute V^π by solving the system of linear equations:
-
-```
-V^π(s) = Σ_a π(a|s) · [R(s,a) + γ · Σ_{s'} P(s'|s,a) · V^π(s')]    ∀s ∈ S
-```
-
-For |S| states, this is a system of |S| equations in |S| unknowns. Solvable exactly by Gaussian elimination, or iteratively:
+Given a fixed policy, the Bellman equation for every state simultaneously forms a system of equations — one unknown (the state's value) per state. For small state spaces, you can solve this system exactly using standard linear algebra. For large state spaces, you solve it iteratively:
 
 **Iterative policy evaluation:**
 
@@ -92,11 +74,12 @@ For |S| states, this is a system of |S| equations in |S| unknowns. Solvable exac
 Init: V₀(s) = 0 for all s
 Repeat:
   For each state s:
-    V_{n+1}(s) = Σ_a π(a|s) · [R(s,a) + γ · Σ_{s'} P(s'|s,a) · Vₙ(s')]
-Until max_s |V_{n+1}(s) − Vₙ(s)| < ε
+    V_{n+1}(s) = expected immediate reward in s under the policy
+                 + γ × expected value of the resulting next state
+Until the largest change across all states falls below a small threshold ε
 ```
 
-This is the Bellman operator applied repeatedly. It contracts toward V^π at rate γ — so it converges for any γ < 1.
+This repeatedly applies the Bellman equation until values stop changing. It contracts toward the true V at rate γ — so it always converges for γ < 1.
 
 ---
 
@@ -109,15 +92,15 @@ Given V^π, can you improve π? Yes:
 **Policy iteration algorithm:**
 
 ```
-Init: arbitrary policy π₀
+Init: any starting policy
 Repeat:
-  1. Policy Evaluation: compute V^{πₙ} exactly.
-  2. Policy Improvement: for each state s:
-         π_{n+1}(s) = argmax_a [R(s,a) + γ · Σ_{s'} P(s'|s,a) · V^{πₙ}(s')]
-Until π_{n+1} = πₙ (policy is stable)
+  1. Policy Evaluation: compute the value of every state under the current policy.
+  2. Policy Improvement: for each state, switch to whichever action has
+     the highest Q-value (immediate reward + discounted value of next state).
+Until the policy doesn't change (no further improvement is possible)
 ```
 
-**Convergence:** Policy iteration converges to π* in a finite number of iterations (since there are finitely many deterministic policies — at most |A|^|S| — and each iteration strictly improves the policy or terminates).
+**Convergence:** Policy iteration converges to the optimal policy in a finite number of steps — there are only finitely many deterministic policies, each iteration either strictly improves the policy or terminates, so it must reach the optimal.
 
 ---
 
@@ -131,15 +114,15 @@ Policy iteration alternates evaluation and improvement. Value iteration collapse
 Init: V₀(s) = 0 for all s (or any initial values)
 Repeat:
   For each state s:
-    V_{n+1}(s) = max_a [R(s,a) + γ · Σ_{s'} P(s'|s,a) · Vₙ(s')]
-Until max_s |V_{n+1}(s) − Vₙ(s)| < ε
+    V_{n+1}(s) = best action's (immediate reward + γ × expected next-state value)
+Until the largest change across all states falls below a small threshold ε
 
-Extract policy: π*(s) = argmax_a [R(s,a) + γ · Σ_{s'} P(s'|s,a) · V*(s')]
+Extract policy: in each state, take the action with the highest Q-value under V*
 ```
 
-**This is the Bellman optimality operator applied iteratively.** Each sweep of the state space propagates value from terminal/high-reward states backward through the graph.
+**This is the Bellman optimality operator applied iteratively.** Each sweep propagates value from high-reward states backward through the graph.
 
-**Convergence rate:** ||V_{n+1} − V*||_∞ ≤ γ · ||Vₙ − V*||_∞. Value iteration contracts at rate γ — after n iterations, the error is at most γⁿ · ||V₀ − V*||_∞.
+**Convergence rate:** The error shrinks by a factor of γ with every sweep. After n iterations, the remaining error is at most γⁿ times the initial error — so with γ = 0.9, 100 iterations cuts the error by a factor of 0.9¹⁰⁰ ≈ 0.00003.
 
 ---
 
@@ -204,27 +187,22 @@ State = patient health indicators (lab values, vital signs, diagnosis). Actions 
 
 **MDP definition:**
 
-A Markov Decision Process is a tuple (S, A, P, R, γ) where:
-- S: finite state space
-- A: finite action space (or A(s) for state-dependent actions)
-- P: S × A × S → [0,1]: transition kernel, P(s'|s,a) = Pr[sₜ₊₁ = s' | sₜ = s, aₜ = a]
-- R: S × A → ℝ: reward function, R(s,a) = E[rₜ₊₁ | sₜ = s, aₜ = a]
-- γ ∈ [0,1): discount factor
+A Markov Decision Process has five components:
+- A set of **states** (everything the environment could look like)
+- A set of **actions** (what the agent can do)
+- A **transition rule**: for each state and action, a probability distribution over what state the environment moves to next
+- A **reward function**: for each state and action, the expected immediate reward
+- A **discount factor** γ between 0 and 1
 
 **Bellman optimality equations:**
 
-```
-V*(s) = max_a Q*(s,a)
-Q*(s,a) = R(s,a) + γ · Σ_{s'} P(s'|s,a) · V*(s')
-```
+The optimal value of a state is the Q-value of its best action. The optimal Q-value of a (state, action) pair is the immediate reward plus the discounted expected optimal value of the resulting next state — where the expectation is taken over all possible next states, weighted by their transition probabilities.
 
-**Existence and uniqueness:** For any MDP with γ < 1, V* exists uniquely and satisfies the Bellman optimality equations. The optimal policy is greedy with respect to V*: π*(s) = argmax_a Q*(s,a).
+**Existence and uniqueness:** For any MDP with γ < 1, a unique optimal value function V* exists. The optimal policy is simply: in each state, take the action with the highest Q-value under V*.
 
 **Contraction mapping theorem (the formal basis):**
 
-Define the Bellman operator T: (T V)(s) = max_a [R(s,a) + γ · Σ_{s'} P(s'|s,a) · V(s')].
-
-T is a contraction mapping under the sup-norm: ||TV − TW||_∞ ≤ γ · ||V − W||_∞. By Banach's fixed point theorem, T has a unique fixed point V*, and the sequence Vₙ = T^n V₀ converges to V* for any starting V₀.
+The Bellman optimality update is a contraction mapping — applying it to any two guesses for V brings them closer together by a factor of γ. By a classical theorem in analysis (Banach's fixed-point theorem), repeated application of any contraction must converge to a unique fixed point — and that fixed point is V*. This is why value iteration converges from any starting guess.
 
 ---
 
