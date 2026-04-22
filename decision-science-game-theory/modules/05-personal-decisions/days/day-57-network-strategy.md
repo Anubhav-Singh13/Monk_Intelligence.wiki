@@ -123,35 +123,11 @@ Importantly, the right maintenance frequency for weak ties is much lower than fo
 
 ## The Formal Picture
 
-**Network efficiency (Burt 1992):**
+**Network efficiency (Burt 1992).** Your effective network size is not simply the number of people you know — it's how many non-redundant contacts you effectively have. Two people each with 100 connections can have wildly different effective network sizes: the person whose connections span many clusters has high effective size because each contact brings genuinely different information; the person whose 100 connections are all in the same tight cluster has low effective size because they're all sharing the same information pool. Burt's measure subtracts a redundancy penalty — for each contact, it counts how heavily connected that contact is to your other contacts, weighted by how much time and energy you invest in each relationship. A highly redundant network (everyone knows everyone) scores low. A highly non-redundant network (everyone bridges a different cluster) scores high. You don't need to compute the formula to use the insight: when evaluating a new connection, ask whether this person knows people you don't know, not just whether they're important in your existing world.
 
-Effective network size (how many non-redundant contacts you effectively have) is:
+**Betweenness centrality.** Your betweenness centrality counts what fraction of the shortest communication paths between other people in the network pass through you — summed across all pairs. High betweenness means you are the passage point. Information and influence moving between clusters must flow through you. Exercise 3 walks you through a concrete calculation: in a 5-node network where two clusters only connect through a central node, every cross-cluster message passes through that node, giving it high betweenness. When someone else bridges your structural hole — adding a direct connection between the two clusters — your betweenness drops immediately because some paths no longer need to route through you. The calculation in Exercise 3 shows this concretely.
 
-$$\text{Effective size} = n - \sum_{j} m_{ij} \cdot \sum_{q} p_{iq} \cdot p_{jq}$$
-
-where $n$ is total contacts, $m_{ij}$ is the degree to which contact $j$ is connected to your other contacts, and $p_{iq}$ is the fraction of your time and energy invested in contact $q$.
-
-High effective size means low redundancy — most of your contacts have non-overlapping information. Low effective size means your contacts mostly know each other and share the same information pool. Two people with 100 connections each can have very different effective network sizes: the one whose connections span many clusters has much higher effective size than the one whose connections are concentrated in one tight cluster.
-
-**Betweenness centrality:**
-
-$$C_B(v) = \sum_{s \neq v \neq t} \frac{\sigma(s, t \mid v)}{\sigma(s, t)}$$
-
-where $\sigma(s,t)$ is the total number of shortest paths from node $s$ to node $t$, and $\sigma(s,t \mid v)$ is the number of those paths that pass through node $v$.
-
-High betweenness centrality means many paths between other nodes run through you. You are the passage. In a network with strong cluster structure, betweenness is concentrated in a few bridge nodes — the structural hole brokers.
-
-**Value of a structural hole:**
-
-If cluster A has information set with value $V_A$ and cluster B has information set with value $V_B$, and the broker has access to both:
-
-- Within cluster A alone: observable value $V_A$
-- Within cluster B alone: observable value $V_B$
-- Broker combining both: $V_A + V_B + V_{AB}$
-
-where $V_{AB}$ is the synthesis value — the value created when information from A and B is combined. The broker captures $V_{AB}$ plus timing advantages from seeing both before they merge.
-
-The magnitude of $V_{AB}$ depends on how complementary the two clusters' knowledge is. Two clusters doing the same kind of work create little synthesis value. Two clusters with different but combinable knowledge — say, domain expertise and quantitative methods, or market knowledge and technical capability — create substantial synthesis value at their intersection.
+**Value of a structural hole.** A broker with connections in two disconnected clusters sees and can combine information from both. The value to the broker is: what cluster A knows, plus what cluster B knows, plus the synthesis value created when A's and B's knowledge is combined for the first time. The broker captures that synthesis value — plus the timing advantage of seeing both sides before they converge. How large is the synthesis value? It depends entirely on how complementary the two clusters' knowledge is. Two clusters doing identical work create little synthesis value. Two clusters with different but combinable knowledge — domain expertise and quantitative methods, market knowledge and technical capability, regulatory access and technical execution — create large synthesis value at their intersection. This is why the highest-value brokerage positions are between clusters that desperately need each other's knowledge but have no existing connection.
 
 ---
 

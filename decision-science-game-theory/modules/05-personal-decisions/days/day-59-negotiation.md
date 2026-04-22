@@ -107,30 +107,22 @@ This changes the calculus. Extracting maximum value in this negotiation by being
 
 ## Formal Picture
 
-**Rubinstein equilibrium (Day 25 revisited).** In the alternating-offers model, the player-1 share is:
+**Rubinstein equilibrium (Day 25 revisited).** In the alternating-offers model, your share of the surplus is:
 
-$$s_1^* = \frac{1 - \delta_2}{1 - \delta_1 \delta_2}$$
+> **your share = (1 − δ_employer) / (1 − δ_you × δ_employer)**
 
-where δ₁ and δ₂ are the discount factors (patience parameters) of players 1 and 2. Applied: if you (player 1) have δ₁ = 0.9 (patient) and the employer has δ₂ = 0.6 (impatient), you get:
+where δ measures each side's patience (how much they value reaching agreement one round later rather than now). Applied: if you are patient (δ_you = 0.9) and the employer is impatient (δ_employer = 0.6):
 
-$$s_1^* = \frac{1 - 0.6}{1 - 0.9 \times 0.6} = \frac{0.4}{0.46} \approx 87\%$$
+> your share = (1 − 0.6) / (1 − 0.9 × 0.6) = 0.4 / 0.46 ≈ 87%
 
-of the surplus above your BATNA. The employer's impatience gives you most of the pie. This is why showing urgency is so costly — every signal of impatience reduces your effective δ, shifting the equilibrium share toward the other party.
+You should claim roughly 87% of the surplus above your BATNA. The employer's impatience gives you most of the pie. This is why showing urgency is so costly — every signal of impatience reduces your effective patience, shifting the equilibrium share toward the other party.
 
-**Nash Bargaining Solution.** The NBS maximises the product of gains over the disagreement point:
+**Nash Bargaining Solution.** A clean way to think about what a fair and efficient deal looks like: the Nash Bargaining Solution (NBS) is the outcome that maximises the product of both parties' gains above their walk-away points. You don't need to compute this product — the two practical implications matter:
 
-$$\max_{(u_1, u_2)} (u_1 - d_1)(u_2 - d_2)$$
+1. **Expanding the pie** moves both parties' gains upward simultaneously. Integrative negotiation — trading on dimensions where you differ in priorities — is how you expand the pie.
+2. **Improving your BATNA** raises your walk-away point, which shifts the NBS toward you even without changing what's on the table. This is the formal proof that BATNA improvement is the highest-leverage pre-negotiation investment.
 
-where dᵢ is the payoff if the negotiation fails (i.e., the BATNA). This has two direct implications:
-
-1. **Expanding the pie** increases (u₁ − d₁)(u₂ − d₂) for any fixed d. Integrative negotiation benefits both parties by raising the feasible uᵢ values.
-2. **Improving your BATNA** raises d₁, which shifts the NBS point toward you even holding the feasible set fixed. This is the formal proof that BATNA improvement is the highest-leverage pre-negotiation investment.
-
-**Information value in negotiation.** If you learn that the other party's BATNA is X (when you previously thought it was Y, where Y < X), the expected value of the deal to you increases — you can now push harder knowing they won't walk. The value of information here is:
-
-$$V_{info} = \mathbb{E}[\text{deal value} \mid \text{knowing their BATNA}] - \mathbb{E}[\text{deal value} \mid \text{prior on their BATNA}]$$
-
-This is the formal justification for investing in pre-negotiation research: LinkedIn sleuthing, informational interviews with people at the company, asking industry contacts about salary norms. Every hour of research that improves your estimate of their BATNA has a calculable expected return in better deal terms.
+**Information value in negotiation.** The value of pre-negotiation research is the difference between your expected deal outcome when you know their BATNA and your expected outcome when you only have a fuzzy prior about it. If you discover their BATNA is weaker than you thought, you can push harder knowing they won't walk. Every hour of research — LinkedIn sleuthing, informational interviews, asking industry contacts about salary norms — has an expected return in better deal terms. The value of each marginal piece of information depends on how much it updates your estimate of the ZOPA and their walk-away.
 
 ---
 

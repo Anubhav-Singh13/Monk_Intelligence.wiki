@@ -151,37 +151,17 @@ Identity-based commitment is a form of commitment device that operates through s
 
 ## The Formal Picture
 
-**Hyperbolic discounting:**
+**Hyperbolic discounting.** Standard economic models value future payoffs by multiplying today's value by a fixed discount factor for each period that passes — so next year is worth δ times this year, the year after is worth δ² times this year, and so on. This generates consistent preferences: whatever you prefer today, you'll still prefer it tomorrow (all else equal), because the future just shifts one period closer. Real human discounting doesn't work this way. People apply a steep penalty to anything that's in the near future and a smaller, more patient discount to anything far away. This is hyperbolic discounting — and it generates preference reversals. What feels like a reasonable sacrifice when it's a month away feels unbearable when it's today.
 
-The hyperbolic discount function values future utility $u(\tau)$ at:
+**Quasi-hyperbolic (β-δ) discounting (Laibson 1997).** The model economists use to capture this has two parameters. δ is your long-run patience — how much you discount each additional year into the future, which stays roughly consistent over time (about 0.95 per year for most people). β is your present bias — an extra penalty applied to everything that isn't right now. Multiply β times what you'd get from exponential discounting and you get your actual preferences.
 
-$$U(t) = \sum_{\tau \geq t} \frac{1}{1 + k \cdot (\tau - t)} \cdot u(\tau)$$
+Empirical estimates: β ≈ 0.7 fits most data on retirement savings and consumer behaviour. If β = 1, there is no present bias — you have perfectly exponential preferences and no commitment problems. The further β falls below 1, the stronger your present bias and the more valuable a well-designed commitment device is. Exercise 3 uses β = 0.6 and β = 0.4 to walk through concrete calculations.
 
-The exponential function for comparison:
+**Commitment value.** A commitment device that successfully binds future-you to the strategy your clear-headed self prefers is worth:
 
-$$U(t) = \sum_{\tau \geq t} \delta^{(\tau - t)} \cdot u(\tau)$$
+> **value of commitment = β × (what future-you achieves with commitment − what future-you achieves without it)**
 
-The exponential function generates consistent preferences: if you prefer X at time τ to Y at time τ as evaluated from time t, you also prefer X at τ to Y at τ when evaluated from any earlier time. The hyperbolic function does not have this property — it generates preference reversals as the future becomes the present.
-
-**Quasi-hyperbolic (β-δ) discounting (Laibson 1997):**
-
-The tractable approximation used in most applied work:
-
-$$U_t = u_t + \beta \cdot \sum_{\tau > t} \delta^{(\tau - t)} \cdot u_\tau$$
-
-Here $\delta < 1$ is standard exponential time discounting (you value tomorrow less than today in general). $\beta < 1$ is the present bias parameter — an additional discount applied to all future periods. $\beta$ captures the extra impatience for the near future specifically.
-
-Empirical estimates: $\beta \approx 0.7$ fits most data on retirement savings and consumer behaviour. $\delta \approx 0.95$ per year is roughly consistent with observed long-run preferences.
-
-The $\beta$ parameter is the source of all preference reversals. If $\beta = 1$, the model reduces to standard exponential discounting — no present bias, no commitment problems. The further $\beta$ is below 1, the stronger the present bias and the more valuable well-designed commitment devices are.
-
-**Commitment value:**
-
-A commitment device that binds future-you to the socially optimal strategy produces value:
-
-$$V_{\text{commitment}} - V_{\text{no commitment}} = \beta \cdot (V_{\text{future, optimal}} - V_{\text{future, naïve}})$$
-
-The value of the commitment device scales with $\beta$ (the present bias parameter). High present bias → large gap between optimal and naïve future behaviour → high value of commitment. Low present bias → small gap → commitment device adds little. This is why the same commitment device has high value for some people and low value for others: it depends on their individual $\beta$.
+The value scales with your present bias (β). High present bias means a large gap between what future-you would do freely (give in to temptation) and what future-you does when bound by the commitment (follow the plan). Low present bias means future-you rarely gives in anyway, so the commitment adds little. This is why the same commitment device helps some people enormously and barely moves the needle for others — it depends entirely on how strong their present bias is for that specific temptation.
 
 ---
 
@@ -231,22 +211,22 @@ You have a task worth $V = 10$ to your long-run self when completed. It requires
 
 With $\beta = 0.6$, $\delta = 0.95$ (quasi-hyperbolic discounting):
 
-**Utility of doing it today:** you incur cost $-3$ now and get payoff $+10$ now.
-$$U_{\text{today}} = -3 + 10 = 7$$
+**Utility of doing it today:** you incur cost −3 now and get payoff +10 now.
+U(today) = −3 + 10 = **7**
 
 **Utility of doing it tomorrow (discounted back to today's perspective):**
-Tomorrow's net payoff is $10 - 3 = 7$. From today's perspective, this is discounted by $\beta \cdot \delta$:
-$$U_{\text{tomorrow from today}} = \beta \cdot \delta \cdot 7 = 0.6 \times 0.95 \times 7 = 3.99$$
+Tomorrow's net payoff is 10 − 3 = 7. From today's perspective, this is discounted by β × δ:
+U(tomorrow, seen from today) = β × δ × 7 = 0.6 × 0.95 × 7 = **3.99**
 
-Since $U_{\text{today}} = 7 > 3.99$, present-you prefers to do it today. Good.
+Since 7 > 3.99, present-you prefers to do it today. Good.
 
 But now ask: when you wake up tomorrow and recalculate, what does future-you prefer?
-$$U_{\text{today from tomorrow's perspective}} = -3 + 10 = 7$$
-$$U_{\text{next day from tomorrow's perspective}} = \beta \cdot \delta \cdot 7 = 3.99$$
+U(do it that same day) = −3 + 10 = **7**
+U(wait one more day, seen from tomorrow) = β × δ × 7 = **3.99**
 
 Tomorrow-you also prefers to do it today (i.e., that same tomorrow). Good — the task gets done.
 
-Now change the parameters: $\beta = 0.4$, effort $c = 5$, payoff $V = 10$.
+Now change the parameters: β = 0.4, effort c = 5, payoff V = 10.
 
 Redo the calculation. Does today-you prefer to do it today or tomorrow? Does tomorrow-you prefer to do it that day or the day after? At what value of $\beta$ does procrastination start? What would a commitment device with an immediate external penalty $p$ for not starting today do to the calculation — what minimum $p$ would be needed to make today-you start?
 

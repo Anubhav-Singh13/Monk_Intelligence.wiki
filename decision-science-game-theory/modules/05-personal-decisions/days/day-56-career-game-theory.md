@@ -138,39 +138,27 @@ These are not virtues declared — they are strategies observable through your h
 
 ## The Formal Picture
 
-**Career discount factor:**
+**Career discount factor.** How much you value future professional outcomes relative to present ones depends on two things: how likely you are to stay in this industry and community (the higher the probability you'll see the same people again, the more the future matters), and how patient you are psychologically (how much you discount next year's opportunities relative to today's). Multiply those two together and you get your effective career discount factor. For knowledge workers in concentrated industries — finance, technology, academia, law — this factor is typically between 0.85 and 0.95. These are small worlds and long careers. You will see the same people for decades.
 
-$$\delta_{\text{career}} = (1 - p_{\text{exit}}) \cdot \rho$$
+**Cooperation threshold (from Day 21).** In a repeated Prisoner's Dilemma, cooperation is sustainable when your discount factor δ exceeds the threshold:
 
-where $p_{\text{exit}}$ is the probability you leave this industry or geographic professional community and $\rho$ is your psychological time preference (how much you value future career outcomes relative to current ones).
+> **δ* = (T − R) / (T − P)**
 
-For knowledge workers in concentrated industries — finance, technology, academia, law — $\delta_{\text{career}} \approx 0.85$–$0.95$. These industries are small and long. You will see the same people for decades.
+where T = the temptation payoff (the gain from one-shot opportunism — the overstated accomplishment, the credit-stealing, the burned bridge), R = the reward payoff (the long-run compounded value of reputation-based referrals and opportunities from mutual cooperation), and P = the punishment payoff (mutual reputation damage from an acrimonious professional relationship).
 
-**Cooperation threshold (from Day 21):**
+When your career discount factor exceeds δ*, reputation-based cooperation is the dominant strategy. Exercise 1 asks you to estimate these values for your own field and compute your threshold. For most knowledge workers in concentrated industries, this condition is satisfied comfortably. One-shot opportunism is only optimal when your discount factor is very low — when you're genuinely certain you'll never see these people again.
 
-In a repeated Prisoner's Dilemma, cooperation is sustainable when:
+**Rubinstein bargaining with asymmetric patience.** In alternating-offers bargaining (Day 25), your share of the surplus above your BATNA follows from the two sides' patience. The less patient the employer, the more of the surplus you can claim. In the Rubinstein alternating-offers framework, your share is:
 
-$$\delta > \delta^* = \frac{T - R}{T - P}$$
+> **your share = (1 − δ_employer) / (1 − δ_you × δ_employer)**
 
-where $T$ = temptation payoff (gain from one-shot opportunism), $R$ = reward payoff (long-run reputation-based gain from mutual cooperation), $P$ = punishment payoff (mutual reputation damage).
+Example: the employer needs to fill the role in two weeks (δ_employer ≈ 0.60). You have savings and other options and can wait three months (δ_you ≈ 0.90).
 
-In careers: $T$ = the value of burning a bridge for immediate gain (the overstated accomplishment, the credit-stealing, the rushed exit). $R$ = the compounded value of reputation-based referrals, introductions, and opportunities over a career. $P$ = mutual reputation damage from an acrimonious professional relationship.
+> your share = (1 − 0.60) / (1 − 0.90 × 0.60) = 0.40 / 0.46 ≈ 0.87
 
-When $\delta_{\text{career}} > \delta^*$, reputation-based cooperation is the dominant strategy. For most knowledge workers in concentrated industries, this condition is satisfied. One-shot opportunism is only optimal when $\delta$ is very low — when you're certain you'll never see these people again.
+You should claim roughly 87% of the surplus above your BATNA. If your BATNA is $120k and the role's maximum is $160k, the surplus is $40k — so you should aim for approximately $155k. Exercise 3 asks you to apply this to your own negotiation.
 
-**Rubinstein bargaining with asymmetric patience:**
-
-In alternating-offers bargaining (Day 25), your share of the surplus above your BATNA is:
-
-$$s_{\text{you}} = \frac{1 - \delta_{\text{employer}}}{1 - \delta_{\text{you}} \cdot \delta_{\text{employer}}}$$
-
-Example: employer needs to fill the role in two weeks, $\delta_{\text{employer}} \approx 0.60$. You have savings and other options, can wait 3 months, $\delta_{\text{you}} \approx 0.90$.
-
-$$s_{\text{you}} = \frac{1 - 0.60}{1 - 0.90 \times 0.60} = \frac{0.40}{0.46} \approx 0.87$$
-
-You should claim roughly 87% of the surplus above your BATNA. If your BATNA is $120k and the role's maximum is $160k, the surplus is $40k and you should aim for approximately $155k.
-
-The calculation is rough — but the direction is exact. Patience commands premium. Building BATNA before you need it is the highest-return investment in career economics.
+The calculation is rough — but the direction is exact. Patience commands a premium. Building BATNA before you need it is the highest-return investment in career economics.
 
 ---
 

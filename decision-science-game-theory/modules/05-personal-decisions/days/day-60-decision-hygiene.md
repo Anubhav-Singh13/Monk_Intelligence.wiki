@@ -139,27 +139,11 @@ The EVSI framework from Day 9 gives you the formal tool to estimate when to stop
 
 ## Formal Picture
 
-**Reference class adjustment (Bayesian framing).**
+**Reference class adjustment (Bayesian framing).** Start with the base rate for your reference class. When you identify a specific feature of your situation that you believe places you in the better tail, you are implicitly doing Bayesian updating: asking how much more likely people with your features are to succeed than the average member of the reference class. In practice, you rarely have precise estimates of these likelihood ratios. The heuristic: multiply your base rate by a conservative adjustment factor for each genuinely differentiating feature. If the base rate is 20% and you identify two features you believe each add one-third extra probability weight, your adjusted estimate might be 20% × 1.3 × 1.2 ≈ 31%. That is a long way from "my project is different so I'll definitely succeed." The adjustment should be modest unless you have strong external evidence that your specific features predict success in this reference class.
 
-Start with P\_base: the base rate for your reference class. When you identify a specific feature of your situation that you believe places you in the better tail, you are implicitly updating:
+**Calibration score — Brier score.** Your Brier score is the average squared difference between your probabilistic forecast and what actually happened (1 for an event that occurred, 0 for one that didn't). Lower is better. A perfect forecaster scores 0. A forecaster who always says "50-50" scores 0.25. A well-calibrated forecaster typically achieves below 0.15. A forecaster who always says "certain" and is wrong half the time scores 1.0. You can track your Brier score on your prediction log: for each resolved prediction, square the difference between your stated probability and the outcome, then average over all resolved predictions. Improvement over time is measurable.
 
-$$P(\text{success} \mid \text{your features}) = \frac{P(\text{your features} \mid \text{success})}{P(\text{your features})} \times P_{\text{base}}$$
-
-In practice, you don't have these likelihood ratios precisely. The heuristic: multiply your base rate by a conservative adjustment factor for each genuinely differentiating feature. If P\_base = 20% and you identify two features you believe each add one-third probability weight, your adjusted estimate might be P\_base × 1.3 × 1.2 ≈ 31%. This is a far cry from "my project is different, I'll definitely succeed."
-
-**Calibration score — Brier score.**
-
-$$\text{Brier} = \frac{1}{N} \sum_{i=1}^{N} (f_i - o_i)^2$$
-
-where fᵢ is your probabilistic forecast for event i and oᵢ ∈ {0, 1} is the outcome. Lower is better. A perfect forecaster scores 0. A forecaster who always predicts 0.5 scores 0.25. A well-calibrated forecaster achieves Brier < 0.15. A forecaster who always predicts 1.0 (extreme overconfidence) scores 1.0 when the event doesn't happen.
-
-Track your Brier score over time on your prediction log. Improvement is measurable.
-
-**EVSI (Day 9 connection).**
-
-$$\text{EVSI} = \mathbb{E}[\max_a U(a) \mid \text{signal}] - \max_a \mathbb{E}[U(a)]$$
-
-Gather more information when EVSI > cost of information. For decisions where P\_base already gives you a strong signal (either clearly above or clearly below your decision threshold), additional information has low EVSI. For decisions near the threshold, EVSI is higher — additional information could tip you from one action to another.
+**EVSI (Day 9 connection).** The expected value of gathering one more piece of information is the difference between your expected decision quality with that information versus without it. Gather more when this value exceeds the cost of obtaining it. The practical rule: if your current base rate and inside-view analysis already push your probability estimate well above or well below your action threshold, additional information has low expected value — it won't change what you do. If you're right on the fence, additional information may tip you one way or the other, so its expected value is higher. The cost of information includes not just money but time and the delay cost of acting later.
 
 ---
 

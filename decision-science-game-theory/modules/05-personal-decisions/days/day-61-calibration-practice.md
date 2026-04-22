@@ -111,11 +111,7 @@ Deliberately seek views from people who have different epistemic vantage points:
 
 This is a tension you'll feel in practice: you have a prior belief, new evidence arrives, and you need to update. How much should you move?
 
-**The Bayesian answer.** Your update should be proportional to the likelihood ratio:
-
-$$\text{Posterior odds} = \text{Prior odds} \times \frac{P(E \mid H)}{P(E \mid \neg H)}$$
-
-If the evidence is 5× more likely under your hypothesis than under its negation (likelihood ratio = 5), and your prior odds were 1:4, your posterior odds are 5:4 — which is P(H|E) ≈ 56%. A jump from 20% to 56% on a single piece of strong evidence is not overreaction. It is correct updating.
+**The Bayesian answer.** Your update should be proportional to the likelihood ratio — how much more probable the evidence is under your hypothesis than under its negation. If the evidence is 5× more likely under your hypothesis, and your prior odds were 1:4 (20% probability), your posterior odds are 5:4 (roughly 56% probability). A jump from 20% to 56% on a single piece of strong evidence is not overreaction. It is correct updating.
 
 **The anchoring failure mode.** Anchoring bias causes people to update too little. Once you've said "30%", even strong evidence tends to produce updates to 35% or 40% when 60% might be correct. This is conservatism in the technical statistical sense — systematic under-updating.
 
@@ -150,25 +146,13 @@ Plot your stated confidence on the x-axis against your empirical accuracy on the
 
 Most people's calibration curves look like a shallow S-shape: at very low confidence, they are slightly underconfident (things they claim are "improbable" turn out to never happen); at moderate confidence, they are overconfident; at very high confidence, they are again slightly better calibrated (things they call "almost certain" often are).
 
-**Brier score decomposition ([Day 60](./day-60-decision-hygiene.md) revisited).**
+**Brier score decomposition ([Day 60](./day-60-decision-hygiene.md) revisited).** The Brier score breaks into three parts: how well-calibrated you are (Reliability — lower is better), how well you distinguish outcomes from non-outcomes (Resolution — higher is better), and the base-rate variance of what you're predicting (Uncertainty — a constant you don't control). A forecaster who always predicts the base rate has perfect reliability but zero resolution — they're never miscalibrated because they never stick their neck out, but they're also never useful. A forecaster who perfectly predicts every outcome has both perfect reliability and perfect resolution. In practice, making more extreme predictions improves resolution but tends to hurt reliability unless your information is genuinely strong. Your goal is to push resolution as high as you can while keeping reliability low — which means making specific, confident predictions only when your information genuinely warrants it.
 
-The Brier score decomposes into three components:
+**Bayesian update in full.** Bayes' rule in everyday language: your new belief in a hypothesis equals your old belief multiplied by how much more likely you think the evidence would be if the hypothesis were true compared to if it were false. The convenient way to track this is in odds rather than probabilities:
 
-$$\text{Brier} = \text{Reliability} - \text{Resolution} + \text{Uncertainty}$$
+> **Posterior odds = Prior odds × likelihood ratio**
 
-where Uncertainty is a constant (the base rate variance of the outcomes you're predicting — you don't control it), Reliability captures calibration quality (lower = better calibrated), and Resolution captures your ability to discriminate true positives from true negatives (higher = better discrimination).
-
-You want high resolution and low reliability score. A forecaster who always predicts the base rate has perfect reliability but zero resolution. A forecaster who perfectly predicts every outcome has perfect resolution and perfect reliability. In practice, improving resolution usually requires making more extreme predictions, which tends to hurt reliability unless your discriminating information is genuinely valid.
-
-**Bayesian update in full.**
-
-$$P(H \mid E) = \frac{P(E \mid H) \times P(H)}{P(E)}$$
-
-Equivalently, using odds notation:
-
-$$\text{Posterior odds} = \text{Prior odds} \times L$$
-
-where L = P(E|H) / P(E|¬H) is the likelihood ratio. Worked example: you believe there's a 20% chance a project will be delivered on time (prior odds = 1:4). You learn that a key dependency was resolved two weeks ahead of schedule. You estimate this signal is 5× more likely if the project will finish on time than if it will be late (L = 5). Posterior odds = 5:4 → P(on time | signal) = 5/9 ≈ 56%. A 20% prior becomes a 56% posterior on a single informative signal.
+where the likelihood ratio is how much more probable the evidence is under your hypothesis than under the alternative. Worked example: you believe there's a 20% chance a project will be delivered on time (prior odds = 1:4). You learn that a key dependency was resolved two weeks ahead of schedule. You estimate this signal is 5× more likely if the project will finish on time than if it will be late (likelihood ratio = 5). Posterior odds = 5:4, which means P(on time | signal) = 5/9 ≈ 56%. A 20% prior becomes a 56% posterior on a single informative signal.
 
 This is why strong evidence should produce large updates — and why resisting the update (staying near 20% because that "feels more prudent") is miscalibration, not humility.
 

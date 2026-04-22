@@ -30,13 +30,7 @@ Today you build the formal vocabulary: efficient frontiers, the barbell strategy
 
 From [Day 9](../../01-foundations/days/day-09-value-of-information.md), you know that expected utility, not expected value, is the right objective for decisions under uncertainty. The reason is risk aversion: most people have concave utility functions, meaning each additional unit of wealth or achievement brings slightly less marginal satisfaction than the last.
 
-The formal statement of this:
-
-For a concave utility function U and any risky prospect X:
-
-$$U(E[X]) > E[U(X)]$$
-
-The utility of the expected outcome is greater than the expected utility of the risky outcome. This gap is the *risk premium* — the amount a risk-averse person would pay to replace a gamble with its expected value.
+The formal statement of this: for a risk-averse person, the utility of receiving the average outcome with certainty is greater than the average utility of the risky outcome. The difference is the *risk premium* — the amount a risk-averse person would pay to replace a gamble with its average value.
 
 What this means practically: a high-EV career bet is not automatically the right choice. Two factors determine whether high variance is rational for you:
 
@@ -50,11 +44,7 @@ The takeaway: before evaluating any high-variance bet, calculate your runway and
 
 The phrase "diversification is the only free lunch in finance" is attributed to Markowitz. The claim is strong: by combining assets thoughtfully, you can reduce risk without sacrificing expected return — something that is, in general, impossible in efficient markets where every return comes with a cost.
 
-The portfolio variance formula makes this explicit. For a two-asset portfolio with weights w₁ and w₂ = 1 − w₁:
-
-$$\sigma^2_p = w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2 + 2 w_1 w_2 \sigma_1 \sigma_2 \rho_{12}$$
-
-The term ρ₁₂ is the correlation between assets 1 and 2. If ρ₁₂ = −1 (perfect negative correlation), the final term is negative — it subtracts from portfolio variance. If ρ₁₂ = 0 (uncorrelated), the free lunch is partial: you still reduce variance by combining assets, just not to zero. If ρ₁₂ = 1 (perfect positive correlation), there is no benefit from combining — you might as well hold one asset.
+The portfolio variance formula makes this explicit. For a two-asset portfolio, total variance has three components: the variance contributed by the first asset (weighted by its share squared), the variance contributed by the second asset (weighted by its share squared), and a cross-term that depends on the correlation between the two assets. When assets are negatively correlated (ρ = −1), that cross-term is negative — it subtracts from total variance, which is the free lunch. When assets are uncorrelated (ρ = 0), the cross-term vanishes and you still reduce variance by combining them, just not to zero. When assets move in perfect lockstep (ρ = 1), combining them does nothing — you are just holding the same risk in two buckets.
 
 **Career diversification.** The same logic applies to skills and projects. Consider two skill investments:
 
@@ -106,19 +96,19 @@ You have a bet: probability p of winning b times your stake, probability q = 1 �
 
 Kelly (1956) solved this problem exactly. The optimal fraction is:
 
-$$f^* = \frac{bp - q}{b}$$
+> **f* = (b × p − q) / b**
 
-where b is the net odds (if you bet $1 and win, you receive $b in profit plus your stake back).
+where b is the net odds (if you bet $1 and win, you receive $b in profit plus your stake back), p is your win probability, and q = 1 − p is your loss probability.
 
 **Worked example.** A side project has a 60% chance of paying back 2× the time invested (b = 2, p = 0.6, q = 0.4):
 
-$$f^* = \frac{2 \times 0.6 - 0.4}{2} = \frac{1.2 - 0.4}{2} = \frac{0.8}{2} = 0.40$$
+> f* = (2 × 0.6 − 0.4) / 2 = (1.2 − 0.4) / 2 = 0.8 / 2 = **0.40**
 
 Bet 40% of your discretionary resources on this project. Betting more than 40% is *worse in expectation* — the Kelly Criterion defines the exact fraction that maximises the long-run growth rate of your bankroll. Over-betting beyond Kelly actually reduces long-run growth even if EV is positive, because the variance of losses becomes large enough to cause ruin on unlucky streaks.
 
 For asymmetric payoffs (gain b₁ with probability p, lose b₂ with probability q = 1 − p):
 
-$$f^* = \frac{p}{b_2} - \frac{q}{b_1}$$
+> **f* = p/b₂ − q/b₁**
 
 **Half-Kelly in practice.** Kelly sizing assumes your probability estimates are exact — a condition that is never met in practice. Miscalibrated probability estimates cause Kelly to recommend over-betting relative to the true optimal fraction. The standard practical adjustment is *half-Kelly*: bet f*/2. Half-Kelly sacrifices roughly 25% of the long-run growth rate in exchange for a much more robust performance under estimation error. Most professional bettors and sophisticated investors use half-Kelly or less.
 
@@ -144,33 +134,15 @@ The transition from exploration to exploitation is not a cliff; it is a gradient
 
 ## The Formal Picture
 
-**Markowitz efficient frontier.**
+**Markowitz efficient frontier.** The efficient frontier is the set of portfolios that minimise variance for every possible target return level. Imagine plotting every possible portfolio as a dot in a space where the horizontal axis is variance (risk) and the vertical axis is expected return. The efficient frontier is the leftmost boundary of that cloud — for any given return level, the frontier portfolio takes the least possible risk to achieve it. Every portfolio inside the cloud is dominated: you could get the same return with less risk, or more return with the same risk, by moving to the frontier. The optimal portfolio for any given investor sits on the frontier at the point matching their risk tolerance. The practical takeaway doesn't require computing the frontier explicitly: any portfolio that could achieve the same expected return with less variance, or more return with the same variance, by changing its composition is suboptimal and should be redesigned.
 
-The set of portfolios that minimise portfolio variance for a given target return is called the efficient frontier. Mathematically, the problem is:
+**Sharpe ratio.** The Sharpe ratio is the portfolio's excess return (above a risk-free baseline) divided by its standard deviation. It answers: how much return do you earn per unit of risk you're bearing? The portfolio with the highest Sharpe ratio is the optimal combination of risky assets for an investor who can also hold cash. In career terms: the question is not "which bet has the highest expected return?" but "which bet has the highest return per unit of variance I'm taking on?" A smaller bet with a higher Sharpe ratio beats a larger bet with a lower one.
 
-$$\min_{\mathbf{w}} \; \sigma^2_p = \mathbf{w}^\top \boldsymbol{\Sigma} \mathbf{w}$$
+**Kelly Criterion (generalised).** For asymmetric payoffs — gain b₁ with probability p, lose b₂ with probability q = 1 − p:
 
-subject to:
+> **f* = p/b₂ − q/b₁**
 
-$$\mathbf{w}^\top \boldsymbol{\mu} = \mu_{\text{target}}, \quad \mathbf{w}^\top \mathbf{1} = 1$$
-
-where **w** is the vector of portfolio weights, **Σ** is the covariance matrix of returns, and **μ** is the vector of expected returns. The solution traces out the efficient frontier in mean-variance space. Every portfolio on the frontier is optimal for some degree of risk aversion. Every portfolio below the frontier is dominated: you could achieve the same return with less risk, or more return with the same risk.
-
-**Sharpe ratio.**
-
-The Sharpe ratio measures risk-adjusted return — how much excess return you earn per unit of volatility:
-
-$$SR = \frac{\mu_p - r_f}{\sigma_p}$$
-
-where μ_p is portfolio expected return, r_f is the risk-free rate, and σ_p is portfolio standard deviation. The portfolio on the efficient frontier with the highest Sharpe ratio is the *tangency portfolio* — the optimal combination of risky assets for any risk-tolerant investor who can also hold a risk-free asset. In career terms, the Sharpe ratio framing asks: not "which bet has the highest return?" but "which bet has the highest return per unit of variance I'm bearing?"
-
-**Kelly Criterion (generalised).**
-
-For asymmetric payoffs — gain b₁ with probability p, lose b₂ with probability q = 1 − p:
-
-$$f^* = \frac{p}{b_2} - \frac{q}{b_1}$$
-
-Half-Kelly: bet f*/2. This halves the variance of outcomes with approximately 25% reduction in long-run growth rate — a strongly favourable trade under estimation uncertainty.
+Half-Kelly: bet f*/2. This halves the variance of outcomes with approximately 25% reduction in long-run growth rate — a strongly favourable trade under estimation uncertainty. Exercise 3 walks through the calculation with concrete numbers.
 
 ---
 
@@ -235,9 +207,9 @@ You have a side project with a 30% chance of returning 5× the time invested, an
 <details>
 <summary>Suggested answer</summary>
 
-Using the Kelly formula: f* = (bp − q) / b where b = 5, p = 0.30, q = 0.70:
+Using the Kelly formula: f* = (b × p − q) / b where b = 5, p = 0.30, q = 0.70:
 
-$$f^* = \frac{5 \times 0.30 - 0.70}{5} = \frac{1.50 - 0.70}{5} = \frac{0.80}{5} = 0.16$$
+f* = (5 × 0.30 − 0.70) / 5 = (1.50 − 0.70) / 5 = 0.80 / 5 = **0.16**
 
 Bet 16% of your discretionary time. Half-Kelly: ~8%.
 
