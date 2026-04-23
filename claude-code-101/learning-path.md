@@ -19,13 +19,20 @@ Days 1, 6, 7, and 14 are cross-cutting: they build the mental model, wire up the
 
 ---
 
+## Module 0 — Setup (Day 0)
+
+### Day 0: [Installation + Project Setup](days/day-00-installation-project-setup.md)
+**Why it comes before everything else:** You cannot experiment with any concept in this course without a working Claude Code installation and at least a minimal project configuration. Day 0 is purely procedural — it covers installation, authentication, global config, and the full bootstrap sequence for both new and existing projects. It introduces no theory; that starts on Day 1. Do Day 0 with your project open in your editor so every step is applied immediately. It is the only day you should complete before reading the next one.
+
+---
+
 ## Module 1 — Mental Model (Days 1–2)
 
 ### Day 1: [How Claude Code Actually Works](days/day-01-how-claude-code-works.md)
 **Why it comes first:** You cannot optimize a system you do not have a model of. Before touching any configuration file, you must understand that Claude Code is stateless by default — a context window with tools attached. Every optimization in this course is an answer to one question: *what should be in that context window, and what should not?*
 
 ### Day 2: [CLAUDE.md — The 10% That Changes Everything](days/day-02-claude-md-the-10-percent.md)
-**Why it comes second:** The single most important insight in the course — that `CLAUDE.md` is a briefing document, not a README, and that most people stop at Layer 1 — arrives here. This page motivates the remaining 12 days.
+**Why it comes second:** The single most important insight in the course — that `CLAUDE.md` is a briefing document, not a README, and that most people stop at Layer 1 — arrives here. This page motivates the remaining 13 days.
 
 ---
 
@@ -84,18 +91,19 @@ Days 1, 6, 7, and 14 are cross-cutting: they build the mental model, wire up the
 ## Prerequisite map
 
 ```
-Day 1
-  └── Day 2
-        └── Day 3
-              ├── Day 4 ──────────────────────────────┐
-              │     └── Day 9 (skills applied)        │
-              ├── Day 5 ──────────────────────────────┤
-              │     └── Day 13 (hooks in CI/CD)       │
-              └── Day 6                               │
-                    └── Day 7                         │
-                          └── Day 8 ─────────────────┼──── Day 14
-                                └── Day 10            │
-                                └── Day 11            │
-                                └── Day 12 ───────────┘
-                                └── Day 13
+Day 0 (install + bootstrap)
+  └── Day 1
+        └── Day 2
+              └── Day 3
+                    ├── Day 4 ──────────────────────────────┐
+                    │     └── Day 9 (skills applied)        │
+                    ├── Day 5 ──────────────────────────────┤
+                    │     └── Day 13 (hooks in CI/CD)       │
+                    └── Day 6                               │
+                          └── Day 7                         │
+                                └── Day 8 ─────────────────┼──── Day 14
+                                      └── Day 10            │
+                                      └── Day 11            │
+                                      └── Day 12 ───────────┘
+                                      └── Day 13
 ```

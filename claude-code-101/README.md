@@ -36,6 +36,7 @@ The single story this course tells: **the gap between a developer who uses Claud
 
 | Day | Title | One Idea | Primary Source |
 |-----|-------|----------|----------------|
+| 0 | [Installation + Project Setup](days/day-00-installation-project-setup.md) | Set up once, correctly — for new and existing projects — and every future session starts loaded | Claude Code Docs |
 | 1 | [How Claude Code Actually Works](days/day-01-how-claude-code-works.md) | Claude is a context window with tools — stateless by default | Claude Code Docs |
 | 2 | [CLAUDE.md — The 10% That Changes Everything](days/day-02-claude-md-the-10-percent.md) | CLAUDE.md is a briefing, not a README | Claude Code Docs |
 | 3 | [Writing CLAUDE.md That Works + settings.json](days/day-03-writing-claude-md-and-settings.md) | Specificity beats length; settings.json is the trust boundary | Claude Code Docs + Prompt Engineering Guide |
@@ -82,7 +83,7 @@ Alphabetical definitions with plain-English and formal forms: [glossary.md](glos
 | | |
 |---|---|
 | **Depth level** | L1 (Practitioner) + L2 (Builder) |
-| **Estimated total hours** | 14 hours reading + exercises; 2–4 hours for the capstone |
+| **Estimated total hours** | 15 hours reading + exercises; 2–4 hours for the capstone |
 | **Case study stack** | Python 3.11 (FastAPI) + TypeScript/React — see [Day 8](days/day-08-taskflow-scaffold.md) for full project definition |
 | **Last updated** | April 2026 |
 | **Feedback** | Open an issue at the repository where this course lives |
