@@ -12,6 +12,13 @@
 
 ---
 
+### Module 0 — Setup
+| | |
+|---|---|
+| 🛠️ | [Day 0 — Installation + Setup](day-00-installation-project-setup) |
+
+---
+
 ### Module 1 — Mental Model
 | | |
 |---|---|
