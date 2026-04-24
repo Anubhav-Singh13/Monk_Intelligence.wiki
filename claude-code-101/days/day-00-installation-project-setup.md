@@ -657,4 +657,4 @@ If the answer matches what you wrote in CLAUDE.md, the foundation is working. If
 
 ---
 
-[Day 1 — How Claude Code Actually Works →](day-01-how-claude-code-works.md)
+[Day 1 — How Claude Code Actually Works →](day-01-how-claude-code-works)
