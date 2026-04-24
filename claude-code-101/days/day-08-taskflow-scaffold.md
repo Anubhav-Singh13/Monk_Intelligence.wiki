@@ -474,4 +474,4 @@ Everything from Day 9 onward operates on top of this scaffold. Tomorrow you use 
 
 ---
 
-← [Day 7 — The Token Economy](day-07-token-economy.md) &nbsp;|&nbsp; [Day 9 — Regression Test Pack Creation →](day-09-regression-test-pack.md)
+← [Day 7 — The Token Economy](day-07-token-economy) &nbsp;|&nbsp; [Day 9 — Regression Test Pack Creation →](day-09-regression-test-pack)

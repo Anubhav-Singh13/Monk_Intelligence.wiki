@@ -320,4 +320,4 @@ Tomorrow is the last workflow day: CI/CD integration and team collaboration. You
 
 ---
 
-← [Day 11 — Bug Investigation + Fixing](day-11-bug-investigation-fixing.md) &nbsp;|&nbsp; [Day 13 — CI/CD Integration + Team Collaboration →](day-13-cicd-team-collaboration.md)
+← [Day 11 — Bug Investigation + Fixing](day-11-bug-investigation-fixing) &nbsp;|&nbsp; [Day 13 — CI/CD Integration + Team Collaboration →](day-13-cicd-team-collaboration)

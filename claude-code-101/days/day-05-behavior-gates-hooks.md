@@ -458,4 +458,4 @@ Sharp question to carry into Day 6: you now have four mechanisms for controlling
 
 ---
 
-← [Day 4 — Skills: From Prompt to AI Playbook](day-04-skills-from-prompt-to-playbook.md) &nbsp;|&nbsp; [Day 6 — MCP Servers + Full Wiring Diagram →](day-06-mcp-servers-wiring-diagram.md)
+← [Day 4 — Skills: From Prompt to AI Playbook](day-04-skills-from-prompt-to-playbook) &nbsp;|&nbsp; [Day 6 — MCP Servers + Full Wiring Diagram →](day-06-mcp-servers-wiring-diagram)

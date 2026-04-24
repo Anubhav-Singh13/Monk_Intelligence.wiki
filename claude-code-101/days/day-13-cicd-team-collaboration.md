@@ -391,4 +391,4 @@ You have built the full stack. Tomorrow is the capstone — no new concepts, no 
 
 ---
 
-← [Day 12 — Team Orchestration](day-12-team-orchestration.md) &nbsp;|&nbsp; [Day 14 — Capstone: Build It from Scratch →](day-14-capstone.md)
+← [Day 12 — Team Orchestration](day-12-team-orchestration) &nbsp;|&nbsp; [Day 14 — Capstone: Build It from Scratch →](day-14-capstone)

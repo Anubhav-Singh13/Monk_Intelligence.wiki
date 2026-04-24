@@ -770,4 +770,4 @@ Tomorrow ([Day 7](day-07-token-economy.md)) is the token economy — the densest
 
 ---
 
-← [Day 6 — MCP Servers + Full Wiring Diagram](day-06-mcp-servers-wiring-diagram.md) &nbsp;|&nbsp; [Day 7 — The Token Economy →](day-07-token-economy.md)
+← [Day 6 — MCP Servers + Full Wiring Diagram](day-06-mcp-servers-wiring-diagram) &nbsp;|&nbsp; [Day 7 — The Token Economy →](day-07-token-economy)

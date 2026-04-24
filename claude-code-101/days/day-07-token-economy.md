@@ -328,4 +328,4 @@ Tomorrow the case study begins in earnest. Day 8 applies everything from Days 1�
 
 ---
 
-← [Day 6b — MCP Server Setup: Installing and Building](day-06b-mcp-server-setup.md) &nbsp;|&nbsp; [Day 8 — Case Study Kickoff: TaskFlow Scaffold →](day-08-taskflow-scaffold.md)
+← [Day 6b — MCP Server Setup: Installing and Building](day-06b-mcp-server-setup) &nbsp;|&nbsp; [Day 8 — Case Study Kickoff: TaskFlow Scaffold →](day-08-taskflow-scaffold)

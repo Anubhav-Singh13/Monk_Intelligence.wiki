@@ -208,4 +208,4 @@ That question is the beginning of the next course.
 
 ---
 
-← [Day 13 — CI/CD Integration + Team Collaboration](day-13-cicd-team-collaboration.md) &nbsp;|&nbsp; [↑ Back to Course Home](../README.md)
+← [Day 13 — CI/CD Integration + Team Collaboration](day-13-cicd-team-collaboration) &nbsp;|&nbsp; [↑ Back to Course Home](README)

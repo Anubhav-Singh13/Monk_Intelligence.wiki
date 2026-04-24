@@ -314,4 +314,4 @@ Tomorrow you zoom out from individual tasks to coordinated multi-agent work — 
 
 ---
 
-← [Day 10 — Code Review + Refactoring](day-10-code-review-refactoring.md) &nbsp;|&nbsp; [Day 12 — Team Orchestration →](day-12-team-orchestration.md)
+← [Day 10 — Code Review + Refactoring](day-10-code-review-refactoring) &nbsp;|&nbsp; [Day 12 — Team Orchestration →](day-12-team-orchestration)

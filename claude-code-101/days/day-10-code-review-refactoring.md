@@ -328,4 +328,4 @@ Tomorrow the workflow is bug investigation — a fundamentally different mode fr
 
 ---
 
-← [Day 9 — Regression Test Pack Creation](day-09-regression-test-pack.md) &nbsp;|&nbsp; [Day 11 — Bug Investigation + Fixing →](day-11-bug-investigation-fixing.md)
+← [Day 9 — Regression Test Pack Creation](day-09-regression-test-pack) &nbsp;|&nbsp; [Day 11 — Bug Investigation + Fixing →](day-11-bug-investigation-fixing)

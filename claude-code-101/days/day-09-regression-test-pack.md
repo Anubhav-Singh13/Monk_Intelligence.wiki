@@ -463,4 +463,4 @@ Sharp question to carry into Day 10: the `/review` skill checks for service laye
 
 ---
 
-← [Day 8 — Case Study Kickoff: TaskFlow Scaffold](day-08-taskflow-scaffold.md) &nbsp;|&nbsp; [Day 10 — Code Review + Refactoring →](day-10-code-review-refactoring.md)
+← [Day 8 — Case Study Kickoff: TaskFlow Scaffold](day-08-taskflow-scaffold) &nbsp;|&nbsp; [Day 10 — Code Review + Refactoring →](day-10-code-review-refactoring)

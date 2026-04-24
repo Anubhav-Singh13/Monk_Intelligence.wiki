@@ -330,4 +330,4 @@ Sharp question to carry forward: your `CLAUDE.md` now tells Claude *how to work 
 
 ---
 
-← [Day 2 — CLAUDE.md: The 10% That Changes Everything](day-02-claude-md-the-10-percent.md) &nbsp;|&nbsp; [Day 4 — Skills: From Prompt to AI Playbook →](day-04-skills-from-prompt-to-playbook.md)
+← [Day 2 — CLAUDE.md: The 10% That Changes Everything](day-02-claude-md-the-10-percent) &nbsp;|&nbsp; [Day 4 — Skills: From Prompt to AI Playbook →](day-04-skills-from-prompt-to-playbook)

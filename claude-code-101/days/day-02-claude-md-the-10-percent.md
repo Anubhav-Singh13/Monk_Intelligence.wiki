@@ -260,4 +260,4 @@ Tomorrow's sharp question: you now know *what* to put in `CLAUDE.md`. But knowin
 
 ---
 
-← [Day 1 — How Claude Code Actually Works](day-01-how-claude-code-works.md) &nbsp;|&nbsp; [Day 3 — Writing CLAUDE.md That Works + settings.json →](day-03-writing-claude-md-and-settings.md)
+← [Day 1 — How Claude Code Actually Works](day-01-how-claude-code-works) &nbsp;|&nbsp; [Day 3 — Writing CLAUDE.md That Works + settings.json →](day-03-writing-claude-md-and-settings)

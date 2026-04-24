@@ -340,4 +340,4 @@ Sharp question to carry into Day 7: you have a TaskFlow session where Claude rea
 
 ---
 
-← [Day 5 — Behavior Gates: Hooks as Deterministic Guardrails](day-05-behavior-gates-hooks.md) &nbsp;|&nbsp; [Day 6b — MCP Server Setup: Installing and Building →](day-06b-mcp-server-setup.md)
+← [Day 5 — Behavior Gates: Hooks as Deterministic Guardrails](day-05-behavior-gates-hooks) &nbsp;|&nbsp; [Day 6b — MCP Server Setup: Installing and Building →](day-06b-mcp-server-setup)

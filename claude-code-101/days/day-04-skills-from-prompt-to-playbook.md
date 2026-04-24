@@ -354,4 +354,4 @@ Tomorrow: hooks — the layer that removes Claude's judgment from the equation e
 
 ---
 
-← [Day 3 — Writing CLAUDE.md That Works + settings.json](day-03-writing-claude-md-and-settings.md) &nbsp;|&nbsp; [Day 5 — Behavior Gates: Hooks as Deterministic Guardrails →](day-05-behavior-gates-hooks.md)
+← [Day 3 — Writing CLAUDE.md That Works + settings.json](day-03-writing-claude-md-and-settings) &nbsp;|&nbsp; [Day 5 — Behavior Gates: Hooks as Deterministic Guardrails →](day-05-behavior-gates-hooks)
