@@ -471,3 +471,7 @@ Everything from Day 9 onward operates on top of this scaffold. Tomorrow you use 
 **If you want the deep version:**
 - *Software Engineering at Google*, Chapter 8 "Style Guides and Rules" — Winters et al. on why style guides are engineering artifacts, not bureaucracy. The section "The goal of a style guide" is the theoretical foundation for the Conventions section of CLAUDE.md.
 - Claude Code Documentation, "CLAUDE.md guide" — re-read after writing your own scaffold. The official guide's examples will now read differently; you have enough context to evaluate them critically.
+
+---
+
+← [Day 7 — The Token Economy](day-07-token-economy.md) &nbsp;|&nbsp; [Day 9 — Regression Test Pack Creation →](day-09-regression-test-pack.md)

@@ -327,3 +327,7 @@ Sharp question to carry forward: your `CLAUDE.md` now tells Claude *how to work 
 **If you want the deep version:**
 - Claude Code Documentation, "Settings reference" — the complete JSON schema for `settings.json`, including all permission pattern syntax and hook configuration options. Read before Day 5.
 - *The Pragmatic Programmer*, Chapter 3 "The Basic Tools" — Thomas & Hunt's argument for investing in your tools and environment is directly applicable to the time you spend on `CLAUDE.md` and settings. The core idea: time spent sharpening the tool is not overhead, it is the work.
+
+---
+
+← [Day 2 — CLAUDE.md: The 10% That Changes Everything](day-02-claude-md-the-10-percent.md) &nbsp;|&nbsp; [Day 4 — Skills: From Prompt to AI Playbook →](day-04-skills-from-prompt-to-playbook.md)

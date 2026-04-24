@@ -388,3 +388,7 @@ You have built the full stack. Tomorrow is the capstone — no new concepts, no 
 **If you want the deep version:**
 - *Software Engineering at Google*, Chapter 24 "Continuous Integration" — Google's internal philosophy on what CI is (and is not), what belongs in CI vs. pre-commit hooks vs. local dev. Maps directly onto the decision of which Claude Code checks to put in hooks vs. CI jobs.
 - *Accelerate*, Chapter 5 "Architecture" — the sections on "loosely coupled architecture" and "team autonomy." Understanding why teams with shared configuration AND individual autonomy (the global/project/local CLAUDE.md hierarchy) outperform teams with centralized control.
+
+---
+
+← [Day 12 — Team Orchestration](day-12-team-orchestration.md) &nbsp;|&nbsp; [Day 14 — Capstone: Build It from Scratch →](day-14-capstone.md)

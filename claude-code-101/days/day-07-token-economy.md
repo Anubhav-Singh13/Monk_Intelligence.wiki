@@ -325,3 +325,7 @@ Tomorrow the case study begins in earnest. Day 8 applies everything from Days 1�
 **If you want the deep version:**
 - Claude Code Documentation, "Context management" — the authoritative reference for `/compact` behavior, auto-compaction thresholds, and what is preserved vs. discarded. Essential reading before Day 12's orchestration patterns.
 - Claude Code Documentation, "Prompt caching" (or the Anthropic API docs on prompt caching) — the exact TTL, pricing, and eligibility rules for cache hits. Useful if you want to calculate the ROI of caching for your team's specific usage patterns.
+
+---
+
+← [Day 6b — MCP Server Setup: Installing and Building](day-06b-mcp-server-setup.md) &nbsp;|&nbsp; [Day 8 — Case Study Kickoff: TaskFlow Scaffold →](day-08-taskflow-scaffold.md)

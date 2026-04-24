@@ -43,6 +43,7 @@ The single story this course tells: **the gap between a developer who uses Claud
 | 4 | [Skills — From Prompt to AI Playbook](days/day-04-skills-from-prompt-to-playbook.md) | A skill is a reusable workflow package, not a saved prompt | Claude Code Docs |
 | 5 | [Behavior Gates — Hooks as Deterministic Guardrails](days/day-05-behavior-gates-hooks.md) | Hooks inject determinism into a probabilistic system | Claude Code Docs |
 | 6 | [MCP Servers + Full Wiring Diagram](days/day-06-mcp-servers-wiring-diagram.md) | MCP expands Claude's reach; the wiring diagram connects all four layers | MCP Specification |
+| 6b | [MCP Server Setup — Installing and Building](days/day-06b-mcp-server-setup.md) | Installing an existing server takes five minutes; building a custom one takes an afternoon — the wiring is identical either way | MCP SDK Docs |
 | 7 | [The Token Economy](days/day-07-token-economy.md) | Four levers — hygiene, compaction, caching, sub-agents — each cuts cost differently | Building Effective Agents |
 | 8 | [Case Study Kickoff — TaskFlow Scaffold](days/day-08-taskflow-scaffold.md) | A complete CLAUDE.md is a contract between you, your team, and Claude | Pragmatic Programmer |
 | 9 | [Regression Test Pack Creation](days/day-09-regression-test-pack.md) | `/test-gen` makes Claude infer boundary conditions, not just echo templates | Software Eng. at Google |

@@ -205,3 +205,7 @@ That is what you have built over 14 days.
 You can now configure Claude Code for a project you have never seen before, in under an hour, with enough quality that another developer can be productive on day one. What would you do differently for a project ten times larger — 50 developers, 500K lines, 12 services?
 
 That question is the beginning of the next course.
+
+---
+
+← [Day 13 — CI/CD Integration + Team Collaboration](day-13-cicd-team-collaboration.md) &nbsp;|&nbsp; [↑ Back to Course Home](../README.md)

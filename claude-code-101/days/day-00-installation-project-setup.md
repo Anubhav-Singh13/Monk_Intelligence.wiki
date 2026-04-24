@@ -654,3 +654,7 @@ If the answer matches what you wrote in CLAUDE.md, the foundation is working. If
 **If you want the deep version:**
 - Claude Code Official Documentation, "Configuration" — the complete reference for `settings.json` — every permission pattern, every hook event type, every env var. Keep it open as you configure your first real project.
 - Claude Code Official Documentation, "CLAUDE.md reference" — what fields are supported, what the load order is across the three-layer hierarchy (global → project → local), and what `claude init` actually generates. Essential for understanding why your CLAUDE.md did or did not load as expected.
+
+---
+
+[Day 1 — How Claude Code Actually Works →](day-01-how-claude-code-works.md)

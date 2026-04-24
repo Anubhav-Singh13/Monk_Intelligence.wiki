@@ -311,3 +311,7 @@ Tomorrow you zoom out from individual tasks to coordinated multi-agent work — 
 
 **If you want the deep version:**
 - *Software Engineering at Google*, Chapter 13 "Test Doubles" — the section on "Fakes vs. mocks" is directly applicable when writing reproducing tests that involve database state and external services. The TaskFlow `assignee_id` bug required a real DB fixture (not a mock) to reproduce — this chapter explains when that distinction matters.
+
+---
+
+← [Day 10 — Code Review + Refactoring](day-10-code-review-refactoring.md) &nbsp;|&nbsp; [Day 12 — Team Orchestration →](day-12-team-orchestration.md)

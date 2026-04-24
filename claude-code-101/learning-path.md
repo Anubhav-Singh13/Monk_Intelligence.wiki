@@ -50,6 +50,9 @@ Days 1, 6, 7, and 14 are cross-cutting: they build the mental model, wire up the
 ### Day 6: [MCP Servers + Full Wiring Diagram](days/day-06-mcp-servers-wiring-diagram.md)
 **Why it comes here:** MCP servers are the final extension point — they give Claude access to external systems (databases, APIs, browsers). The second half of this day synthesizes everything into a single wiring diagram: what flows from session start to tool execution, and where each of the four layers intercepts that flow.
 
+### Day 6b: [MCP Server Setup — Installing and Building](days/day-06b-mcp-server-setup.md)
+**Why it comes here:** Day 6 explains *what* MCP servers are and *where* they fit. Day 6b is the operational complement — how to actually install a community server, debug a failed connection, and build a custom server in TypeScript or Python when no existing server does what you need. It is a supplement: read it the same day as Day 6, or the day after if Day 6 was already a full hour. It has no new conceptual content — only practical execution.
+
 ---
 
 ## Module 3 — Token Optimization (Day 7)

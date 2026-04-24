@@ -460,3 +460,7 @@ Sharp question to carry into Day 10: the `/review` skill checks for service laye
 **If you want the deep version:**
 - *Software Engineering at Google*, Chapter 12 "Unit Testing" — the section on "Writing clear tests" covers the exact bad patterns to watch for in generated tests: implementation-coupled tests, tests that don't test behavior. Read alongside your generated test output.
 - *Software Engineering at Google*, Chapter 14 "Larger Testing" — when the service-layer unit tests are not enough and you need integration tests. Relevant to Day 13's CI/CD integration.
+
+---
+
+← [Day 8 — Case Study Kickoff: TaskFlow Scaffold](day-08-taskflow-scaffold.md) &nbsp;|&nbsp; [Day 10 — Code Review + Refactoring →](day-10-code-review-refactoring.md)

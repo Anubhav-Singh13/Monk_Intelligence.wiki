@@ -455,3 +455,7 @@ Sharp question to carry into Day 6: you now have four mechanisms for controlling
 **If you want the deep version:**
 - *The Art of Unix Programming*, Chapter 7 "Multiprogramming" (Eric S. Raymond, free at catb.org/esr/writings/taoup/) — the philosophy behind small, composable, event-driven programs. Hooks are this philosophy applied to AI workflows. Understanding why Unix pipes work the way they do helps you design hooks that compose well.
 - Claude Code Documentation, "Settings reference" — the full `settings.json` schema. Read the permissions and hooks sections together to understand the complete security model. Hooks and deny rules are complementary, not redundant.
+
+---
+
+← [Day 4 — Skills: From Prompt to AI Playbook](day-04-skills-from-prompt-to-playbook.md) &nbsp;|&nbsp; [Day 6 — MCP Servers + Full Wiring Diagram →](day-06-mcp-servers-wiring-diagram.md)

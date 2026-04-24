@@ -317,3 +317,7 @@ Tomorrow is the last workflow day: CI/CD integration and team collaboration. You
 **If you want the deep version:**
 - *"Building Effective Agents"* in full — the complete blog post covers all agentic patterns used in this course (tool use, long-running tasks, multi-agent coordination). Reading it end-to-end after Day 12 connects every pattern you have learned to the engineering principles behind them.
 - Claude Code Documentation, "Sub-agents" — the technical reference for how `Agent` tool calls work, what isolation guarantees exist, and how to pass context to sub-agents. Essential reading before implementing the `/sprint-review` skill.
+
+---
+
+← [Day 11 — Bug Investigation + Fixing](day-11-bug-investigation-fixing.md) &nbsp;|&nbsp; [Day 13 — CI/CD Integration + Team Collaboration →](day-13-cicd-team-collaboration.md)

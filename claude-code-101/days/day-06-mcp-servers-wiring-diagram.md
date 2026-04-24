@@ -337,3 +337,7 @@ Sharp question to carry into Day 7: you have a TaskFlow session where Claude rea
 **If you want the deep version:**
 - Claude Code Documentation, "MCP integration" — the complete reference for `mcpServers` configuration syntax, including transport types (stdio vs. SSE) and troubleshooting connection issues. `[VERIFY at docs.anthropic.com/en/docs/claude-code]`
 - MCP server registry (if available at modelcontextprotocol.io) — the list of officially supported servers for common systems (Postgres, GitHub, Slack, filesystem, web search). Check what is available before building a custom server.
+
+---
+
+← [Day 5 — Behavior Gates: Hooks as Deterministic Guardrails](day-05-behavior-gates-hooks.md) &nbsp;|&nbsp; [Day 6b — MCP Server Setup: Installing and Building →](day-06b-mcp-server-setup.md)

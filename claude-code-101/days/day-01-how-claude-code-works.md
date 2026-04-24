@@ -252,3 +252,7 @@ Tomorrow's page answers that question. Today you learned *why* the question matt
 **If you want the deep version:**
 - Claude Code Official Documentation, "Core concepts" — the full section on context management gives you the authoritative description of what enters the context window and in what order. Directly relevant to [Day 7](day-07-token-economy.md)'s optimization work.
 - *"Building Effective Agents"*, Anthropic Engineering Blog — the section "The augmented LLM" (first few paragraphs) describes the tool-use architecture in the terms used by the engineers who built it. Worth reading to understand why the REPL loop is designed the way it is. See [bibliography.md](../bibliography.md) for the full citation.
+
+---
+
+← [Day 0 — Installation + Project Setup](day-00-installation-project-setup.md) &nbsp;|&nbsp; [Day 2 — CLAUDE.md: The 10% That Changes Everything →](day-02-claude-md-the-10-percent.md)

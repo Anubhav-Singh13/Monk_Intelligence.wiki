@@ -257,3 +257,7 @@ Tomorrow's sharp question: you now know *what* to put in `CLAUDE.md`. But knowin
 **If you want the deep version:**
 - Anthropic Prompt Engineering Guide, "Be specific and direct" section — docs.anthropic.com/en/docs/build-with-claude/prompt-engineering. The same principles that make a good system prompt make a good `CLAUDE.md`. The guide's advice on format, imperative phrasing, and examples applies directly to `CLAUDE.md` authorship.
 - *The Pragmatic Programmer* (Thomas & Hunt), Chapter 7 "Before the Project" — specifically the section on communicating expectations. The authors' advice on writing specifications that actually constrain behavior (vs. specifications that describe intent) is the engineering philosophy behind the forbidden actions section.
+
+---
+
+← [Day 1 — How Claude Code Actually Works](day-01-how-claude-code-works.md) &nbsp;|&nbsp; [Day 3 — Writing CLAUDE.md That Works + settings.json →](day-03-writing-claude-md-and-settings.md)

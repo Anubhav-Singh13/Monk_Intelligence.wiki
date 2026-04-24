@@ -34,6 +34,7 @@
 | 📖 | [Day 4 — Skills: AI Playbook](day-04-skills-from-prompt-to-playbook) |
 | 📖 | [Day 5 — Behavior Gates: Hooks](day-05-behavior-gates-hooks) |
 | 📖 | [Day 6 — MCP + Wiring Diagram](day-06-mcp-servers-wiring-diagram) |
+| 🔧 | [Day 6b — MCP Server Setup](day-06b-mcp-server-setup) |
 
 ---
 

@@ -325,3 +325,7 @@ Tomorrow the workflow is bug investigation — a fundamentally different mode fr
 **If you want the deep version:**
 - *Software Engineering at Google*, Chapter 9 "Code Review" — particularly "What to look for in a code review" and "The author's perspective." The Google practices map directly onto the `/review` skill design: structured checklists, separation of BLOCKING from SUGGESTIONS, keeping review comments specific and actionable.
 - *Refactoring* (Fowler), Chapter 3 "Bad Smells in Code" — Fowler's catalog of the 22 code smells that suggest refactoring is needed. Cross-reference against your project's CLAUDE.md conventions — every convention violation is a named smell.
+
+---
+
+← [Day 9 — Regression Test Pack Creation](day-09-regression-test-pack.md) &nbsp;|&nbsp; [Day 11 — Bug Investigation + Fixing →](day-11-bug-investigation-fixing.md)
