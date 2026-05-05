@@ -292,3 +292,8 @@ Shapley, Lloyd S. "A Value for n-Person Games." In *Contributions to the Theory 
 2. Young, H. Peyton. "Monotonic Solutions of Cooperative Games." *International Journal of Game Theory*, 14(2):65–72, 1985. — Provides an alternative axiomatic characterisation of the Shapley value based on monotonicity (if a player's marginal contribution increases, their payoff should increase). Reveals a different angle on why the Shapley value is compelling. Read Theorem 1 and its proof.
 
 3. Roth, Alvin E. (ed.). *The Shapley Value: Essays in Honor of Lloyd S. Shapley*. Cambridge University Press, 1988. Chapter 2 (Aumann, "The Shapley Value for Games Without Side Payments") and Chapter 12 (Shubik, "The Shapley Value for Political Power"). — Two application chapters showing how the Shapley value applies to games without transferable utility (voting power, political coalitions). The Banzhaf power index and Shapley-Shubik index for voting power are directly relevant to Day 31's voting content.
+
+
+---
+
+← [Day 35 — Rest & Synthesise](day-35-rest-synthesise) &nbsp;|&nbsp; [Day 37 — Correlated Equilibrium →](day-37-correlated-equilibrium)

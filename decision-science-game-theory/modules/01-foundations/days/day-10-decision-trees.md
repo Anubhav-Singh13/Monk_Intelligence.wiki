@@ -355,3 +355,8 @@ Clemen & Reilly, *Making Hard Decisions with DecisionTools*, Chapter 3 ("Structu
 2. Shachter, Ross D. "Evaluating Influence Diagrams." *Operations Research*, 34(6):871–882, 1986. — The algorithm for solving influence diagrams directly (without converting to trees). Technically demanding; skim for the key variable-elimination idea.
 
 3. For AI builders: the connection between decision trees and Q-value computation is direct — see Sutton & Barto, *Reinforcement Learning*, Chapter 3, Section 3.5 ("The Bellman Equation for Optimal Policies"). The rollback algorithm you learned today and the Bellman equation are the same idea at different scales.
+
+
+---
+
+← [Day 9 — Value of Information](day-09-value-of-information) &nbsp;|&nbsp; [Day 11 — Rest & Synthesise →](day-11-rest-synthesise)

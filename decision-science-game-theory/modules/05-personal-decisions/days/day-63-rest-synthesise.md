@@ -229,3 +229,8 @@ Take the rest today seriously. Consolidation is not rest from the work — it is
 ---
 
 *Next: [Day 64 — Integration: One Framework for Strategic Decisions](day-64-integration.md)*
+
+
+---
+
+← [Day 62 — Portfolio Thinking](day-62-portfolio-thinking) &nbsp;|&nbsp; [Day 64 — Integration: One Framework →](day-64-integration)

@@ -303,3 +303,8 @@ Walker et al., "Defining Uncertainty: A Conceptual Basis for Uncertainty Managem
 2. Lempert, Robert J., Popper, Steven W. & Bankes, Steven C. *Shaping the Next One Hundred Years: New Methods for Quantitative, Long-Term Policy Analysis*. RAND Corporation, 2003. Free PDF from rand.org. — The definitive treatment of "robust decision making" (RDM) for deep uncertainty in long-horizon policy. Directly applicable to AI strategy.
 
 3. Taleb, Nassim Nicholas. *The Black Swan: The Impact of the Highly Improbable*. Random House, 2007. Chapters 1–5. — Taleb's account of why our probability models systematically miss tail events. Accessible and persuasive; the first five chapters make the case for why deep uncertainty tools matter without requiring the full book.
+
+
+---
+
+← [Day 12 — Multi-Criteria Decisions](day-12-multi-criteria-decisions) &nbsp;|&nbsp; [Day 14 — What Is a Game? →](day-14-what-is-a-game)

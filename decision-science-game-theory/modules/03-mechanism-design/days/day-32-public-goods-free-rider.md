@@ -315,3 +315,8 @@ Ostrom, Elinor. *Governing the Commons: The Evolution of Institutions for Collec
 2. Hardin, Garrett. "The Tragedy of the Commons." *Science*, 162(3859):1243–1248, 1968. Six pages. The classic article that set up the commons debate. Read Hardin first, then Ostrom — the contrast is the lesson. Warning: Hardin's policy recommendations (coercive privatisation, population control) are controversial and widely criticised; focus on the problem framing.
 
 3. Ledyard, John O. "Public Goods: A Survey of Experimental Results." In *Handbook of Experimental Economics*, Kagel & Roth (eds.). Princeton University Press, 1995. Pages 111–194. — The comprehensive survey of laboratory experiments on voluntary public goods provision. Covers the key results: contributions start high and decay over rounds, communication and reputation restore cooperation, punishment mechanisms dramatically increase provision. Essential empirical grounding for the theory.
+
+
+---
+
+← [Day 31 — Voting & Arrow's Impossibility](day-31-voting-arrows-impossibility) &nbsp;|&nbsp; [Day 33 — Network Effects & Two-Sided Markets →](day-33-network-effects-platforms)

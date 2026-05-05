@@ -252,3 +252,8 @@ The three days together form a personal operating system:
 - Thaler, Richard H. & Benartzi, Shlomo. "Save More Tomorrow: Using Behavioral Economics to Increase Employee Saving." *Journal of Political Economy,* 112(S1):S164–S187, 2004. The best single case study of applied commitment device design — clean, empirical, and practically relevant.
 - Ariely, Dan & Wertenbroch, Klaus. "Procrastination, Deadlines, and Performance: Self-Control by Precommitment." *Psychological Science,* 13(3):219–224, 2002. Short (8 pages) and directly applicable to professional work habits.
 - O'Donoghue, Ted & Rabin, Matthew. "Doing It Now or Later." *American Economic Review,* 89(1):103–124, 1999. The definitive theoretical treatment of hyperbolic discounting and procrastination — more technical than the others, but the clearest formal exposition of why naïve agents systematically fail and sophisticated agents can self-correct.
+
+
+---
+
+← [Day 57 — Network Strategy & Structural Holes](day-57-network-strategy) &nbsp;|&nbsp; [Day 59 — Negotiation: Applied Bargaining Theory →](day-59-negotiation)

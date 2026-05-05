@@ -233,3 +233,8 @@ Kahneman, *Thinking, Fast and Slow*, Chapters 1–3 ("The Characters of the Stor
 2. Kahneman, *Thinking, Fast and Slow*, Chapter 12–13 ("The Science of Availability," "Availability, Emotion, and Risk"). — A preview of Days 6–7 for readers whose curiosity is running ahead. These chapters show System 1's availability heuristic in action.
 
 3. Thaler & Sunstein, *Nudge*, Chapter 1 ("Biases and Blunders"). — A 20-minute read that immediately bridges today's framework to product design. Shows how dual-process theory becomes the foundation of choice architecture — the theme of Day 53.
+
+
+---
+
+[Day 2 — Expected Value →](day-02-expected-value)

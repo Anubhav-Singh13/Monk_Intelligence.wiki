@@ -295,3 +295,8 @@ Rothschild, Michael & Stiglitz, Joseph E. "Equilibrium in Competitive Insurance 
 2. Laffont, Jean-Jacques & Tirole, Jean. *A Theory of Incentives in Procurement and Regulation*. MIT Press, 1993. Chapter 1 ("The Theory of the Firm Under Moral Hazard and Adverse Selection"). — The bible of mechanism design applied to real-world contracting. Chapter 1 surveys both moral hazard and adverse selection in a unified framework. Dense but the formal setup is clean. Read Chapter 1, Sections 1.1–1.3.
 
 3. Wilson, Robert. "Nonlinear Pricing." *Oxford University Press*, 1993. Chapter 1 ("Introduction: The Economics of Nonlinear Pricing"). — The treatment of screening as a nonlinear pricing problem. The connection between screening theory and the practice of designing pricing schedules (quantity discounts, two-part tariffs, tiered subscriptions) is made explicit. Read the introduction chapter — about 20 pages.
+
+
+---
+
+← [Day 28 — Signalling](day-28-signalling) &nbsp;|&nbsp; [Day 30 — Mechanism Design →](day-30-mechanism-design)

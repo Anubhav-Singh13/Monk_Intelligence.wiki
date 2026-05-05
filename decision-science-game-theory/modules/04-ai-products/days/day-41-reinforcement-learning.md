@@ -272,3 +272,8 @@ Sutton, Richard S. & Barto, Andrew G. *Reinforcement Learning: An Introduction*,
 2. Bellman, Richard. *Dynamic Programming*. Princeton University Press, 1957. Chapter 3 ("The Theory of Dynamic Programming"). — The original source. Bellman's exposition of the optimality principle ("An optimal policy has the property that whatever the initial state and initial decision are, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decision") is worth reading in the original. Four pages.
 
 3. Silver, David. "Lectures on Reinforcement Learning." DeepMind / UCL, 2015. Available at davidsilver.uk/teaching. Lecture 1 ("Introduction to Reinforcement Learning") and Lecture 2 ("Markov Decision Processes"). — The best video lecture series on RL. Silver's lecture 2 derives the Bellman equation from first principles with exceptional clarity. 90 minutes total for both lectures.
+
+
+---
+
+← [Day 40 — Rest & Synthesise](day-40-rest-synthesise) &nbsp;|&nbsp; [Day 42 — Exploration vs. Exploitation →](day-42-exploration-exploitation)

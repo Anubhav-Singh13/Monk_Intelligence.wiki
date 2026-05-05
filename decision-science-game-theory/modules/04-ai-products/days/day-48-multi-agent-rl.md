@@ -101,3 +101,8 @@ MARL is game theory in motion: the static equilibria of Module 2 become the attr
 - Shoham & Leyton-Brown, *Multiagent Systems*, Chapter 7
 - Lowe et al., "Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments," NIPS 2017, arXiv:1706.02275
 - OpenAI hide-and-seek blog post: "Emergent Tool Use from Multi-Agent Interaction" (2019)
+
+
+---
+
+← [Day 47 — Rest & Synthesise](day-47-rest-synthesise) &nbsp;|&nbsp; [Day 49 — Recommendation Systems →](day-49-recommendation-systems)

@@ -283,3 +283,8 @@ Axelrod, Robert & Hamilton, William D. "The Evolution of Cooperation." *Science*
 2. Fudenberg, Drew & Tirole, Jean. *Game Theory*. MIT Press, 1991. Chapter 5 ("Repeated Games"). — The rigorous treatment of the Folk Theorem, including the precise conditions under which different payoff vectors can be sustained. Section 5.1 (definitions) and 5.2 (the Folk Theorem statement) are most relevant. Harder than Axelrod, but the formal precision is valuable for understanding exactly what the theorem says and doesn't say.
 
 3. Dixit & Nalebuff, *The Art of Strategy*, Chapter 10 ("Repeated Dilemmas"). — Business applications of repeated game logic: airline pricing, vendor relationships, and political cooperation. The most accessible treatment of why long-term relationships change strategic incentives. Read this if the formal treatment above feels dense.
+
+
+---
+
+← [Day 20 — Commitment & Credible Threats](day-20-commitment-credible-threats) &nbsp;|&nbsp; [Day 22 — Rest & Synthesise →](day-22-rest-synthesise)

@@ -319,3 +319,8 @@ Rubinstein, Ariel. "Perfect Equilibrium in a Bargaining Model." *Econometrica*, 
 2. Lax, David A. & Sebenius, James K. *3-D Negotiation: Powerful Tools to Change the Game in Your Most Important Deals*. Harvard Business Review Press, 2006. Chapters 4–5. — The practitioner version of bargaining theory: how to improve your outside option ("walk away" alternatives), how to restructure the negotiation game, and how to manage sequence. Directly applicable to career and business negotiations.
 
 3. Nash, John F. "The Bargaining Problem." *Econometrica*, 18(2):155–162, 1950. — Nash's original axiomatic treatment. Eight pages, dense but foundational. The four axioms and the derivation of the Nash product are presented with unusual clarity. Read alongside today's page to see how the axiomatic and procedural approaches connect.
+
+
+---
+
+← [Day 24 — Coordination & Focal Points](day-24-coordination-focal-points) &nbsp;|&nbsp; [Day 26 — Auctions →](day-26-auctions)

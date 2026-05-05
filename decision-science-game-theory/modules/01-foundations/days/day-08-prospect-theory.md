@@ -266,3 +266,8 @@ Kahneman & Tversky, "Prospect Theory: An Analysis of Decision under Risk," *Econ
 2. Kahneman, *Thinking, Fast and Slow*, Chapters 26–28 ("Prospect Theory," "The Endowment Effect," "Bad Events"). — Kahneman's own retrospective on how the theory was built, with vivid examples and a frank account of what it cannot explain.
 
 3. Thaler, Richard H. "Toward a Positive Theory of Consumer Choice." *Journal of Economic Behavior & Organization*, 1(1):39–60, 1980. — The foundational mental accounting paper that applies Prospect Theory to consumer behaviour. Directly relevant to pricing and subscription design. Read Sections 1–3.
+
+
+---
+
+← [Day 7 — Cognitive Biases II](day-07-cognitive-biases-ii) &nbsp;|&nbsp; [Day 9 — Value of Information →](day-09-value-of-information)

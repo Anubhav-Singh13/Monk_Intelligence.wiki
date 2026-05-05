@@ -229,3 +229,8 @@ Kahneman, *Thinking, Fast and Slow*, Chapter 26 ("Prospect Theory") and Chapter 
 2. Samuelson, William & Zeckhauser, Richard. "Status Quo Bias in Decision Making." *Journal of Risk and Uncertainty*, 1(1):7–59, 1988. — The foundational status quo bias paper. Read the abstract and the first two experiments (pages 7–20).
 
 3. Ariely, *Predictably Irrational*, Chapter 7 ("The High Price of Ownership"). — The endowment effect explained accessibly, with experiments on Duke basketball tickets and other vivid examples. Directly applicable to product ownership and lock-in design.
+
+
+---
+
+← [Day 6 — Cognitive Biases I](day-06-cognitive-biases-i) &nbsp;|&nbsp; [Day 8 — Prospect Theory →](day-08-prospect-theory)

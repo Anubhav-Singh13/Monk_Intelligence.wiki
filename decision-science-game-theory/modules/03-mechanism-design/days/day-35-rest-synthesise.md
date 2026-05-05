@@ -284,3 +284,8 @@ Days 36–40 complete Module 3 with four advanced topics:
 - **Day 38:** Price of anarchy and algorithmic game theory — how bad can Nash equilibria be relative to the social optimum, and can algorithms enforce better outcomes?
 - **Day 39:** Information design and Bayesian persuasion — how a sender with private information can strategically choose what to reveal to influence a receiver's actions.
 - **Day 40:** Rest and synthesise — full Module 3 consolidation.
+
+
+---
+
+← [Day 34 — Matching Markets](day-34-matching-markets) &nbsp;|&nbsp; [Day 36 — The Shapley Value →](day-36-shapley-value)

@@ -204,3 +204,8 @@ Tomorrow — [Day 61: Calibration Practice](./day-61-calibration-practice.md) �
 - Kahneman, Daniel. *Thinking, Fast and Slow.* Farrar, Straus and Giroux, 2011 — Chapters 19–24. Chapters 19–21 cover the planning fallacy and inside/outside view directly. Chapters 22–24 cover overconfidence and expert judgment.
 - Tetlock, Philip E. & Gardner, Dan. *Superforecasting: The Art and Science of Prediction.* Crown Publishers, 2015 — Chapters 1–4. This introduces the Good Judgment Project and the empirical evidence that calibration is trainable.
 - Klein, Gary. "Performing a Project Premortem." *Harvard Business Review,* September 2007. Short (3 pages) and directly actionable. Recommended before your next significant planning meeting.
+
+
+---
+
+← [Day 59 — Negotiation: Applied Bargaining Theory](day-59-negotiation) &nbsp;|&nbsp; [Day 61 — Calibration Practice →](day-61-calibration-practice)

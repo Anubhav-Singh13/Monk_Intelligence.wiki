@@ -238,3 +238,8 @@ Tomorrow — [Day 63: Rest and Synthesise](./day-63-rest-synthesise.md) — is t
 - Taleb, Nassim N. *Antifragile: Things That Gain from Disorder.* Random House, 2012. **Chapters 11–12** — the barbell strategy and the logic of asymmetry. Chapter 11 ("Never Run After a Bus") and Chapter 12 ("Thales' Sweet Grapes") are the core; the barbell principle is developed in Chapter 11 with characteristically provocative clarity.
 - Kelly, J.L. "A New Interpretation of Information Rate." *Bell System Technical Journal,* 35(4):917–926, 1956. The original paper is 10 pages and remarkably readable for a 1956 Bell Labs technical memo. The derivation from information theory is elegant — Kelly showed that the optimal bet fraction is equivalent to the Shannon information rate of the communication channel. Worth reading once for the intellectual pleasure of the derivation.
 - Malkiel, Burton G. *A Random Walk Down Wall Street.* W.W. Norton, any recent edition. **Chapter 8** covers Markowitz portfolio theory for a general audience, including the efficient frontier and why diversification works. A good complement to the formal picture if the matrix notation above was unfamiliar.
+
+
+---
+
+← [Day 61 — Calibration Practice](day-61-calibration-practice) &nbsp;|&nbsp; [Day 63 — Rest & Synthesise →](day-63-rest-synthesise)

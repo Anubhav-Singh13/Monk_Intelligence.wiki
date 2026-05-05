@@ -242,3 +242,8 @@ Surprises mark the edge of your prior knowledge. They are the places where new u
 Day 23 introduces **evolutionary game theory** — the same game-theoretic structure applied to populations of agents who don't reason at all. Strategies reproduce in proportion to payoff performance. The surprising result: Nash equilibria emerge from blind selection, not rationality, and cooperation can evolve without Tit-for-Tat players ever consciously calculating the cooperation threshold.
 
 This connects Module 2's game theory to Module 4's reinforcement learning in a deep way: learning and evolution are both processes by which strategies improve without explicit game-theoretic reasoning — and both converge (in specific conditions) to equilibria of the underlying game.
+
+
+---
+
+← [Day 21 — Repeated Games & Cooperation](day-21-repeated-games) &nbsp;|&nbsp; [Day 23 — Evolutionary Game Theory →](day-23-evolutionary-game-theory)

@@ -250,3 +250,8 @@ You have built the toolkit over 64 days. Tomorrow you use it.
 ---
 
 *Next: [Day 65 — Capstone: The Full Arc](day-65-capstone.md)*
+
+
+---
+
+← [Day 63 — Rest & Synthesise](day-63-rest-synthesise) &nbsp;|&nbsp; [Day 65 — Capstone: The Full Game →](day-65-capstone)

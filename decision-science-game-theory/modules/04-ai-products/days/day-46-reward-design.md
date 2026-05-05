@@ -272,3 +272,8 @@ Krakovna, Victoria et al. "Specification Gaming: The Flip Side of AI Ingenuity."
 2. Ng, Andrew Y., Russell, D. & Russell, Stuart J. "Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping." *ICML 1999*. pp. 278–287. — The potential-based shaping paper. The main theorem (Theorem 1) is the key result: potential-based shaping is the only class of reward transformations that preserves the optimal policy. Read Sections 1–3.
 
 3. Ziegler, Daniel M. et al. "Fine-Tuning Language Models from Human Preferences." arXiv:1909.08593, 2019. — The foundational RLHF paper (before InstructGPT). Section 2 describes the reward model; Section 3 covers the RL fine-tuning pipeline; Section 5 analyses over-optimisation against the reward model. Essential reading for understanding the practical challenges of reward design in LLMs.
+
+
+---
+
+← [Day 45 — Policy Gradient Methods](day-45-policy-gradients) &nbsp;|&nbsp; [Day 47 — Rest & Synthesise →](day-47-rest-synthesise)

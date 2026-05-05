@@ -263,3 +263,8 @@ Schelling, Thomas C. *The Strategy of Conflict*. Harvard University Press, 1960.
 2. Harsanyi, John C. & Selten, Reinhard. *A General Theory of Equilibrium Selection in Games*. MIT Press, 1988. Introduction and Chapter 1. — The most ambitious attempt to formalise equilibrium selection, introducing risk-dominance and payoff dominance as selection criteria. Technical but relevant to understanding when focal points align with formal equilibrium refinements.
 
 3. Camerer, Colin F. *Behavioral Game Theory: Experiments in Strategic Interaction*. Princeton University Press, 2003. Chapter 7 ("Coordination, Evolution, and Social Learning"). — The empirical record on how humans actually solve coordination problems. Includes lab evidence on focal points, with comparisons to Schelling's original experiments in modern settings.
+
+
+---
+
+← [Day 23 — Evolutionary Game Theory](day-23-evolutionary-game-theory) &nbsp;|&nbsp; [Day 25 — Bargaining Theory →](day-25-bargaining-theory)

@@ -1,32 +1,45 @@
-## 🧭 Agentic Learning Academy
-- [[Agentic AI Learning Path]]
+## Claude Code Academy
+
+**[[Claude Code Learning Path]]**
 
 ---
-## 1 Fundamentals
-- [[1.1 How LLMs Work]]
-- [[1.2 Prompt Engineering for Developers]]
-- [[1.3 Embeddings & Vector Search]]
 
-## 2 Agent Fundamentals
+### Phase 1 — Foundations
+| | |
+|---|---|
+| 📖 | [[1.1 Claude Code Introduction\|1.1 — Agentic Coding + First Run]] |
+| 📖 | [[1.2 Claude Code navigation\|1.2 — Navigation, Context & Permissions]] |
 
-- [[2.1 What are Agents]]
-- [[2.2 Agent Design Patterns and Tool Use]]
-- [[2.3 Memory Architecture for Agents]]
-- [[2.4 Retrieval-Augmented Generation]]
+---
 
-## 3 Agent Frameworks and Orchestration
+### Phase 2 — Core Workflows
+| | |
+|---|---|
+| 📖 | [[1.3 Claude Code modes and Prompts\|1.3 — Modes & Effective Prompting]] |
+| 📖 | [[1.4 Code exploration and debugging\|1.4 — Exploration & Bug Fixing]] |
+| 📖 | [[1.5-RCA,-Test-writing-and-Lint-at-scale\|1.5 — RCA, Tests & Lint at Scale]] |
 
-- [[3.1 Frameworks and orchestration landscape]]
+---
 
-## 4 Multi-Agent Systems
+### Phase 3 — Advanced Workflows
+| | |
+|---|---|
+| 📖 | [[2.1 Building Features\|2.1 — Feature Building & Multi-File Changes]] |
+| 📖 | [[2.2 Refractoring, Dependency upgrades and code quality\|2.2 — Refactoring, Dependencies & Review]] |
 
-- [[4.1 Multi-Agent architectures]]
-- [[4.2 Agent Communication protocols]]
-- [[4.3 Evalution and Tracing]]
-- [[4.4 Reliability Patterns]]
+---
 
-## 4 Production & Mastery
-- [[5.1 Agent Security and Safety]]
-- [[5.2 Deployment and scaling]]
-- [[5.3 AI Agent Observability]]
-- [[5.4 Bringing it all together]]
+### Phase 4 — Project Memory & Mastery
+| | |
+|---|---|
+| 📖 | [[3.1 ClaudeMD basics\|3.1 — CLAUDE.md: Persistent Context]] |
+| 📖 | [[3.2 ClaudeMD Advanced\|3.2 — CLAUDE.md: Scoping & Maintenance]] |
+| 📖 | [[3.3 Context Management\|3.3 — Context Management & Prompt Precision]] |
+
+---
+
+### Capstone
+| | |
+|---|---|
+| 🏁 | [[4.1 Capstone Project1\|4.1 — Capstone Project 1]] |
+| 🏁 | [[4.2 Capstone Project2\|4.2 — Capstone Project 2]] |

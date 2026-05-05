@@ -248,3 +248,8 @@ Keeney & Raiffa, *Decisions with Multiple Objectives*, Chapter 3, Sections 3.1�
 2. Saaty, Thomas L. "How to Make a Decision: The Analytic Hierarchy Process." *European Journal of Operational Research*, 48(1):9–26, 1990. — AHP is an alternative MCDA framework using pairwise comparisons rather than direct weights. More robust to inconsistent preferences; used in large procurement decisions.
 
 3. For product teams: Cagan, Marty. *Inspired: How to Create Tech Products Customers Love*. 2nd ed., Wiley, 2017. Chapter 14 ("The Role of Product Management"). — Cagan's product prioritisation framework implicitly uses MAUT; reading with today's formal tools shows what makes RICE and other scoring models work or fail.
+
+
+---
+
+← [Day 11 — Rest & Synthesise](day-11-rest-synthesise) &nbsp;|&nbsp; [Day 13 — Deep Uncertainty →](day-13-deep-uncertainty)

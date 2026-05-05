@@ -265,3 +265,8 @@ Tadelis, *Game Theory*, Chapter 9, Sections 9.1–9.2 ("Backward Induction" and 
 2. Rosenthal, Robert W. "Games of Perfect Information, Predatory Pricing, and the Chain Store Paradox." *Journal of Economic Theory*, 25(1):92–100, 1981. — The Centipede Game and Chain Store Paradox: cases where backward induction's prediction is theoretically correct but empirically and intuitively wrong. Essential reading for understanding the limits of the model.
 
 3. Rubinstein, Ariel. "Perfect Equilibrium in a Bargaining Model." *Econometrica*, 50(1):97–109, 1982. — The foundational paper on alternating-offers bargaining as a sequential game with a unique SPE. Preview of Day 25. Read Sections 1–3 to see how backward induction produces a unique bargaining outcome.
+
+
+---
+
+← [Day 18 — Mixed Strategies](day-18-mixed-strategies) &nbsp;|&nbsp; [Day 20 — Commitment & Credible Threats →](day-20-commitment-credible-threats)

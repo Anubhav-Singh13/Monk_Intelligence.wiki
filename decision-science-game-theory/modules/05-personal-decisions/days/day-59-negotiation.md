@@ -184,3 +184,8 @@ Tomorrow — [Day 60: Decision Hygiene](./day-60-decision-hygiene.md) — you mo
 - Fisher, Roger & Ury, William. *Getting to Yes: Negotiating Agreement Without Giving In.* 3rd ed., Penguin Books, 2011 — Chapters 1–4. This is the foundational text. Read it once for the framework, once for the specific scripts.
 - Malhotra, Deepak & Bazerman, Max. *Negotiation Genius.* Bantam Books, 2007 — Chapters 1–3. More analytically rigorous than Fisher & Ury; covers the principal-agent structure and information asymmetry in depth.
 - Voss, Chris & Raz, Tahl. *Never Split the Difference.* Harper Business, 2016 — Chapters 1–2. The FBI negotiation perspective on information gathering; practical techniques that complement the formal theory above.
+
+
+---
+
+← [Day 58 — Commitment Devices & Self-Control](day-58-commitment-devices) &nbsp;|&nbsp; [Day 60 — Decision Hygiene →](day-60-decision-hygiene)

@@ -201,3 +201,8 @@ The combination is powerful: high reputation within your cluster (you are truste
 - Granovetter, Mark S. "The Strength of Weak Ties." *American Journal of Sociology,* 78(6):1360–1380, 1973. Twenty pages. Read the full paper — one of the most-cited papers in social science and the clearest empirical demonstration that counterintuitive network effects are real.
 - Burt, Ronald S. *Structural Holes: The Social Structure of Competition.* Harvard University Press, 1992. Chapters 1–2. Dense but rewarding — the formal framework for thinking about network position as a source of competitive advantage.
 - Burt, Ronald S. "Structural Holes and Good Ideas." *American Journal of Sociology,* 110(2), 2004. More accessible than the book — the clearest empirical evidence that brokerage advantage translates directly into career outcomes.
+
+
+---
+
+← [Day 56 — Your Career as a Repeated Game](day-56-career-game-theory) &nbsp;|&nbsp; [Day 58 — Commitment Devices & Self-Control →](day-58-commitment-devices)

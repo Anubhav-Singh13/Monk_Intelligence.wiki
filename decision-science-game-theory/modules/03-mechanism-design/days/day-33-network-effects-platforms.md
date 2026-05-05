@@ -295,3 +295,8 @@ Rochet, Jean-Charles & Tirole, Jean. "Platform Competition in Two-Sided Markets.
 2. Evans, David S. & Schmalensee, Richard. *Matchmakers: The New Economics of Multisided Platforms*. Harvard Business Review Press, 2016. Chapter 2 ("Why Multisided Platforms Are Different") and Chapter 5 ("Igniting Platforms"). — The most practical treatment of cold-start strategy and platform pricing. Chapter 5's case studies of how successful platforms (PayPal, OpenTable, Alibaba) solved the chicken-and-egg problem are directly actionable for product designers.
 
 3. Parker, Geoffrey, Van Alstyne, Marshall & Choudary, Sangeet Paul. *Platform Revolution: How Networked Markets Are Transforming the Economy*. W. W. Norton, 2016. Chapter 4 ("Disruption: How Platforms Conquer and Transform Traditional Industries"). — The disruption playbook: how platform businesses systematically outcompete integrated firms by leveraging network effects. Chapter 4 is the most analytically grounded in game-theoretic thinking.
+
+
+---
+
+← [Day 32 — Public Goods & the Free-Rider Problem](day-32-public-goods-free-rider) &nbsp;|&nbsp; [Day 34 — Matching Markets →](day-34-matching-markets)

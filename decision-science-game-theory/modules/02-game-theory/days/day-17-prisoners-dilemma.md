@@ -272,3 +272,8 @@ Dixit & Nalebuff, *The Art of Strategy*, Chapter 3 ("Prisoners' Dilemmas and How
 2. Hardin, Garrett. "The Tragedy of the Commons." *Science*, 162(3859):1243–1248, 1968. — The n-player version of the PD applied to shared resources. Seminal paper; 6 pages. Warning: Hardin's proposed solution (coercive privatisation) is controversial — focus on the problem framing, not the policy conclusion.
 
 3. Ostrom, Elinor. *Governing the Commons: The Evolution of Institutions for Collective Action*. Cambridge University Press, 1990. Chapter 1. — Ostrom's Nobel Prize-winning response to Hardin: communities can self-govern shared resources without privatisation or top-down regulation, using locally evolved norms. The empirical counter to the pure PD prediction.
+
+
+---
+
+← [Day 16 — Nash Equilibrium](day-16-nash-equilibrium) &nbsp;|&nbsp; [Day 18 — Mixed Strategies →](day-18-mixed-strategies)

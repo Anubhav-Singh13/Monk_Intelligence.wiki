@@ -282,3 +282,8 @@ Akerlof, George A. "The Market for Lemons." *Quarterly Journal of Economics*, 84
 2. Holmström, Bengt. "Moral Hazard and Observability." *Bell Journal of Economics*, 10(1):74–91, 1979. — The foundational paper on principal-agent theory. Derives the optimal contract under moral hazard and the informativeness principle: any signal correlated with the agent's effort should be included in the contract. Read Sections 1–3.
 
 3. Tirole, Jean. *The Theory of Industrial Organization*. MIT Press, 1988. Chapter 1 ("Principal-Agent Theory"). — The comprehensive treatment of information economics in industrial organisation. Dense but thorough. Use as a reference for the formal models underlying Days 27–29.
+
+
+---
+
+← [Day 26 — Auctions](day-26-auctions) &nbsp;|&nbsp; [Day 28 — Signalling →](day-28-signalling)

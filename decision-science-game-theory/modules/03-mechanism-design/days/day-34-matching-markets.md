@@ -291,3 +291,8 @@ Gale, David & Shapley, Lloyd S. "College Admissions and the Stability of Marriag
 2. Roth, Alvin E. *Who Gets What — and Why: The New Economics of Matchmaking and Market Design*. Houghton Mifflin Harcourt, 2015. Chapters 1–3. — Roth's accessible account of matching market design: the residency match, school choice, and kidney exchange. Chapter 3 ("Congestion and Unravelling") is particularly relevant for platform designers facing timing problems. Essential reading if you want the practical implications without the math.
 
 3. Sönmez, Tayfun & Ünver, M. Utku. "Matching, Allocation, and Exchange of Discrete Resources." In *Handbook of Social Economics*, Benhabib, Bisin & Jackson (eds.). Elsevier, 2011. Volume 1A, Chapter 17. — The comprehensive survey of matching theory, covering two-sided matching, house allocation, school choice, and kidney exchange under a unified framework. Read Sections 17.1–17.3 for the core theory; Section 17.5 for the applications.
+
+
+---
+
+← [Day 33 — Network Effects & Two-Sided Markets](day-33-network-effects-platforms) &nbsp;|&nbsp; [Day 35 — Rest & Synthesise →](day-35-rest-synthesise)

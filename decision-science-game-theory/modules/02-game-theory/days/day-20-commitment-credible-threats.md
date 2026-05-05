@@ -224,3 +224,8 @@ Dixit & Nalebuff, *The Art of Strategy*, Chapter 6 ("Credible Commitments"). The
 2. Dixit, Avinash K. "The Role of Investment in Entry Deterrence." *Economic Journal*, 90(357):95–106, 1980. — The formal model of capacity as commitment. Proves that investing in capacity beyond current needs can deter entry as a subgame perfect equilibrium. Read Sections 1–3.
 
 3. For career applications: O'Brien, Timothy L. *The Art of the Deal* — No. Better: Lax, David & Sebenius, James. *3D Negotiation: Powerful Tools to Change the Game in Your Most Important Deals*. Harvard Business Review Press, 2006. Chapter 4 ("Setting Up the Right Negotiation"). — Commitment in negotiation from a practitioner perspective, consistent with today's theory.
+
+
+---
+
+← [Day 19 — Sequential Games](day-19-sequential-games) &nbsp;|&nbsp; [Day 21 — Repeated Games & Cooperation →](day-21-repeated-games)

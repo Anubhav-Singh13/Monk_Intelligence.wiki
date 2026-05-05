@@ -283,3 +283,8 @@ Tadelis, *Game Theory*, Chapter 4, Sections 4.1–4.2. Precise formal treatment 
 2. Osborne, Martin J. *An Introduction to Game Theory*. Oxford University Press, 2004. Chapter 2 ("Nash Equilibrium: Theory") — free PDF at `economics.utoronto.ca/osborne/igt/`. — Osborne's treatment of dominance is unusually clear on the distinction between strict and weak cases, with good exercises.
 
 3. Aumann, Robert J. "Rationality and Bounded Rationality." *Games and Economic Behavior*, 21(1-2):2–14, 1997. — Aumann (Nobel Prize 2005) reflects on what "rationality" actually requires for game-theoretic predictions to hold. Important context for why real-world agents deviate from dominant strategy play.
+
+
+---
+
+← [Day 14 — What Is a Game?](day-14-what-is-a-game) &nbsp;|&nbsp; [Day 16 — Nash Equilibrium →](day-16-nash-equilibrium)

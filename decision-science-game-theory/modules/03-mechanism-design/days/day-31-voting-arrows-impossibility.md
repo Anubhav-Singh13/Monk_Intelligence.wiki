@@ -324,3 +324,8 @@ Arrow, Kenneth J. *Social Choice and Individual Values*, 2nd ed. Wiley, 1963. Ch
 2. Riker, William H. *Liberalism Against Populism: A Confrontation Between the Theory of Democracy and the Theory of Social Choice*. W. H. Freeman, 1982. Chapter 4 ("Arrow's Theorem"). — The application of Arrow's theorem to democratic theory. Riker argues that Arrow's theorem implies that "the will of the people" is a meaningless concept — collective preferences are artifacts of the voting mechanism, not independent social facts. Controversial but thought-provoking.
 
 3. Brams, Steven J. & Fishburn, Peter C. *Approval Voting*, 2nd ed. Springer, 2007. Chapter 1 ("Introduction: Overview of Approval Voting") and Chapter 9 ("Comparisons with Other Voting Systems"). — The best-developed alternative to Arrow's framework: approval voting allows voters to express support for any subset of candidates, reducing (but not eliminating) IIA violations. Chapters 1 and 9 cover the theory and the empirical evidence on whether approval voting improves election outcomes.
+
+
+---
+
+← [Day 30 — Mechanism Design](day-30-mechanism-design) &nbsp;|&nbsp; [Day 32 — Public Goods & the Free-Rider Problem →](day-32-public-goods-free-rider)

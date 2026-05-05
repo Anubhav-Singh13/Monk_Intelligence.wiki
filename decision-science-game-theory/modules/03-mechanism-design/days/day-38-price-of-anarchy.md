@@ -305,3 +305,8 @@ Roughgarden, Tim & Tardos, Éva. "How Bad Is Selfish Routing?" *Journal of the A
 2. Roughgarden, Tim. *Twenty Lectures on Algorithmic Game Theory*. Cambridge University Press, 2016. Lectures 3–5 ("Selfish Routing and the Price of Anarchy"). — Roughgarden's lecture notes, freely available online. The most pedagogically clear treatment of PoA, smoothness, and Braess's paradox. Lectures 3–5 cover the material of today's page at a deeper level.
 
 3. Koutsoupias, Elias & Papadimitriou, Christos. "Worst-Case Equilibria." *STACS 1999*, Lecture Notes in Computer Science, vol. 1563:404–413, Springer. — The original paper introducing the term "Price of Anarchy." Four pages. The load-balancing example that started the field. Read this before Roughgarden-Tardos for historical context.
+
+
+---
+
+← [Day 37 — Correlated Equilibrium](day-37-correlated-equilibrium) &nbsp;|&nbsp; [Day 39 — Information Design & Bayesian Persuasion →](day-39-information-design)

@@ -224,3 +224,8 @@ Tetlock & Gardner, *Superforecasting*, Chapter 2 ("Illusions of Knowledge") and 
 2. Lichtenstein, Sarah et al. "Calibration of probabilities: The state of the art to 1980." In Kahneman, Slovic & Tversky (eds.), *Judgment Under Uncertainty: Heuristics and Biases*. Cambridge University Press, 1982. — The foundational empirical paper establishing human overconfidence. Read Sections 1–3.
 
 3. **Metaculus** (`metaculus.com`) and **Manifold Markets** (`manifold.markets`) — Real-time forecasting platforms where you can track your calibration score across hundreds of questions. Best "deliberate practice" for calibration available. Register and make 10 predictions today.
+
+
+---
+
+← [Day 3 — Expected Utility](day-03-expected-utility) &nbsp;|&nbsp; [Day 5 — Bayesian Updating →](day-05-bayesian-updating)

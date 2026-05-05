@@ -286,3 +286,8 @@ Myerson, Roger B. "Optimal Auction Design." *Mathematics of Operations Research*
 2. Milgrom, Paul. *Putting Auction Theory to Work*. Cambridge University Press, 2004. Chapter 1 ("Getting to Work") and Chapter 7 ("Package Auctions and Combinatorial Bidding"). — Milgrom's account of designing real-world auctions. Chapter 1 explains the gap between theory and practice; Chapter 7 covers the spectrum auction design that won him the Nobel Prize. Essential reading for anyone who will implement mechanisms rather than just study them.
 
 3. Hurwicz, Leonid. "But Who Will Guard the Guardians?" *American Economic Review*, 98(3):577–585, 2008. — Hurwicz's Nobel Prize lecture. Surveys 60 years of mechanism design theory, from the socialist calculation debate to VCG to modern auction design. Non-technical and historically rich.
+
+
+---
+
+← [Day 29 — Screening & Adverse Selection](day-29-screening-adverse-selection) &nbsp;|&nbsp; [Day 31 — Voting & Arrow's Impossibility →](day-31-voting-arrows-impossibility)

@@ -259,3 +259,8 @@ Sutton et al. "Policy Gradient Methods for Reinforcement Learning with Function 
 2. Ouyang, Long et al. "Training language models to follow instructions with human feedback." *Advances in Neural Information Processing Systems* 35 (NeurIPS 2022). arXiv:2203.02155. — The InstructGPT paper describing OpenAI's RLHF pipeline. Sections 2–3 describe the SFT, reward model, and PPO stages with specific implementation details. Required reading for understanding how policy gradients are applied to language model alignment.
 
 3. Williams, Ronald J. "Simple statistical gradient-following algorithms for connectionist reinforcement learning." *Machine Learning*, 8(3–4):229–256, 1992. — The original REINFORCE paper. Section 2 derives the gradient estimator; Section 3 proves it is unbiased. The log-derivative trick (called the "REINFORCE trick" here) is explained with unusual clarity.
+
+
+---
+
+← [Day 44 — Q-Learning & Temporal Difference Methods](day-44-q-learning) &nbsp;|&nbsp; [Day 46 — Reward Design & Goodhart's Law →](day-46-reward-design)

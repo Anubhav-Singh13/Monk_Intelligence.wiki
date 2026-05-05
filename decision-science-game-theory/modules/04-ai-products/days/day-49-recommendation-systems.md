@@ -117,3 +117,8 @@ Recommendation systems are the site where RL, mechanism design, information desi
 - Chen, Minmin et al. "Top-K Off-Policy Correction for a REINFORCE Recommender System." WSDM 2019. arXiv:1812.02353
 - Covington, Paul et al. "Deep Neural Networks for YouTube Recommendations." RecSys 2016
 - Ie, Eugene et al. "RecSim: A Configurable Simulation Platform for Recommender Systems." arXiv:1909.04847
+
+
+---
+
+← [Day 48 — Multi-Agent Reinforcement Learning](day-48-multi-agent-rl) &nbsp;|&nbsp; [Day 50 — RLHF & Constitutional AI →](day-50-rlhf-alignment)

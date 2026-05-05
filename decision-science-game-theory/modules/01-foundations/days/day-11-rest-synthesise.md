@@ -205,3 +205,8 @@ Rest & Synthesise days have no required readings. If you finished quickly and wa
 - If decision trees felt mechanical: Clemen & Reilly, Chapter 4 (sensitivity analysis).
 
 Otherwise: rest. The consolidation happens offline.
+
+
+---
+
+← [Day 10 — Decision Trees](day-10-decision-trees) &nbsp;|&nbsp; [Day 12 — Multi-Criteria Decisions →](day-12-multi-criteria-decisions)

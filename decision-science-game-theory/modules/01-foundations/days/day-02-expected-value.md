@@ -253,3 +253,8 @@ Kahneman, *Thinking, Fast and Slow*, Chapter 25 ("Bernoulli's Errors"), pp. 270�
 2. Hacking, Ian. *An Introduction to Probability and Inductive Logic*. Cambridge University Press, 2001. Chapters 3–4. — A beautifully accessible treatment of probability basics, including the frequentist and subjective interpretations. Recommended before Day 4 if your probability intuition feels shaky.
 
 3. The original Chevalier de Méré problem is reconstructed in: David, F.N. *Games, Gods and Gambling: The Origins and History of Probability and Statistical Ideas*. Griffin, 1962. — For the historically curious; not required for the course.
+
+
+---
+
+← [Day 1 — How Decisions Actually Happen](day-01-how-decisions-actually-happen) &nbsp;|&nbsp; [Day 3 — Expected Utility →](day-03-expected-utility)

@@ -200,3 +200,8 @@ Dixit & Nalebuff, *The Art of Strategy*, Chapter 1 ("Ten Tales of Strategy"). Te
 2. Schelling, Thomas C. *The Strategy of Conflict*. Harvard University Press, 1960. Chapter 1 ("An Essay on Bargaining"). — The book that won the Nobel Prize and introduced focal points, commitment, and the idea that game theory is about more than zero-sum competition. Chapter 1 is accessible and transformative.
 
 3. For AI builders: Shoham, Yoav & Leyton-Brown, Kevin. *Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations*. Cambridge University Press, 2009. Free PDF at masfoundations.org. Chapter 3 ("Introduction to Noncooperative Game Theory"). — The AI-oriented introduction to game theory used in Stanford's multiagent systems course.
+
+
+---
+
+← [Day 13 — Deep Uncertainty](day-13-deep-uncertainty) &nbsp;|&nbsp; [Day 15 — Dominant Strategies →](day-15-dominant-strategies)

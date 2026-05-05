@@ -275,3 +275,8 @@ Nash, John F. "Equilibrium Points in N-Person Games." *PNAS*, 36(1):48–49, 195
 2. Dixit & Nalebuff, *The Art of Strategy*, Chapter 4 ("The Beautiful Mind"). — Dixit & Nalebuff's accessible account of Nash's insight, with the original film's scene dissected (which gets the game theory wrong). Good intuition builder.
 
 3. Camerer, Colin F. *Behavioral Game Theory: Experiments in Strategic Interaction*. Princeton University Press, 2003. Chapter 1 ("Introduction"). — The empirical record of how real humans play games compared to Nash equilibrium predictions. Essential context for the gap between theory and practice.
+
+
+---
+
+← [Day 15 — Dominant Strategies](day-15-dominant-strategies) &nbsp;|&nbsp; [Day 17 — Prisoner's Dilemma →](day-17-prisoners-dilemma)

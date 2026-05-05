@@ -341,3 +341,8 @@ Sutton & Barto, *Reinforcement Learning*, 2nd ed. Chapter 4 ("Dynamic Programmin
 2. Bellman, Richard. *Dynamic Programming*. Princeton University Press, 1957. Chapter 3 ("The Theory of Dynamic Programming"). — The original. Bellman's prose is remarkably readable. The "principle of optimality" is stated with crystalline clarity in about one page. Read it for historical and conceptual depth.
 
 3. Puterman, Martin L. *Markov Decision Processes: Discrete Stochastic Dynamic Programming*. Wiley, 1994. Chapter 4 ("Finite Horizon Markov Decision Processes") and Chapter 6 ("Infinite Horizon Models"). — The comprehensive mathematical reference. Chapters 4 and 6 cover finite and infinite horizon MDPs with full proofs of convergence. Use as a reference rather than sequential reading.
+
+
+---
+
+← [Day 42 — Exploration vs. Exploitation](day-42-exploration-exploitation) &nbsp;|&nbsp; [Day 44 — Q-Learning & Temporal Difference Methods →](day-44-q-learning)

@@ -221,3 +221,8 @@ Tomorrow — [Day 62: Portfolio Thinking](./day-62-portfolio-thinking.md) — yo
 - Tetlock, Philip E. & Gardner, Dan. *Superforecasting: The Art and Science of Prediction.* Crown Publishers, 2015 — Chapters 1–4 and 7. Chapter 7 in particular covers the specific cognitive habits of superforecasters in the most actionable detail.
 - Mellers, Barbara et al. "Psychological Strategies for Winning a Geopolitical Forecasting Tournament." *Psychological Science,* 25(5):1106–1115, 2014. The primary empirical paper behind the Good Judgment Project results — short, rigorous, and worth reading before the book.
 - Metaculus (metaculus.com) — create a free account and begin forecasting immediately. The platform tracks your calibration curve and Brier score automatically, providing the feedback loop that self-tracking cannot replicate. The fastest way to improve is to start getting scored.
+
+
+---
+
+← [Day 60 — Decision Hygiene](day-60-decision-hygiene) &nbsp;|&nbsp; [Day 62 — Portfolio Thinking →](day-62-portfolio-thinking)

@@ -319,3 +319,8 @@ Kamenica, Emir & Gentzkow, Matthew. "Bayesian Persuasion." *American Economic Re
 2. Rayo, Luis & Segal, Ilya. "Optimal Information Disclosure." *Journal of Political Economy*, 118(5):949–987, 2010. — An independent development of optimal disclosure, with emphasis on the value of coarse signals. Complementary to Kamenica-Gentzkow; useful for understanding why simple signals (binary pass/fail) are often optimal. Read Sections 1–2.
 
 3. Taneva, Ina A. "Information Design." *American Economic Journal: Microeconomics*, 11(4):151–185, 2019. — A tutorial-style treatment of information design with worked examples and the connection to correlated equilibrium (Day 37). Particularly good on the relationship between Bayesian persuasion and mechanism design.
+
+
+---
+
+← [Day 38 — Price of Anarchy](day-38-price-of-anarchy) &nbsp;|&nbsp; [Day 40 — Rest & Synthesise →](day-40-rest-synthesise)

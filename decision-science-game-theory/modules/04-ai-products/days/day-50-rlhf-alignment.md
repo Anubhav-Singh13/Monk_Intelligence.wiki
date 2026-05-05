@@ -198,3 +198,8 @@ Tomorrow (Day 51) scales these ideas from AI model behaviour to platform behavio
 - **Technical depth:** Gao, Leo et al. "Scaling Laws for Reward Model Overoptimization." arXiv:2210.10760, 2022. Focus on Figures 1-3 for the overoptimisation curve.
 - **Alignment context:** Christiano, Paul et al. "Deep Reinforcement Learning from Human Preferences." NeurIPS 2017. arXiv:1706.03741. The foundational paper — shorter and more accessible than the LLM papers.
 - **Critical perspective:** Perez, Ethan et al. "Discovering Language Model Behaviors with Model-Written Evaluations." arXiv:2212.09251, 2022. On sycophancy as an empirical phenomenon.
+
+
+---
+
+← [Day 49 — Recommendation Systems](day-49-recommendation-systems) &nbsp;|&nbsp; [Day 51 — Platform Mechanism Design →](day-51-platform-mechanism-design)

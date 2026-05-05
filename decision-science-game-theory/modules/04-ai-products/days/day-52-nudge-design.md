@@ -244,3 +244,8 @@ Tomorrow (Day 53): A/B testing as sequential decision-making. Every nudge, platf
 - **Dark patterns:** Brignull, Harry et al. "Deceptive Design" at deceptive.design. A catalogued, illustrative reference — browse 10-15 examples before tomorrow's session.
 - **Evidence base:** Benartzi, Shlomo & Thaler, Richard. "Heuristics and Biases in Retirement Savings Behaviour." Journal of Economic Perspectives, 21(3):81–104, 2007. The SMarT plan evidence and broader savings nudge research.
 - **Critical perspective:** Leggett, Will. "The Politics of Behaviour Change: Nudge, Neoliberalism and the State." Policy & Politics, 42(1):3–19, 2014. A critique of nudge as a substitute for structural policy — important for intellectual balance.
+
+
+---
+
+← [Day 51 — Platform Mechanism Design](day-51-platform-mechanism-design) &nbsp;|&nbsp; [Day 53 — A/B Testing as Sequential Decision-Making →](day-53-ab-testing)

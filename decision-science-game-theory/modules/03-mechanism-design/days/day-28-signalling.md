@@ -284,3 +284,8 @@ Spence, A. Michael. "Job Market Signalling." *Quarterly Journal of Economics*, 8
 2. Cho, In-Koo & Kreps, David M. "Signaling Games and Stable Equilibria." *Quarterly Journal of Economics*, 102(2):179–221, 1987. — Introduces the "Intuitive Criterion" equilibrium refinement, which eliminates unreasonable pooling equilibria in signalling games. Technically demanding but the key intuition (Section 2) is accessible. Read Section 1 ("Introduction") and Section 2 ("The Criterion") — about 10 pages.
 
 3. Riley, John G. "Silver Signals: Twenty-Five Years of Screening and Signalling." *Journal of Economic Literature*, 39(2):432–478, 2001. — A comprehensive survey of signalling theory across labour, product, and financial markets. Read Sections 1–3 for a bird's-eye view of what 25 years of theory produced. Useful preparation for Day 29's screening content.
+
+
+---
+
+← [Day 27 — Information Asymmetry](day-27-information-asymmetry) &nbsp;|&nbsp; [Day 29 — Screening & Adverse Selection →](day-29-screening-adverse-selection)

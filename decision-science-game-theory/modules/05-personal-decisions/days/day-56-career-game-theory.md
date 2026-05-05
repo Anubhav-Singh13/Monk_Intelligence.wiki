@@ -220,3 +220,8 @@ The key shift from those modules to this one: you are no longer analysing an abs
 - Frank, Robert H. *Passions Within Reason: The Strategic Role of the Emotions.* W.W. Norton, 1988. Chapters 1–3. The argument that emotions are commitment devices in repeated games — one of the most useful frameworks for understanding professional behaviour.
 - Gibbons, Robert & Waldman, Michael. "Careers in Organizations: Theory and Evidence." *Handbook of Labor Economics,* Vol. 3B, 1999. Sections 1–3. Formal treatment of human capital, signalling, and tournament theory in career contexts.
 - Burt, Ronald. "Structural Holes and Good Ideas." *American Journal of Sociology,* 110(2), 2004. Preview for Day 57: the empirical evidence that network brokerage produces career advantage.
+
+
+---
+
+← [Day 55 — Rest & Synthesise](day-55-rest-synthesise) &nbsp;|&nbsp; [Day 57 — Network Strategy & Structural Holes →](day-57-network-strategy)

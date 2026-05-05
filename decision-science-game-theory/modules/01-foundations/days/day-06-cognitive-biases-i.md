@@ -215,3 +215,8 @@ Kahneman, *Thinking, Fast and Slow*, Chapter 11 ("Anchors") and Chapter 13 ("Ava
 2. Ariely, Dan. *Predictably Irrational: The Hidden Forces That Shape Our Decisions*. HarperCollins, 2008. Chapter 2 ("The Fallacy of Supply and Demand"). — Ariely's experiments on anchoring in pricing, told as accessible narratives. Good for building intuition for product pricing applications.
 
 3. Thaler, Richard H. & Sunstein, Cass R. *Nudge*, Chapter 1 ("Biases and Blunders"). — Connects all three today's biases to choice architecture design. The conceptual bridge between psychology and product design.
+
+
+---
+
+← [Day 5 — Bayesian Updating](day-05-bayesian-updating) &nbsp;|&nbsp; [Day 7 — Cognitive Biases II →](day-07-cognitive-biases-ii)

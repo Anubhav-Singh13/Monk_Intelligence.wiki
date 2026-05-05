@@ -351,3 +351,8 @@ Howard & Abbas, *Foundations of Decision Analysis*, Chapter 7, Sections 7.1–7.
 2. Clemen, Robert T. & Reilly, Terence. *Making Hard Decisions with DecisionTools*. 3rd ed., Cengage, 2014. Chapter 12 ("Value of Information"). — Modern textbook with Excel-compatible examples and a thorough treatment of EVSI for continuous distributions.
 
 3. For AI applications: Chapter 16 of Sutton & Barto, *Reinforcement Learning*, discusses the exploration bonus as an implicit value-of-information calculation — the agent trades immediate reward for information that improves future decisions. Preview for Day 42.
+
+
+---
+
+← [Day 8 — Prospect Theory](day-08-prospect-theory) &nbsp;|&nbsp; [Day 10 — Decision Trees →](day-10-decision-trees)

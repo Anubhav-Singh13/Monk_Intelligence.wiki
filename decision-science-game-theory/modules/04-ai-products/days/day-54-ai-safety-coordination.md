@@ -214,3 +214,8 @@ Tomorrow's [Day 55](./day-55-rest-synthesise.md) is the rest and synthesise day 
 
 *Next: [Day 55 — Rest & Synthesise: The Full Module 4 Arc](./day-55-rest-synthesise.md)*
 *Previous: [Day 53 — A/B Testing as Sequential Decision-Making](./day-53-ab-testing.md)*
+
+
+---
+
+← [Day 53 — A/B Testing as Sequential Decision-Making](day-53-ab-testing) &nbsp;|&nbsp; [Day 55 — Rest & Synthesise →](day-55-rest-synthesise)

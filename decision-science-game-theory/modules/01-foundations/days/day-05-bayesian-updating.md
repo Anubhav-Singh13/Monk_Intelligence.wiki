@@ -361,3 +361,8 @@ McElreath, Richard. *Statistical Rethinking: A Bayesian Course with Examples in 
 2. Pearl, Judea & Mackenzie, Dana. *The Book of Why: The New Science of Cause and Effect*. Basic Books, 2018. Chapter 3 ("From Evidence to Causes: Reverend Bayes Meets Mr Holmes"). — A more narrative treatment of Bayesian inference with a focus on causal reasoning. Excellent bridge to AI product thinking.
 
 3. Jaynes, E.T. *Probability Theory: The Logic of Science*. Cambridge University Press, 2003. Chapter 1. — The most thorough philosophical treatment of why Bayesian probability is the *only* consistent way to reason under uncertainty. Heavy reading; Chapter 1 alone is worth the effort for L2 readers who want to understand *why* Bayes is right, not just how to use it.
+
+
+---
+
+← [Day 4 — Probability & Calibration](day-04-probability-calibration) &nbsp;|&nbsp; [Day 6 — Cognitive Biases I →](day-06-cognitive-biases-i)

@@ -434,3 +434,8 @@ These reflections will anchor Days 48–55 to your actual experience. The second
 ---
 
 *← [Day 46 — Reward Design](day-46-reward-design.md) · [Module 4 Overview](../overview.md) · Day 48 — Multi-Agent RL →*
+
+
+---
+
+← [Day 46 — Reward Design & Goodhart's Law](day-46-reward-design) &nbsp;|&nbsp; [Day 48 — Multi-Agent Reinforcement Learning →](day-48-multi-agent-rl)

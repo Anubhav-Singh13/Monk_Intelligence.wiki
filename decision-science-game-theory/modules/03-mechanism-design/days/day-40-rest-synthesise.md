@@ -361,3 +361,8 @@ Module 4 (Days 41–55) applies everything here to AI products:
 - **Days 52–54:** Recommendation systems, platform mechanism design, and RLHF — screening (Day 29), information design (Day 39), and signalling (Day 28) applied to AI alignment.
 
 The investment you made in Module 3 pays dividends immediately in Module 4.
+
+
+---
+
+← [Day 39 — Information Design & Bayesian Persuasion](day-39-information-design) &nbsp;|&nbsp; [Day 41 — Reinforcement Learning: The Framework →](day-41-reinforcement-learning)

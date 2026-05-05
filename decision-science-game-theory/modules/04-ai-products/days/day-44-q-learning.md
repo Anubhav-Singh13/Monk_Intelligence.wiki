@@ -291,3 +291,8 @@ Sutton & Barto, *Reinforcement Learning*, 2nd ed. Chapter 6 ("Temporal-Differenc
 2. Mnih, Volodymyr et al. "Human-level control through deep reinforcement learning." *Nature*, 518:529–533, 2015. — DQN. The main text (4 pages) describes experience replay and the target network and their motivation. The Extended Data Methods section gives the full training procedure. Essential reading for understanding deep RL in practice.
 
 3. van Hasselt, Hado, Guez, Arthur & Silver, David. "Deep Reinforcement Learning with Double Q-learning." *AAAI 2016*. arXiv:1509.06461. — Double DQN. Proves that standard Q-learning systematically overestimates Q-values; shows how separating action selection and evaluation fixes this. Read Section 2 (the overestimation proof) and Section 4 (experimental results).
+
+
+---
+
+← [Day 43 — Markov Decision Processes](day-43-markov-decision-processes) &nbsp;|&nbsp; [Day 45 — Policy Gradient Methods →](day-45-policy-gradients)

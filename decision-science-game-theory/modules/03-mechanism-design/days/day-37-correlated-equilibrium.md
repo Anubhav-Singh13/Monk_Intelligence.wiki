@@ -291,3 +291,8 @@ Aumann, Robert J. "Subjectivity and Correlation in Randomized Strategies." *Jour
 2. Nisan, Noam, Roughgarden, Tim, Tardos, Éva & Vazirani, Vijay V. (eds.). *Algorithmic Game Theory*. Cambridge University Press, 2007. Chapter 1 ("Introduction to Mechanism Design") and Chapter 4 ("Computational Aspects of Game Theory"). — Chapter 4 covers the computational complexity of Nash equilibrium (PPAD-hard) vs. correlated equilibrium (polynomial via linear programming). The contrast is striking and practically important.
 
 3. Cesa-Bianchi, Nicolò & Lugosi, Gábor. *Prediction, Learning, and Games*. Cambridge University Press, 2006. Chapter 7 ("Calibration and Correlated Equilibrium"). — The full treatment of regret minimisation, calibration, and convergence to correlated equilibrium. Chapter 7 connects online learning, forecasting, and game theory — directly relevant to multi-agent RL and adaptive pricing systems.
+
+
+---
+
+← [Day 36 — The Shapley Value](day-36-shapley-value) &nbsp;|&nbsp; [Day 38 — Price of Anarchy →](day-38-price-of-anarchy)

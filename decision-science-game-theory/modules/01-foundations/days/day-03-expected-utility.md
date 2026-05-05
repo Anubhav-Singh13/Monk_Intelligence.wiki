@@ -293,3 +293,8 @@ Tadelis, *Game Theory: An Introduction*, Sections 2.3–2.5 (pp. ~30–55). The 
 2. Kahneman, *Thinking, Fast and Slow*, Chapter 26 ("Prospect Theory"). — Kahneman's own account of how he and Tversky overturned EU as a descriptive model. Best read after Day 8 as a retrospective, but worth previewing now to see where we're going.
 
 3. Allais, Maurice. "Le comportement de l'homme rationnel devant le risque: critique des postulats et axiomes de l'école américaine." *Econometrica*, 21(4):503–546, 1953. — The original Allais Paradox paper. Very long; read only the first 10 pages to see the paradox stated in its original form. In French, but the formal sections are legible without French fluency.
+
+
+---
+
+← [Day 2 — Expected Value](day-02-expected-value) &nbsp;|&nbsp; [Day 4 — Probability & Calibration →](day-04-probability-calibration)

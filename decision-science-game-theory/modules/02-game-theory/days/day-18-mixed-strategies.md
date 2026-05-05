@@ -291,3 +291,8 @@ Tadelis, *Game Theory*, Chapter 7, Sections 7.1–7.3. Tadelis's derivation of m
 2. Chiappori, Pierre-André, Levitt, Steven & Groseclose, Timothy. "Testing Mixed-Strategy Equilibria When Players Are Heterogeneous: The Case of Penalty Kicks in Soccer." *American Economic Review*, 92(4):1138–1151, 2002. — Alternative analysis of the same phenomenon. Interesting disagreement with Palacios-Huerta on methodology.
 
 3. Dixit & Nalebuff, *The Art of Strategy*, Chapter 5 ("Choice and Chance"). — Accessible treatment of mixed strategies with real-world examples beyond sports: pricing, inspection, and bluffing in negotiations.
+
+
+---
+
+← [Day 17 — Prisoner's Dilemma](day-17-prisoners-dilemma) &nbsp;|&nbsp; [Day 19 — Sequential Games →](day-19-sequential-games)

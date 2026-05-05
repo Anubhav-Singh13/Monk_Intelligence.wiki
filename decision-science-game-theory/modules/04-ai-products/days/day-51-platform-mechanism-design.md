@@ -204,3 +204,8 @@ Tomorrow (Day 52): nudge design — a lighter-touch mechanism that changes behav
 - **Pricing depth:** Evans & Schmalensee "Matchmakers: The New Economics of Multisided Platforms" (2016). Chapters 4–5 for the pricing intuition without the full Rochet-Tirole formalism.
 - **Ad auctions:** Varian, Hal. "Position Auctions." International Journal of Industrial Organization, 25(6):1163–1178, 2007. The canonical treatment of GSP — accessible and short.
 - **Dark side:** Khan, Lina. "Amazon's Antitrust Paradox." Yale Law Journal, 126(3), 2017. A mechanism design critique of Amazon's dual role as marketplace operator and marketplace participant.
+
+
+---
+
+← [Day 50 — RLHF & Constitutional AI](day-50-rlhf-alignment) &nbsp;|&nbsp; [Day 52 — Nudge Design & Behavioural Mechanism Design →](day-52-nudge-design)

@@ -286,3 +286,8 @@ Vickrey, William. "Counterspeculation, Auctions, and Competitive Sealed Tenders.
 2. Myerson, Roger B. "Optimal Auction Design." *Mathematics of Operations Research*, 6(1):58–73, 1981. — The paper that won Myerson the Nobel Prize (2007). Derives the revenue-maximising mechanism using virtual values and the revelation principle. Sections 1–3 are accessible after today's page. The reserve price formula and its intuition are the key takeaway.
 
 3. Edelman, Benjamin, Ostrovsky, Michael & Schwarz, Michael. "Internet Advertising and the Generalized Second-Price Auction: Selling Billions of Dollars Worth of Keywords." *American Economic Review*, 97(1):242–259, 2007. — The paper that analysed Google's GSP auction. Shows that GSP is not exactly incentive-compatible in the multi-slot case, derives the equilibrium bidding strategies, and estimates the revenue implications. Essential reading if you work in digital advertising or ad tech.
+
+
+---
+
+← [Day 25 — Bargaining Theory](day-25-bargaining-theory) &nbsp;|&nbsp; [Day 27 — Information Asymmetry →](day-27-information-asymmetry)

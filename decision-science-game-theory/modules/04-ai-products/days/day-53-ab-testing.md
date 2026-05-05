@@ -212,3 +212,8 @@ Tomorrow's [Day 54](./day-54-ai-safety-coordination.md) scales this up to the la
 
 *Next: [Day 54 — AI Safety as a Coordination Problem](./day-54-ai-safety-coordination.md)*
 *Previous: [Day 52 — Nudge Design & Choice Architecture](./day-52-nudge-design.md)*
+
+
+---
+
+← [Day 52 — Nudge Design & Behavioural Mechanism Design](day-52-nudge-design) &nbsp;|&nbsp; [Day 54 — AI Safety as a Coordination Problem →](day-54-ai-safety-coordination)

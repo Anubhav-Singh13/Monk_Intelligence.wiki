@@ -315,3 +315,8 @@ Maynard Smith, John & Price, George R. "The Logic of Animal Conflict." *Nature*,
 2. Nowak, Martin A. & May, Robert M. "Evolutionary Games and Spatial Chaos." *Nature*, 359:826–829, 1992. — The landmark paper showing that spatial structure allows cooperators to survive in Prisoner's Dilemma games where they'd be wiped out in well-mixed populations. Two-page read; stunning result. Directly relevant to network effects in platforms.
 
 3. Weibull, Jörgen W. *Evolutionary Game Theory*. MIT Press, 1995. Chapter 3 ("The Replicator Dynamics"). — The rigorous treatment of replicator dynamics as a dynamical system. Section 3.1–3.3 cover the connection between replicator dynamics, Nash equilibrium, and ESS. Use this if the formal connection between learning and evolution interests you for Days 49–51.
+
+
+---
+
+← [Day 22 — Rest & Synthesise](day-22-rest-synthesise) &nbsp;|&nbsp; [Day 24 — Coordination & Focal Points →](day-24-coordination-focal-points)
